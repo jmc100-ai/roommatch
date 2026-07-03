@@ -183,8 +183,43 @@ async function rebuildTokyoCanonicalDistricts(db, { log = console.log } = {}) {
   return { hood_count: rows.length, city };
 }
 
+/** Overpass + photo pipeline for Tokyo district cards (run after any rebuild). */
+async function enrichTokyoDistrictVibes(db, keys = {}, { log = console.log } = {}) {
+  const ng = require("./neighborhood-generator");
+  const city = "Tokyo";
+
+  for (const district of TOKYO_CANONICAL_DISTRICTS) {
+    if (!district.attributes) continue;
+    await db
+      .from("neighborhoods")
+      .update({ attributes: district.attributes })
+      .eq("city", city)
+      .eq("name", district.name);
+  }
+
+  const gemini = keys.geminiKey || process.env.GEMINI_KEY;
+  const unsplash = keys.unsplashKey || process.env.UNSPLASH_KEY;
+  if (!gemini || !unsplash) {
+    log("  skip vibe enrich — GEMINI_KEY and UNSPLASH_KEY required");
+    return 0;
+  }
+  log("  vibe recompute (Overpass + photos)…");
+  const n = await ng.recomputeNeighborhoodVibes(
+    city,
+    db,
+    unsplash,
+    keys.googlePlacesKey || process.env.GOOGLE_PLACES_KEY || null,
+    gemini,
+    keys.pexelsKey || process.env.PEXELS_KEY || null,
+    keys.flickrKey || process.env.FLICKR_KEY || null,
+  );
+  log(`  vibe rows updated: ${n}`);
+  return n;
+}
+
 module.exports = {
   TOKYO_CANONICAL_DISTRICTS,
   TOKYO_DISTRICT_NAMES,
   rebuildTokyoCanonicalDistricts,
+  enrichTokyoDistrictVibes,
 };

@@ -1047,7 +1047,7 @@
   const HISTORY_LIMIT     = 6;
   /** Default city field + initial `S.city` — launch market (V2 catalog). */
   const DEFAULT_HOME_CITY = 'Mexico City';
-  const LAUNCH_CITY_ONLY_MSG = 'Only Mexico City, Paris, London, and Tokyo are available for searching right now. More cities coming soon.';
+  const LAUNCH_CITY_ONLY_MSG = 'Only Paris, London, Tokyo, and Mexico City are available for searching right now. More cities coming soon.';
 
   // ════════════════════════════════════════════════════════
   //  DISCOVERY FLOW — 4-step state machine
@@ -1055,7 +1055,7 @@
 
   // Hardcoded neighborhood fallback for non-indexed cities
   // Cities that are indexed in our DB (real neighborhood data available)
-  const DB_INDEXED_CITIES = ['Mexico City', 'Paris', 'London', 'Kuala Lumpur'];
+  const DB_INDEXED_CITIES = ['Mexico City', 'Paris', 'London', 'Tokyo', 'Kuala Lumpur'];
 
   // Returns true if a city has neighborhood data (DB or fallback hardcoded)
   function cityHasNeighborhoods(name) {
@@ -13902,7 +13902,7 @@
       </div>`;
   }
 
-  // ── City combobox (curated list; Tokyo searchable but not in "Available now" chips yet) ──
+  // ── City combobox (curated list + "Available now" chips on home) ──
   let cityPanelActiveIdx = -1;
   let cityPanelFiltered = [];
   let _cityComboboxInit = true;
@@ -14083,11 +14083,11 @@
   // cityData: {name, country_code, lat, lng} from autocomplete, or plain string from history/keyboard
   // ── Top world cities shown as default chips ──────────────────────────────
   const TOP_CITIES = [
-    {name:'Mexico City',   flag:'🇲🇽'},
     {name:'Paris',         flag:'🇫🇷'},
     {name:'London',        flag:'🇬🇧'},
-    {name:'New York',      flag:'🇺🇸'},
     {name:'Tokyo',         flag:'🇯🇵'},
+    {name:'Mexico City',   flag:'🇲🇽'},
+    {name:'New York',      flag:'🇺🇸'},
     {name:'Dubai',         flag:'🇦🇪'},
     {name:'Singapore',     flag:'🇸🇬'},
     {name:'Kuala Lumpur',  flag:'🇲🇾'},
@@ -14098,10 +14098,10 @@
   const _U = (id, w = 520) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
   SUPPORTED_CITIES = [
-    { name: 'Mexico City', country: 'Mexico', thumb: _U('1584669727833-88b47506defb', 80) },
     { name: 'Paris', country: 'France', thumb: _U('1502602898657-3e91760cbb34', 80) },
     { name: 'London', country: 'United Kingdom', thumb: _U('1513635269975-59663e0ac1ad', 80) },
     { name: 'Tokyo', country: 'Japan', thumb: _U('1750167541972-1950f072986d', 80) },
+    { name: 'Mexico City', country: 'Mexico', thumb: _U('1584669727833-88b47506defb', 80) },
   ];
   /** Slot index 1 maps to `.polaroid--2` (largest, centre frame). */
   const MX_HERO = { src: _U('1584669727833-88b47506defb', 600), alt: 'Mexico City skyline' };

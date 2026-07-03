@@ -1389,6 +1389,19 @@ async function backfillNeighborhoodPhotos(city, db, unsplashKey, googlePlacesKey
  * Uses stored poi_counts from attributes when present; re-fetches from Overpass
  * when missing so older rows are automatically enriched on first recompute.
  */
+function buildCityMaxCountsFromRows(rows) {
+  const allNeighbourhoodData = (rows || [])
+    .filter((r) => r.attributes?.poi_counts && r.bbox?.lat_min != null)
+    .map((r) => {
+      const pr = normalizePolygonRing(r.polygon);
+      return {
+        counts: r.attributes.poi_counts,
+        areaKm2: pr?.length >= 4 ? (ringAreaKm2(pr) ?? bboxAreaKm2(r.bbox)) : bboxAreaKm2(r.bbox),
+      };
+    });
+  return allNeighbourhoodData.length > 0 ? computeCityMaxCounts(allNeighbourhoodData) : null;
+}
+
 async function recomputeNeighborhoodVibes(city, db, unsplashKey, googlePlacesKey = null, geminiKey = null, pexelsKey = null, flickrKey = null) {
   const { data: rows, error } = await db
     .from("neighborhoods")
@@ -1399,12 +1412,22 @@ async function recomputeNeighborhoodVibes(city, db, unsplashKey, googlePlacesKey
   if (error) throw new Error(`load neighborhoods failed: ${error.message}`);
   if (!rows?.length) return 0;
 
-  // Always re-fetch Overpass counts (sequential, 20s gap) so any query changes
-  // propagate without a separate migration step. 20s cooldown between neighbourhoods
-  // lets the public Overpass endpoint recover from the previous pair of requests.
-  for (const row of rows) {
+  const overpassGapMs = Math.max(
+    0,
+    parseInt(process.env.NEIGHBORHOOD_OVERPASS_GAP_MS || "20000", 10) || 20000,
+  );
+
+  // Track hero photo_url values already assigned in this run so each
+  // neighborhood gets a unique primary hero across the city.
+  const assignedHeroUrls = new Set(rows.map((r) => r.photo_url).filter(Boolean));
+  const cityWidePhotoDedupeSet = new Set();
+  let loggedCityMax = false;
+
+  // Per row: Overpass → vibe photos/scores → DB write so cards populate incrementally.
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
     if (row.bbox?.lat_min != null) {
-      await new Promise((r) => setTimeout(r, 20000));
+      if (i > 0 && overpassGapMs > 0) await new Promise((r) => setTimeout(r, overpassGapMs));
       const fetched = await fetchOverpassPOIs(row.bbox, normalizePolygonRing(row.polygon)).catch((e) => {
         console.warn(`[recompute] Overpass failed for ${row.name}: ${e.message}`);
         return null;
@@ -1433,30 +1456,13 @@ async function recomputeNeighborhoodVibes(city, db, unsplashKey, googlePlacesKey
         row.attributes = updatedAttrs;
       }
     }
-  }
 
-  // Compute city-level peak densities from stored counts + bbox areas
-  const allNeighbourhoodData = rows
-    .filter(r => r.attributes?.poi_counts && r.bbox?.lat_min != null)
-    .map(r => {
-      const pr = normalizePolygonRing(r.polygon);
-      return {
-        counts: r.attributes.poi_counts,
-        areaKm2: pr?.length >= 4 ? (ringAreaKm2(pr) ?? bboxAreaKm2(r.bbox)) : bboxAreaKm2(r.bbox),
-      };
-    });
-  const cityMaxCounts = allNeighbourhoodData.length > 0 ? computeCityMaxCounts(allNeighbourhoodData) : null;
-  if (cityMaxCounts) {
-    console.log(`[recompute] city peak densities for ${city}: ${JSON.stringify(Object.fromEntries(Object.entries(cityMaxCounts).map(([k,v]) => [k, Math.round(v * 10) / 10])))} per km²`);
-  }
+    const cityMaxCounts = buildCityMaxCountsFromRows(rows);
+    if (cityMaxCounts && !loggedCityMax) {
+      loggedCityMax = true;
+      console.log(`[recompute] city peak densities for ${city}: ${JSON.stringify(Object.fromEntries(Object.entries(cityMaxCounts).map(([k, v]) => [k, Math.round(v * 10) / 10])))} per km²`);
+    }
 
-  // Track hero photo_url values already assigned in this run so each
-  // neighborhood gets a unique primary hero across the city.
-  const assignedHeroUrls = new Set(rows.map(r => r.photo_url).filter(Boolean));
-
-  const cityWidePhotoDedupeSet = new Set();
-
-  for (const row of rows) {
     const poiCounts = row.attributes?.poi_counts || null;
 
     const vibeData = await buildNeighborhoodVibeData({
