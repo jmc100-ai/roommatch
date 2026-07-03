@@ -3434,7 +3434,7 @@
       font-size:13px;
       color:var(--muted);
     }
-    .city-popular-label { white-space:nowrap; }
+    .city-popular-label { white-space:nowrap; flex-shrink:0; }
     .city-popular-chip {
       appearance:none;
       border:1px solid rgba(255,255,255,.12);
@@ -3445,6 +3445,8 @@
       padding:6px 14px;
       border-radius:100px;
       cursor:pointer;
+      flex-shrink:0;
+      white-space:nowrap;
       transition:border-color .15s, background .15s, color .15s;
     }
     .city-popular-chip:hover {
@@ -3581,7 +3583,15 @@
     }
     @media (max-width:900px) {
       .city-panel-list { max-height:min(240px, 42dvh); }
-      .home-v2 .city-popular { justify-content:center; }
+      .home-v2 .city-popular {
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+        max-width:100%;
+        scrollbar-width:none;
+      }
+      .home-v2 .city-popular::-webkit-scrollbar { display:none; }
     }
 
     .city-chips { display:flex; flex-wrap:nowrap; gap:8px; justify-content:center; margin-top:14px; overflow:hidden; max-width:100%; }
