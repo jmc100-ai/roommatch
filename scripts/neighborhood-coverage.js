@@ -4,7 +4,7 @@
  */
 
 const { normalizePolygonRing } = require("./neighborhood-vibe-data");
-const { resolveCityConfig } = require("./city-registry");
+const { resolveCityConfig, getMaxNeighborhoodCount } = require("./city-registry");
 
 function getCoverageThreshold(cfg) {
   if (cfg.minNeighborhoodCoveragePct != null) return cfg.minNeighborhoodCoveragePct;
@@ -15,7 +15,8 @@ function getCoverageThreshold(cfg) {
 
 function getCoverageStriveTarget(cfg) {
   const floor = getCoverageThreshold(cfg);
-  if (cfg.tier === "mega" || (cfg.indexCap || 0) >= 3500) return Math.max(floor, 0.90);
+  // 90% strive only for mega-tier cities — not large cities with a high indexCap (e.g. Tokyo).
+  if (cfg.tier === "mega") return Math.max(floor, 0.90);
   return floor;
 }
 
@@ -198,8 +199,20 @@ async function ensureNeighborhoodCoverage(city, db, keys, { log = console.log, m
     return { ...audit, threshold, supplemental_added: 0, ok: audit.coverage_pct >= threshold };
   }
 
+  if (city === "Tokyo") {
+    const { rebuildTokyoCanonicalDistricts } = require("./tokyo-canonical-districts");
+    await rebuildTokyoCanonicalDistricts(db, { log });
+    const audit = await auditNeighborhoodCoverage(city, db);
+    log(
+      `  Tokyo: ${audit.hood_count} tourist districts, ` +
+      `${audit.hotels_in_areas}/${audit.catalog_total} hotels assigned`,
+    );
+    return { ...audit, threshold, supplemental_added: 0, ok: audit.coverage_pct >= threshold };
+  }
+
+  const maxHoods = getMaxNeighborhoodCount(cfg);
   const striveTarget = getCoverageStriveTarget(cfg);
-  const clusterCap = cfg.tier === "mega" || (cfg.indexCap || 0) >= 3500 ? 12 : 6;
+  const clusterCap = cfg.tier === "mega" ? 12 : 6;
   const rounds = maxRounds || (striveTarget >= 0.9 ? 3 : 2);
 
   const seed = await seedMissingNeighborhoodSeeds(city, db, { log });
@@ -211,8 +224,14 @@ async function ensureNeighborhoodCoverage(city, db, keys, { log = console.log, m
   let audit = await auditNeighborhoodCoverage(city, db);
   log(
     `  coverage: ${audit.hotels_in_areas}/${audit.catalog_total} ` +
-    `(${Math.round(audit.coverage_pct * 100)}%) — target ≥${Math.round(striveTarget * 100)}%`,
+    `(${Math.round(audit.coverage_pct * 100)}%) — target ≥${Math.round(striveTarget * 100)}% ` +
+    `(max ${maxHoods} areas)`,
   );
+
+  if (audit.hood_count >= maxHoods) {
+    log(`  at neighborhood cap (${audit.hood_count}/${maxHoods}) — skip supplemental pass`);
+    return { ...audit, threshold: striveTarget, supplemental_added: 0, ok: audit.coverage_pct >= threshold };
+  }
 
   if (audit.coverage_pct >= striveTarget || audit.catalog_total < 50) {
     return { ...audit, threshold: striveTarget, supplemental_added: 0, ok: audit.coverage_pct >= threshold };
@@ -223,14 +242,20 @@ async function ensureNeighborhoodCoverage(city, db, keys, { log = console.log, m
 
   let supplemental_added = 0;
   for (let round = 0; round < rounds && audit.coverage_pct < striveTarget; round++) {
+    if (audit.hood_count >= maxHoods) {
+      log(`  coverage round ${round + 1}: at cap ${maxHoods} — stopping`);
+      break;
+    }
     const hoods = await loadHoodsWithCounts(city, db);
     const hotelRows = await ng.loadCityHotelCoords(city, db);
     const existingNames = hoods.map((h) => h.name);
     const orphans = listOrphanHotels(hotelRows, hoods, city, ng.hotelInsideResolvedFence);
-    const clusters = clusterOrphanHotels(orphans, clusterCap, 10);
+    const roomLeft = Math.max(0, maxHoods - hoods.length);
+    const roundClusterCap = Math.min(clusterCap, roomLeft);
+    const clusters = clusterOrphanHotels(orphans, roundClusterCap, 10);
 
     if (!clusters.length) {
-      log(`  coverage round ${round + 1}: no dense orphan clusters (≥15 hotels/cell) — stopping`);
+      log(`  coverage round ${round + 1}: no dense orphan clusters (≥10 hotels/cell) — stopping`);
       break;
     }
 
@@ -252,7 +277,7 @@ async function ensureNeighborhoodCoverage(city, db, keys, { log = console.log, m
       break;
     }
 
-    const toIngest = applyClusterFencesToGeminiItems(novel.slice(0, clusters.length), clusters);
+    const toIngest = applyClusterFencesToGeminiItems(novel.slice(0, Math.min(clusters.length, roomLeft)), clusters);
     await ng.ingestGeminiNeighborhoodItems(
       city,
       toIngest,

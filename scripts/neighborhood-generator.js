@@ -30,7 +30,7 @@ const {
   bboxSpanLabel,
 } = require("./neighborhood-fence-overrides");
 const { isInGeoZone } = require("./geo-index-helpers");
-const { resolveCityConfig } = require("./city-registry");
+const { resolveCityConfig, getMaxNeighborhoodCount } = require("./city-registry");
 
 try {
   // One line per process — confirms which file Node resolved (stale deploy / duplicate path).
@@ -1000,6 +1000,13 @@ async function generateNeighborhoods(city, db, geminiKey, unsplashKey, googlePla
     return data || [];
   }
 
+  if (city === "Tokyo") {
+    const { rebuildTokyoCanonicalDistricts } = require("./tokyo-canonical-districts");
+    await rebuildTokyoCanonicalDistricts(db);
+    const { data } = await db.from("neighborhoods").select("*").eq("city", city).order("id");
+    return data || [];
+  }
+
   const seedPath = path.join(
     __dirname,
     "data",
@@ -1031,6 +1038,12 @@ async function generateNeighborhoods(city, db, geminiKey, unsplashKey, googlePla
 async function ingestGeminiNeighborhoodItems(city, items, db, geminiKey, unsplashKey, googlePlacesKey = null, pexelsKey = null, flickrKey = null) {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error(`Gemini returned empty neighborhoods array for ${city}`);
+  }
+
+  const maxHoods = getMaxNeighborhoodCount(resolveCityConfig(city));
+  if (items.length > maxHoods) {
+    console.warn(`[neighborhoods] truncating ${city} list ${items.length} → ${maxHoods}`);
+    items = items.slice(0, maxHoods);
   }
 
   // Process sequentially to stay within Overpass + Nominatim fair-use rate limits

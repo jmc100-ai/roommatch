@@ -161,6 +161,10 @@ async function runNeighborhoods(city, db, { regenerate, log = console.log } = {}
       const { rebuildLondonCanonicalDistricts } = require("./london-canonical-districts");
       await rebuildLondonCanonicalDistricts(db, { log });
       log("  rebuilt 12 London tourist districts");
+    } else if (city === "Tokyo") {
+      const { rebuildTokyoCanonicalDistricts } = require("./tokyo-canonical-districts");
+      await rebuildTokyoCanonicalDistricts(db, { log });
+      log("  rebuilt 15 Tokyo tourist districts");
     } else {
       const rows = await ng.generateNeighborhoods(
         city, db, gemini, unsplash,
@@ -182,6 +186,8 @@ async function runNeighborhoods(city, db, { regenerate, log = console.log } = {}
 
   if (city === "London") {
     log("  London uses 12 canonical tourist districts (no supplemental coverage pass)");
+  } else if (city === "Tokyo") {
+    log("  Tokyo uses 15 canonical tourist districts (no supplemental coverage pass)");
   } else {
     log("  neighborhood coverage audit…");
     const { ensureNeighborhoodCoverage } = require("./neighborhood-coverage");

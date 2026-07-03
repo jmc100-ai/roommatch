@@ -146,6 +146,15 @@ function getCoverageThreshold(cfg) {
   return 0.55;
 }
 
+/** Hard cap on neighborhood cards per city (product spec). London/Tokyo use canonical lists. */
+function getMaxNeighborhoodCount(cfg) {
+  if (cfg.displayName === "London") return 12;
+  if (cfg.displayName === "Tokyo") return 15;
+  if (cfg.tier === "mega") return 24;
+  if (cfg.tier === "large") return 15;
+  return 12;
+}
+
 function getVerifyThresholds(cfg) {
   const cap = cfg.indexCap || 0;
   if (cfg.verifyMinHotels != null) {
@@ -193,6 +202,7 @@ module.exports = {
   passesCatalogFilter,
   getVerifyThresholds,
   getCoverageThreshold,
+  getMaxNeighborhoodCount,
   countryCode,
   listLaunchCities,
   listLiteapiCatalogCities,
