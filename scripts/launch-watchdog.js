@@ -31,7 +31,14 @@ function loadState(statePath) {
   try {
     return JSON.parse(fs.readFileSync(statePath, "utf8"));
   } catch {
-    return { lastFixAt: 0, lastResumeAt: 0, lastRebuildAt: 0 };
+    return {
+      lastFixAt: 0,
+      lastResumeAt: 0,
+      lastRebuildAt: 0,
+      postIndexSpawnedAt: 0,
+      postIndexComplete: false,
+      postIndexRetriedAt: 0,
+    };
   }
 }
 
@@ -40,62 +47,66 @@ function saveState(statePath, state) {
   fs.writeFileSync(statePath, JSON.stringify(state, null, 2));
 }
 
-function indexProcessCommandLines() {
-  try {
-    if (process.platform === "win32") {
+/** WMIC /format:csv order is Node,CommandLine,ProcessId — not safe to split on commas. */
+function listNodeProcesses() {
+  if (process.platform === "win32") {
+    try {
       const out = execSync(
-        'wmic process where "name=\'node.exe\'" get CommandLine /format:list',
+        'wmic process where "name=\'node.exe\'" get ProcessId,CommandLine /format:list',
         { encoding: "utf8", timeout: 15000, windowsHide: true },
       );
-      return out
-        .split(/\r?\n/)
-        .filter((l) => l.startsWith("CommandLine="))
-        .map((l) => l.slice("CommandLine=".length).trim())
-        .filter(Boolean);
+      const procs = [];
+      let cmd = "";
+      for (const line of out.split(/\r?\n/)) {
+        if (line.startsWith("CommandLine=")) {
+          cmd = line.slice("CommandLine=".length).trim();
+        } else if (line.startsWith("ProcessId=")) {
+          const pid = Number(line.slice("ProcessId=".length).trim());
+          if (cmd && pid) procs.push({ pid, cmd });
+          cmd = "";
+        }
+      }
+      return procs;
+    } catch {
+      return [];
     }
-    const out = execSync("ps -ax -o args= 2>/dev/null || ps aux", {
+  }
+  try {
+    const out = execSync("ps -ax -o pid=,args= 2>/dev/null || ps aux", {
       encoding: "utf8",
       timeout: 15000,
     });
-    return out.split(/\r?\n/).filter((l) => /node/.test(l));
+    return out
+      .split(/\r?\n/)
+      .map((line) => {
+        const m = line.trim().match(/^(\d+)\s+(.+)$/);
+        return m ? { pid: Number(m[1]), cmd: m[2] } : null;
+      })
+      .filter(Boolean);
   } catch {
     return [];
   }
 }
 
-function findIndexPids(city) {
-  const needle = `city-launch.js`;
-  const lines = indexProcessCommandLines();
+function indexProcessCommandLines() {
+  return listNodeProcesses().map((p) => p.cmd);
+}
+
+function findCityLaunchPids(city, phase) {
+  const cityNeedle = city.toLowerCase().replace(/\s+/g, "");
+  const phaseNeedle = `--phase=${phase}`;
   const pids = [];
-  for (const line of lines) {
-    if (!line.includes(needle) || !/--phase=index/.test(line)) continue;
-    if (city && !line.includes(`--city=${city}`) && !line.includes(`--city=${city.replace(/ /g, "")}`)) {
-      if (!line.toLowerCase().includes(city.toLowerCase().replace(/ /g, ""))) continue;
-    }
-    const m = line.match(/(?:^|\s)(?:\/|\)?\s*)?(\d+)/);
-    if (process.platform !== "win32") {
-      const pm = line.match(/^\s*(\d+)/);
-      if (pm) pids.push(Number(pm[1]));
-    }
-  }
-  if (process.platform === "win32") {
-    try {
-      const out = execSync(
-        'wmic process where "name=\'node.exe\'" get ProcessId,CommandLine /format:csv',
-        { encoding: "utf8", timeout: 15000, windowsHide: true },
-      );
-      for (const row of out.split(/\r?\n/).slice(1)) {
-        if (!row.trim()) continue;
-        const parts = row.split(",");
-        const cmd = parts.slice(2).join(",").toLowerCase();
-        const pid = Number(parts[1]);
-        if (!pid || !cmd.includes("city-launch.js") || !cmd.includes("--phase=index")) continue;
-        if (city && !cmd.includes(city.toLowerCase().replace(/ /g, ""))) continue;
-        pids.push(pid);
-      }
-    } catch { /* ignore */ }
+  for (const { pid, cmd } of listNodeProcesses()) {
+    const lc = cmd.toLowerCase();
+    if (!lc.includes("city-launch.js") || !lc.includes(phaseNeedle)) continue;
+    if (city && !lc.includes(cityNeedle)) continue;
+    pids.push(pid);
   }
   return [...new Set(pids.filter(Boolean))];
+}
+
+function findIndexPids(city) {
+  return findCityLaunchPids(city, "index");
 }
 
 function spawnDetached(args, logPath) {
@@ -119,9 +130,56 @@ function killPids(pids, logPath) {
       } else {
         process.kill(pid, "SIGTERM");
       }
-      fs.appendFileSync(logPath, `[watchdog] killed hung index pid ${pid}\n`);
+      fs.appendFileSync(logPath, `[watchdog] killed pid ${pid}\n`);
     } catch { /* already dead */ }
   }
+}
+
+/** Keep the oldest index process (lowest PID); kill duplicate indexers. */
+function dedupeIndexProcesses(city, logPath) {
+  const pids = findIndexPids(city);
+  if (pids.length <= 1) return pids;
+  const keep = Math.min(...pids);
+  const extras = pids.filter((p) => p !== keep);
+  killPids(extras, logPath);
+  fs.appendFileSync(
+    logPath,
+    `[watchdog] deduped index: kept pid ${keep}, killed [${extras.join(",")}]\n`,
+  );
+  return [keep];
+}
+
+function findWatchPids(city) {
+  return findCityLaunchPids(city, "watch");
+}
+
+/** Keep one watch process per city; kill duplicates. */
+function dedupeWatchProcesses(city, logPath) {
+  const pids = findWatchPids(city);
+  if (pids.length <= 1) return pids;
+  const keep = Math.min(...pids);
+  const extras = pids.filter((p) => p !== keep);
+  killPids(extras, logPath);
+  fs.appendFileSync(
+    logPath,
+    `[watchdog] deduped watch: kept pid ${keep}, killed [${extras.join(",")}]\n`,
+  );
+  return [keep];
+}
+
+function spawnIndexResume(city, mode, logPath, state, now, reason) {
+  const alive = findIndexPids(city);
+  if (alive.length) {
+    fs.appendFileSync(logPath, `[watchdog] skip resume (${reason}): index already running pid ${alive.join(",")}\n`);
+    return null;
+  }
+  spawnDetached(
+    ["scripts/city-launch.js", `--city=${city}`, `--mode=${mode}`, "--phase=index", "--resume"],
+    logPath,
+  );
+  state.lastResumeAt = now;
+  state.lastFixAt = now;
+  return reason;
 }
 
 async function snapshot(city) {
@@ -141,13 +199,28 @@ async function snapshot(city) {
   const { data: rtRows } = await db.from("v2_room_types_index").select("hotel_id").eq("city", city);
   const searchHotels = new Set((rtRows || []).map((r) => r.hotel_id)).size;
 
+  const { count: hotelPublicRows } = await db
+    .from("v2_room_inventory")
+    .select("*", { count: "exact", head: true })
+    .eq("city", city)
+    .eq("room_name", "__hotel_public__");
+
   const { data: nbhds } = await db
     .from("neighborhoods")
     .select("name, vibe_last_computed_at")
     .eq("city", city);
 
   const prog = st?.index_progress || {};
-  const cap = prog.index_cap ?? 4000;
+  let cap = prog.index_cap;
+  if (cap == null) {
+    try {
+      const { resolveCityConfig, resolveLaunchProfile } = require("./city-registry");
+      const mode = process.env.V2_LAUNCH_MODE || "cost";
+      cap = resolveLaunchProfile(resolveCityConfig(city), mode).indexCap || 4000;
+    } catch {
+      cap = 4000;
+    }
+  }
   const cacheHotels = counts.v2_hotels_cache;
 
   return {
@@ -162,6 +235,14 @@ async function snapshot(city) {
       search_hotels: searchHotels,
       search_lag: cacheHotels - searchHotels,
       queue: prog.queue_offset != null ? `${prog.queue_offset}/${prog.queue_total}` : null,
+      batch: prog.caption_mode === "batch" ? {
+        phase: prog.batch_phase,
+        ingest: prog.batch_total
+          ? `${prog.batch_offset ?? 0}/${prog.batch_total}`
+          : null,
+        ingested: prog.batch_ingested ?? 0,
+        queued: prog.photos_queued ?? 0,
+      } : null,
       updated_at: st?.updated_at,
       heartbeat_ms: st?.updated_at ? Date.now() - new Date(st.updated_at).getTime() : null,
       last_error: st?.last_error,
@@ -172,18 +253,28 @@ async function snapshot(city) {
       with_vibe: (nbhds || []).filter((n) => n.vibe_last_computed_at).length,
       names: (nbhds || []).map((n) => n.name),
     },
+    post_index: {
+      hotel_public_rows: hotelPublicRows ?? 0,
+    },
   };
 }
 
-function formatReport(s, actions = []) {
+function formatReport(s, actions = [], state = {}) {
   const lines = [
     `\n=== ${s.ts} ===`,
     `INDEX: ${s.index.status} | ${s.index.hotels}/${s.index.cap} (${s.index.pct}%) | photos=${s.index.photos} | search=${s.index.search_hotels} (lag ${s.index.search_lag})`,
     s.index.queue ? `  queue: ${s.index.queue}` : "",
+    s.index.batch?.phase
+      ? `  batch: phase=${s.index.batch.phase} ingest=${s.index.batch.ingest} ingested=${s.index.batch.ingested} queued=${s.index.batch.queued}`
+      : "",
     s.index.updated_at
       ? `  heartbeat: ${Math.round((s.index.heartbeat_ms || 0) / 60000)}m ago`
       : "",
     s.index.last_error ? `  ERROR: ${s.index.last_error}` : "",
+    s.index.status === "complete"
+      ? `POST-INDEX: public=${s.post_index?.hotel_public_rows ?? 0} | nbhd_vibes=${s.neighborhoods.with_vibe}/${s.neighborhoods.count}` +
+        (state.postIndexComplete ? " | ✓ pipeline done" : state.postIndexSpawnedAt ? " | running…" : " | pending")
+      : "",
     `NBHD: ${s.neighborhoods.count} rows | ${s.neighborhoods.with_vibe} with vibes`,
     s.neighborhoods.names.length
       ? `  areas: ${s.neighborhoods.names.join(", ")}`
@@ -196,33 +287,86 @@ function formatReport(s, actions = []) {
 /**
  * @returns {Promise<string[]>} human-readable actions taken
  */
-async function checkAndFix(s, { city, logPath, statePath, autoFix = true }) {
+async function checkPostIndexPipeline(s, { city, logPath, state, mode = "cost", now = Date.now() }) {
+  const actions = [];
+  if (state.postIndexComplete) return actions;
+
+  const postPids = findCityLaunchPids(city, "post-index");
+  const nbhdReady = s.neighborhoods.count >= 5 && s.neighborhoods.with_vibe >= s.neighborhoods.count;
+  const publicReady = (s.post_index?.hotel_public_rows || 0) > 100;
+
+  if (nbhdReady && publicReady && s.index.search_lag < SEARCH_LAG_MIN) {
+    state.postIndexComplete = true;
+    actions.push("POST-INDEX: readiness signals OK — pipeline complete");
+    return actions;
+  }
+
+  if (!state.postIndexSpawnedAt && postPids.length === 0) {
+    spawnDetached(
+      ["scripts/city-launch.js", `--city=${city}`, `--mode=${mode}`, "--phase=post-index"],
+      logPath,
+    );
+    state.postIndexSpawnedAt = now;
+    actions.push(
+      "AUTO-POST-INDEX: spawned classify-public → neighborhoods → repair-fences → coverage → readiness",
+    );
+    return actions;
+  }
+
+  if (state.postIndexSpawnedAt && postPids.length === 0 && now - state.postIndexSpawnedAt > 30 * 60 * 1000) {
+    if (!state.postIndexRetriedAt || now - state.postIndexRetriedAt > 60 * 60 * 1000) {
+      spawnDetached(
+        ["scripts/city-launch.js", `--city=${city}`, `--mode=${mode}`, "--phase=post-index"],
+        logPath,
+      );
+      state.postIndexRetriedAt = now;
+      actions.push("AUTO-POST-INDEX-RETRY: previous post-index chain exited — respawning");
+    }
+  } else if (postPids.length) {
+    actions.push(`POST-INDEX: running (pid ${postPids.join(",")})`);
+  }
+
+  return actions;
+}
+
+async function checkAndFix(s, { city, logPath, statePath, autoFix = true, mode = "cost" }) {
   if (!autoFix) return [];
-  if (s.index.status === "complete" || s.index.hotels >= s.index.cap) return [];
 
   const state = loadState(statePath);
   const now = Date.now();
   const actions = [];
-  const stale = (s.index.heartbeat_ms || 0) > STALE_MS;
-  const indexPids = findIndexPids(city);
 
-  if (s.index.status === "indexing" && stale && now - state.lastResumeAt > COOLDOWN_MS) {
-    if (indexPids.length) {
-      killPids(indexPids, logPath);
+  if (s.index.status === "complete") {
+    actions.push(...await checkPostIndexPipeline(s, { city, logPath, state, mode, now }));
+    if (actions.length) saveState(statePath, state);
+    return actions;
+  }
+
+  const stale = (s.index.heartbeat_ms || 0) > STALE_MS;
+  dedupeIndexProcesses(city, logPath);
+  dedupeWatchProcesses(city, logPath);
+  const indexPids = findIndexPids(city);
+  const batchParts = String(s.index.batch?.ingest || "0/0").split("/");
+  const batchOffset = Number(batchParts[0]) || 0;
+  const batchTotal = Number(batchParts[1]) || 0;
+  const batchIncomplete = s.index.batch?.phase === "batch" && batchTotal > 0 && batchOffset < batchTotal;
+
+  if (batchIncomplete && indexPids.length > 0) {
+    actions.push(`BATCH-INGEST: ${s.index.batch.ingest} — index pid ${indexPids.join(",")} (alive, no resume)`);
+  } else if (batchIncomplete && !indexPids.length && now - state.lastResumeAt > COOLDOWN_MS) {
+    const r = spawnIndexResume(city, mode, logPath, state, now, "batch ingest incomplete, no index process");
+    if (r) actions.push(`AUTO-RESUME: ${r}`);
+  } else if (s.index.status === "indexing" && stale && !batchIncomplete && now - state.lastResumeAt > COOLDOWN_MS) {
+    if (indexPids.length) killPids(indexPids, logPath);
+    const r = spawnIndexResume(city, mode, logPath, state, now,
+      `stale heartbeat ${Math.round((s.index.heartbeat_ms || 0) / 60000)}m`);
+    if (r) {
+      actions.push(`AUTO-RESUME: ${r}` + (indexPids.length ? ` (killed ${indexPids.length} process(es))` : ""));
     }
-    spawnDetached(
-      ["scripts/city-launch.js", `--city=${city}`, "--phase=index", "--resume"],
-      logPath,
-    );
-    actions.push(
-      `AUTO-RESUME: no heartbeat for ${Math.round(s.index.heartbeat_ms / 60000)}m` +
-        (indexPids.length ? ` (killed ${indexPids.length} stale process(es))` : ""),
-    );
-    state.lastResumeAt = now;
-    state.lastFixAt = now;
   }
 
   if (
+    s.index.status === "indexing" &&
     s.index.search_lag >= SEARCH_LAG_MIN &&
     s.index.hotels > 0 &&
     now - state.lastRebuildAt > COOLDOWN_MS
@@ -246,6 +390,13 @@ module.exports = {
   snapshot,
   formatReport,
   checkAndFix,
+  listNodeProcesses,
+  findCityLaunchPids,
+  findIndexPids,
+  findWatchPids,
+  dedupeIndexProcesses,
+  dedupeWatchProcesses,
+  killPids,
   STALE_MS,
   SEARCH_LAG_MIN,
 };

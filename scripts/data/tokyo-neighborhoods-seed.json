@@ -1,0 +1,121 @@
+[
+  {
+    "name": "Shinjuku",
+    "bbox": { "lat_min": 35.688, "lat_max": 35.705, "lon_min": 139.688, "lon_max": 139.708 },
+    "vibe_short": "Neon towers, nightlife, ramen alleys",
+    "vibe_long": "Tokyo's dense west-side hub — skyscrapers, izakaya lanes, and late-night energy around the station.",
+    "tags": ["nightlife", "first-timers", "shopping", "business"],
+    "visitor_type": "both",
+    "walkability_dining": 9,
+    "walkability_tourist_spots": 7,
+    "green_spaces": "some",
+    "skyline_character": "high_rise",
+    "street_energy": "high",
+    "photo_queries": {
+      "icon_spots": ["Shinjuku Tokyo neon cityscape", "Tokyo Metropolitan Government Building night"],
+      "restaurants": ["Omoide Yokocho Shinjuku alley", "Shinjuku izakaya lane Tokyo"]
+    }
+  },
+  {
+    "name": "Shibuya",
+    "bbox": { "lat_min": 35.655, "lat_max": 35.672, "lon_min": 139.692, "lon_max": 139.708 },
+    "vibe_short": "Crossing crowds, youth culture, fashion",
+    "vibe_long": "Iconic scramble crossing, boutique shopping, and creative street culture south of the station.",
+    "tags": ["first-timers", "shopping", "nightlife", "walkable"],
+    "visitor_type": "first-timers",
+    "walkability_dining": 9,
+    "walkability_tourist_spots": 9,
+    "green_spaces": "minimal",
+    "skyline_character": "high_rise",
+    "street_energy": "high",
+    "photo_queries": {
+      "icon_spots": ["Shibuya Crossing Tokyo", "Shibuya scramble intersection night"],
+      "street_feel": ["Shibuya Center Street fashion Tokyo"]
+    }
+  },
+  {
+    "name": "Ginza",
+    "bbox": { "lat_min": 35.663, "lat_max": 35.675, "lon_min": 139.758, "lon_max": 139.775 },
+    "vibe_short": "Luxury shopping, polished boulevards",
+    "vibe_long": "Upscale department stores, art galleries, and refined dining on wide tree-lined streets.",
+    "tags": ["luxury", "shopping", "culture", "walkable"],
+    "visitor_type": "both",
+    "walkability_dining": 8,
+    "walkability_tourist_spots": 8,
+    "green_spaces": "minimal",
+    "skyline_character": "mid_rise",
+    "street_energy": "medium",
+    "photo_queries": {
+      "shops": ["Ginza luxury shopping street Tokyo", "Ginza Wako clock tower"],
+      "street_feel": ["Ginza boulevard Tokyo evening"]
+    }
+  },
+  {
+    "name": "Asakusa",
+    "bbox": { "lat_min": 35.708, "lat_max": 35.718, "lon_min": 139.790, "lon_max": 139.805 },
+    "vibe_short": "Temple district, traditional streets",
+    "vibe_long": "Senso-ji temple, nakamise shopping street, and old-Tokyo atmosphere along the Sumida.",
+    "tags": ["first-timers", "culture", "historic", "walkable"],
+    "visitor_type": "first-timers",
+    "walkability_dining": 8,
+    "walkability_tourist_spots": 10,
+    "green_spaces": "some",
+    "skyline_character": "low_mid",
+    "street_energy": "medium",
+    "photo_queries": {
+      "icon_spots": ["Senso-ji temple Asakusa Tokyo", "Kaminarimon gate Asakusa"],
+      "street_feel": ["Nakamise shopping street Asakusa"]
+    }
+  },
+  {
+    "name": "Yanaka",
+    "bbox": { "lat_min": 35.718, "lat_max": 35.728, "lon_min": 139.762, "lon_max": 139.778 },
+    "vibe_short": "Old Tokyo lanes, temples, cats",
+    "vibe_long": "Quiet wooden houses, cemetery paths, and small galleries — a slower, local side of the city.",
+    "tags": ["returning", "culture", "walkable", "local"],
+    "visitor_type": "returning",
+    "walkability_dining": 7,
+    "walkability_tourist_spots": 6,
+    "green_spaces": "some",
+    "skyline_character": "low_mid",
+    "street_energy": "low",
+    "photo_queries": {
+      "street_feel": ["Yanaka Ginza shopping street Tokyo", "Yanaka traditional neighborhood Tokyo"],
+      "greenery": ["Yanaka cemetery cherry trees Tokyo"]
+    }
+  },
+  {
+    "name": "Tsukiji",
+    "bbox": { "lat_min": 35.658, "lat_max": 35.668, "lon_min": 139.768, "lon_max": 139.785 },
+    "vibe_short": "Fish market, sushi mornings",
+    "vibe_long": "Outer market stalls, sushi counters, and waterfront walks near the former inner market site.",
+    "tags": ["foodie", "first-timers", "walkable", "culture"],
+    "visitor_type": "first-timers",
+    "walkability_dining": 9,
+    "walkability_tourist_spots": 7,
+    "green_spaces": "minimal",
+    "skyline_character": "mid_rise",
+    "street_energy": "medium",
+    "photo_queries": {
+      "restaurants": ["Tsukiji outer market Tokyo", "Tsukiji sushi counter Tokyo"],
+      "street_feel": ["Tsukiji market alley Tokyo morning"]
+    }
+  },
+  {
+    "name": "Shimokitazawa",
+    "bbox": { "lat_min": 35.655, "lat_max": 35.672, "lon_min": 139.660, "lon_max": 139.682 },
+    "vibe_short": "Vintage shops, indie cafes, bohemian",
+    "vibe_long": "Small theaters, thrift stores, and cozy coffee spots in a walkable low-rise maze west of Shibuya.",
+    "tags": ["returning", "artsy", "local", "walkable"],
+    "visitor_type": "returning",
+    "walkability_dining": 8,
+    "walkability_tourist_spots": 5,
+    "green_spaces": "minimal",
+    "skyline_character": "low_mid",
+    "street_energy": "medium",
+    "photo_queries": {
+      "cafes": ["Shimokitazawa cafe street Tokyo", "Shimokitazawa vintage shop Tokyo"],
+      "street_feel": ["Shimokitazawa narrow street Tokyo"]
+    }
+  }
+]

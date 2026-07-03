@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 require("dotenv").config();
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
 const { createClient } = require("@supabase/supabase-js");
 const {
   parseStructuredCaption,
@@ -8,11 +11,28 @@ const {
   AREA_FACT_KEYS,
   VISUAL_STYLE_FACT_KEYS,
 } = require("./fact-catalog");
+const { buildRoomCaptionPrompt } = require("./v2-caption-prompt");
+const {
+  extractCaptionFromBatchLine,
+  getBatchJob,
+  batchState,
+  isTerminalBatchState,
+  isBatchSuccess,
+  submitBatchCaptionJob,
+  tryCompleteBatchJob,
+} = require("./gemini-batch");
 
 // How many of `v2_hotels_cache.hotel_photos` to caption per hotel. LiteAPI
 // returns up to ~30 near-duplicates for chain hotels; the first 12 cover
 // lobby + bar + pool + facade with diminishing returns after that.
-const HOTEL_PUBLIC_PHOTOS_PER_HOTEL = 12;
+const HOTEL_PUBLIC_PHOTOS_PER_HOTEL = Math.max(
+  1,
+  Number(process.env.V2_HOTEL_PUBLIC_CAP || process.env.HP_PHOTOS_PER_HOTEL) || 12,
+);
+const MAX_PHOTOS_PER_ROOM = Math.max(
+  1,
+  Number(process.env.V2_MAX_PHOTOS_PER_ROOM) || 8,
+);
 // Extractor version stamp on hotel-public fact rows. Bump on prompt changes.
 const HOTEL_PUBLIC_EXTRACTOR_VERSION = "v2-hp-1";
 const HOTEL_PUBLIC_ROOM_NAME    = "__hotel_public__";
@@ -71,6 +91,12 @@ const SKIP_HOTEL_PUBLIC = process.env.V2_SKIP_HOTEL_PUBLIC === "1"
   || (process.env.V2_SKIP_HOTEL_PUBLIC !== "0" && !!process.env.RENDER);
 const PROGRESS_EVERY_HOTELS = Math.max(5, Number(process.env.V2_PROGRESS_EVERY) || 25);
 const CAPTION_RATE_PER_MIN = Math.max(100, Number(process.env.V2_CAPTION_RATE_PER_MIN) || 1500);
+const CAPTION_MODE = (process.env.V2_CAPTION_MODE || "sync").toLowerCase();
+const BATCH_CHUNK_SIZE = Math.max(10, Number(process.env.V2_BATCH_CHUNK_SIZE) || 200);
+const BATCH_PARALLEL = Math.max(1, Number(process.env.V2_BATCH_PARALLEL) || 1);
+const BATCH_IMAGE_CONCURRENCY = Math.max(2, Number(process.env.V2_BATCH_IMAGE_CONCURRENCY) || 8);
+const BATCH_POLL_MS = Math.max(5000, Number(process.env.V2_BATCH_POLL_MS) || 30000);
+const BATCH_INGEST_CONCURRENCY = Math.max(1, Number(process.env.V2_BATCH_INGEST_CONCURRENCY) || 4);
 const MAX_IMAGE_BYTES = Math.max(400_000, Number(process.env.V2_MAX_IMAGE_BYTES) || 1_800_000);
 let _capWindow = Date.now();
 let _capCount = 0;
@@ -163,125 +189,7 @@ async function geminiCaptionInner(imageUrl, photoContext = {}, retries = 5) {
     const img = await fetchImageB64(imageUrl);
     if (!img) return null;
     const { b64, mime } = img;
-    const isLikelyBath = /bath/i.test(photoContext.roomName || "") || photoContext.type === "bathroom";
-    const prompt = [
-      "Analyze this hotel room photo. For each field answer ONLY: yes | no | unknown",
-      "Use EXACTLY these field names and format (one per line, no extra text):",
-      "PHOTO_TYPE: bedroom|bathroom|living|view|other",
-      // Bathroom (answer unknown if not a bathroom)
-      "DOUBLE_SINKS: yes|no|unknown",
-      "SOAKING_TUB: yes|no|unknown",
-      "BATHTUB: yes|no|unknown",
-      "RAINFALL_SHOWER: yes|no|unknown",
-      "WALK_IN_SHOWER: yes|no|unknown",
-      "HANDHELD_SHOWER_WAND: yes|no|unknown",
-      "GLASS_BATHROOM_WALL: yes|no|unknown",
-      "STONE_BATHROOM_SURFACES: yes|no|unknown",
-      "NATURAL_LIGHT_BATHROOM: yes|no|unknown",
-      "HEATED_TOWEL_RAIL: yes|no|unknown",
-      "BIDET: yes|no|unknown",
-      "SEPARATE_TOILET_DOOR: yes|no|unknown",
-      "ANTI_FOG_MIRROR: yes|no|unknown",
-      "MAKEUP_VANITY: yes|no|unknown",
-      "TUB_AND_SHOWER_SEPARATE: yes|no|unknown",
-      "COUNTER_SPACE_GENEROUS: yes|no|unknown",
-      "ROLL_IN_SHOWER: yes|no|unknown",
-      "GRAB_BARS: yes|no|unknown",
-      // Bedroom / layout
-      "KING_BED: yes|no|unknown",
-      "CANOPY_BED: yes|no|unknown",
-      "FLOOR_TO_CEILING_WINDOWS: yes|no|unknown",
-      "PRIVATE_BALCONY: yes|no|unknown",
-      "JULIETTE_BALCONY: yes|no|unknown",
-      "HIGH_CEILINGS: yes|no|unknown",
-      "OPEN_PLAN: yes|no|unknown",
-      "LOFT_LAYOUT: yes|no|unknown",
-      "WALK_IN_CLOSET: yes|no|unknown",
-      "KITCHENETTE: yes|no|unknown",
-      "SWIM_UP_ACCESS: yes|no|unknown",
-      "SOFA_BED: yes|no|unknown",
-      "DAYBED_WINDOW_NOOK: yes|no|unknown",
-      "DINING_TABLE: yes|no|unknown",
-      "FULL_LENGTH_MIRROR: yes|no|unknown",
-      "DIVIDED_SEATING: yes|no|unknown",
-      // Flooring & surfaces
-      "HARDWOOD_FLOOR: yes|no|unknown",
-      "STONE_MARBLE_FLOOR: yes|no|unknown",
-      "POLISHED_CONCRETE_FLOOR: yes|no|unknown",
-      "CARPET_FLOOR: yes|no|unknown",
-      "AREA_RUGS: yes|no|unknown",
-      "STATEMENT_WALLPAPER: yes|no|unknown",
-      "EXPOSED_BRICK: yes|no|unknown",
-      "EXPOSED_WOOD_BEAMS: yes|no|unknown",
-      // Amenities
-      "WORK_DESK: yes|no|unknown",
-      "ESPRESSO_MACHINE: yes|no|unknown",
-      "INDOOR_PLANTS: yes|no|unknown",
-      "COCKTAIL_BAR_STATION: yes|no|unknown",
-      "MINI_FRIDGE: yes|no|unknown",
-      "MICROWAVE: yes|no|unknown",
-      "LAUNDRY_IN_ROOM: yes|no|unknown",
-      "RECORD_PLAYER: yes|no|unknown",
-      "SMART_CONTROLS: yes|no|unknown",
-      "INDIVIDUAL_THERMOSTAT: yes|no|unknown",
-      "CEILING_FAN: yes|no|unknown",
-      // Light & mood
-      "HIGH_NATURAL_LIGHT: yes|no|unknown",
-      "DIMMABLE_LIGHTING: yes|no|unknown",
-      "WARM_LIGHTING: yes|no|unknown",
-      "ACCENT_COVE_LIGHTING: yes|no|unknown",
-      "FLOOR_LAMPS: yes|no|unknown",
-      "READING_LIGHTS: yes|no|unknown",
-      "BLACKOUT_SHUTTERS: yes|no|unknown",
-      "STATEMENT_FIXTURE: yes|no|unknown",
-      "ROMANTIC_LIGHTING: yes|no|unknown",
-      // Style
-      "MINIMALIST_STYLE: yes|no|unknown",
-      "MOODY_DARK_STYLE: yes|no|unknown",
-      "EARTH_TONE_PALETTE: yes|no|unknown",
-      "VIBRANT_COLORFUL: yes|no|unknown",
-      "ORGANIC_WOOD_HEAVY: yes|no|unknown",
-      "MID_CENTURY_MODERN: yes|no|unknown",
-      "VINTAGE_FURNITURE: yes|no|unknown",
-      // Visual style enum — pick EXACTLY ONE as `yes`, the other four as `no` (mutex).
-      // This drives the boop wizard's stayVibe ranking (sleek_polished etc.). Unlike
-      // the other style booleans above (which Gemini over-extracts, hitting 80-98%
-      // coverage and providing zero discrimination), the enum is forced single-choice
-      // so the room-level majority vote can pick a winner.
-      "VISUAL_STYLE_SLEEK_POLISHED: yes|no|unknown",
-      "VISUAL_STYLE_COZY_WARM: yes|no|unknown",
-      "VISUAL_STYLE_VIBRANT_ECLECTIC: yes|no|unknown",
-      "VISUAL_STYLE_MOODY_DARK: yes|no|unknown",
-      "VISUAL_STYLE_CLASSIC_TRADITIONAL: yes|no|unknown",
-      // Views
-      "SKYLINE_VIEW: yes|no|unknown",
-      "WATER_VIEW: yes|no|unknown",
-      "GREEN_VIEW: yes|no|unknown",
-      "COURTYARD_VIEW: yes|no|unknown",
-      "LANDMARK_VIEW: yes|no|unknown",
-      "HIGH_FLOOR: yes|no|unknown",
-      "STREET_LEVEL_VIEW: yes|no|unknown",
-      "BALCONY_FURNITURE: yes|no|unknown",
-      "PRIVACY_SHEERS: yes|no|unknown",
-      "",
-      "STRICT RULES — read before answering:",
-      "- DOUBLE_SINKS: yes ONLY when you can clearly see TWO separate sink basins/bowls each with its own faucet. A single wide rectangular trough sink = no. If only one faucet visible = no. When unsure = unknown.",
-      "- SOAKING_TUB: yes ONLY for a deep freestanding or built-in soaking tub. A standard shallow bathtub = no for SOAKING_TUB but yes for BATHTUB.",
-      "- WALK_IN_SHOWER: yes ONLY if the shower has no step-over barrier and you can walk straight in. A shower with a small lip or curb = no.",
-      "- RAINFALL_SHOWER: yes ONLY if an overhead ceiling-mounted rainfall showerhead is clearly visible.",
-      "- PRIVATE_BALCONY: yes ONLY if an outdoor balcony/terrace attached to this specific room is visible. A view photo without balcony railings = no.",
-      "- FLOOR_TO_CEILING_WINDOWS: yes ONLY if windows extend from floor to ceiling or very close (>85% of wall height).",
-      "- VISUAL_STYLE_*: pick EXACTLY ONE as `yes`, the other four MUST be `no` (not `unknown`). Lean toward `unknown` for ALL FIVE when the room is a plain, generic, budget room with no clear aesthetic. Definitions:",
-      "    • SLEEK_POLISHED      — high-end modern hotel aesthetic: REQUIRES ≥2 of {polished marble/stone/glass dominate, crisp uncluttered architectural lines, monochrome neutral palette, obvious post-2015 fit-out}. DISQUALIFIES: warm-wood headboards dominating the frame, printed/colorful bedspreads, dated furniture, ornate trim, brown/beige earth-tone walls, plain budget rooms.",
-      "    • COZY_WARM           — warm traditional lived-in: REQUIRES ≥2 of {warm-tone palette dominates (brown/beige/cream/terracotta/honey wood), soft layered textiles, traditional homey furnishings}. DISQUALIFIES: clinical minimalist look, bold colours.",
-      "    • VIBRANT_ECLECTIC    — REQUIRES ≥1 of {saturated bold wall colour, strong graphic pattern dominating, intentionally mixed-eras designer furnishings}. DISQUALIFIES: subdued neutral schemes.",
-      "    • MOODY_DARK          — REQUIRES BOTH dominant dark walls/finishes AND dim dramatic low-key lighting. A dim photo of a light-walled room = no.",
-      "    • CLASSIC_TRADITIONAL — REQUIRES ≥2 of {ornate mouldings/cornicing/panelling, antique-style carved/gilt furniture, brocade/damask/tufted upholstery or formal drapery}. DISQUALIFIES: contemporary minimalist look.",
-      "  If the photo is not a room interior (exterior, map, food, etc.) OR is a plain generic budget room without a clear dominant aesthetic, answer all five visual styles as `unknown`.",
-      `Context: room="${photoContext.roomName || "unknown"}" type="${photoContext.type || "other"}"`,
-      isLikelyBath ? "This is likely a bathroom — answer all bathroom fields carefully." : "Answer bathroom fields as unknown unless clearly visible.",
-      "Only answer yes for features CLEARLY and UNAMBIGUOUSLY visible in this photo. When in doubt = unknown.",
-    ].join("\n");
+    const prompt = buildRoomCaptionPrompt(photoContext);
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${GEMINI_KEY}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -342,6 +250,414 @@ async function upsertV2Facts(db, rows) {
     onConflict: "hotel_id,room_type_id,photo_url,fact_key",
   });
   if (error) throw error;
+}
+
+function citySlug(city) {
+  return String(city).toLowerCase().replace(/\s+/g, "-");
+}
+
+function getBatchQueuePath(city) {
+  const dir = path.join(process.cwd(), "logs", `batch-${citySlug(city)}`);
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, "pending.jsonl");
+}
+
+function photoBatchKey(hotelId, photoUrl) {
+  return crypto.createHash("sha256").update(`${hotelId}|${photoUrl}`).digest("hex").slice(0, 20);
+}
+
+function readPendingQueue(queuePath) {
+  if (!fs.existsSync(queuePath)) return [];
+  const lines = fs.readFileSync(queuePath, "utf8").split("\n");
+  const out = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try { out.push(JSON.parse(trimmed)); } catch (_) { /* skip */ }
+  }
+  return out;
+}
+
+function appendPendingPhotos(queuePath, rows) {
+  if (!rows.length) return;
+  const payload = rows.map((r) => `${JSON.stringify(r)}\n`).join("");
+  fs.appendFileSync(queuePath, payload, "utf8");
+}
+
+async function applyPhotoCaptionResult(db, {
+  hotelId, city, cc, photo, caption,
+}) {
+  if (!caption) return 0;
+  const detectedType = (caption.match(/PHOTO[_ ]TYPE:\s*([^\n\r]+)/i)?.[1] || photo.type || "other")
+    .toLowerCase()
+    .trim();
+  const facts = parseStructuredCaption(caption);
+  await db.from("v2_room_inventory").upsert({
+    hotel_id: hotelId,
+    city,
+    country_code: cc,
+    room_name: photo.roomName,
+    room_type_id: photo.roomTypeId || null,
+    photo_url: photo.url,
+    photo_type: detectedType,
+    source: "vision",
+  }, { onConflict: "hotel_id,room_type_id,photo_url" });
+  const stamp = new Date().toISOString();
+  const factRows = facts.map((f) => ({
+    hotel_id: hotelId,
+    room_type_id: photo.roomTypeId || null,
+    city,
+    country_code: cc,
+    room_name: photo.roomName,
+    photo_url: photo.url,
+    fact_key: f.fact_key,
+    fact_value: f.fact_value,
+    confidence: f.confidence,
+    source: f.source || "vision",
+    extractor_version: "v2-facts-1",
+    updated_at: stamp,
+  }));
+  if (factRows.length) await upsertV2Facts(db, factRows);
+  return 1;
+}
+
+async function fetchImagesForBatch(items, concurrency = BATCH_IMAGE_CONCURRENCY) {
+  const slot = createSemaphore(concurrency);
+  const ready = [];
+  let skipped = 0;
+  await Promise.all(items.map((meta) => slot(async () => {
+    const img = await fetchImageB64(meta.photo_url);
+    if (!img) {
+      skipped++;
+      return;
+    }
+    ready.push({
+      key: meta.key,
+      b64: img.b64,
+      mime: img.mime,
+      prompt: buildRoomCaptionPrompt({ type: meta.photo_type, roomName: meta.room_name }),
+      meta,
+    });
+  })));
+  return { ready, skipped };
+}
+
+async function ingestBatchChunk(db, displayCity, cc, chunkMeta, byKey) {
+  const slot = createSemaphore(BATCH_INGEST_CONCURRENCY);
+  const results = await Promise.all(chunkMeta.map((meta) => slot(async () => {
+    const row = byKey.get(meta.key);
+    const caption = row ? extractCaptionFromBatchLine(row) : null;
+    const photo = {
+      roomName: meta.room_name,
+      roomTypeId: meta.room_type_id,
+      url: meta.photo_url,
+      type: meta.photo_type,
+    };
+    if (!caption) return { ingested: 0, failed: 1 };
+    const n = await applyPhotoCaptionResult(db, {
+      hotelId: meta.hotel_id,
+      city: meta.city || displayCity,
+      cc: meta.country_code || cc,
+      photo,
+      caption,
+    });
+    return { ingested: n, failed: 0 };
+  })));
+  return results.reduce(
+    (acc, r) => ({ ingested: acc.ingested + r.ingested, failed: acc.failed + r.failed }),
+    { ingested: 0, failed: 0 },
+  );
+}
+
+function contiguousBatchOffset(pendingLen, chunkSize, ingestedChunks) {
+  const totalChunks = Math.ceil(pendingLen / chunkSize);
+  let offset = 0;
+  for (let c = 1; c <= totalChunks; c++) {
+    if (!ingestedChunks.has(c)) break;
+    offset += Math.min(chunkSize, pendingLen - (c - 1) * chunkSize);
+  }
+  return offset;
+}
+
+function chunkMetaSlice(pending, chunkNum, chunkSize) {
+  const offset = (chunkNum - 1) * chunkSize;
+  return pending.slice(offset, offset + chunkSize);
+}
+
+async function pollUntilBatchDone(jobName, { pollMs, onPoll, expectedCount }) {
+  for (;;) {
+    const tick = await tryCompleteBatchJob(jobName, { expectedCount });
+    if (tick.done) return tick;
+    if (onPoll) onPoll(tick.state);
+    await new Promise((r) => setTimeout(r, pollMs));
+  }
+}
+
+async function processBatchChunk({
+  db,
+  displayCity,
+  cc,
+  pending,
+  chunkNum,
+  existingJobName,
+  shared,
+  writeProgress,
+  queuePath,
+}) {
+  const chunkMeta = chunkMetaSlice(pending, chunkNum, BATCH_CHUNK_SIZE);
+  const alreadyDone = await loadInventoriedPhotoKeys(
+    db,
+    displayCity,
+    chunkMeta.map((m) => m.photo_url),
+  );
+  const todoMeta = chunkMeta.filter((m) => !alreadyDone.has(m.key));
+  console.log(
+    `[v2-batch] chunk ${chunkNum}: ${chunkMeta.length} photos, ${todoMeta.length} to caption…`,
+  );
+
+  if (!todoMeta.length) {
+    await shared.lock(async () => {
+      shared.ingestedChunks.add(chunkNum);
+      shared.offset = contiguousBatchOffset(pending.length, BATCH_CHUNK_SIZE, shared.ingestedChunks);
+      if (writeProgress) {
+        await writeProgress(shared.progressPatch(queuePath, pending.length));
+      }
+    });
+    return { ingested: 0, failed: 0, chunkNum };
+  }
+
+  let jobName = existingJobName;
+  let skipped = 0;
+  let submittedCount = 0;
+  let submittedKeys = null;
+
+  if (existingJobName) {
+    try {
+      const live = await getBatchJob(existingJobName);
+      const liveState = batchState(live);
+      if (isTerminalBatchState(liveState) && !isBatchSuccess(liveState)) {
+        console.warn(`[v2-batch] stale job ${existingJobName} ended ${liveState} — submitting fresh`);
+        jobName = null;
+      }
+    } catch {
+      jobName = null;
+    }
+  }
+
+  const onPoll = () => {
+    if (writeProgress) {
+      writeProgress(shared.progressPatch(queuePath, pending.length)).catch(() => {});
+    }
+  };
+
+  if (!jobName) {
+    const fetched = await fetchImagesForBatch(todoMeta);
+    const ready = fetched.ready;
+    skipped = fetched.skipped;
+    if (skipped) console.warn(`[v2-batch] chunk ${chunkNum}: skipped ${skipped} images (fetch/size)`);
+    if (!ready.length) {
+      await shared.lock(async () => {
+        shared.totalFailed += chunkMeta.length;
+        shared.ingestedChunks.add(chunkNum);
+        shared.offset = contiguousBatchOffset(pending.length, BATCH_CHUNK_SIZE, shared.ingestedChunks);
+        shared.jobs.push({
+          chunk: chunkNum,
+          name: null,
+          requested: chunkMeta.length,
+          submitted: 0,
+          ingested: 0,
+          failed: chunkMeta.length,
+          state: "ingested",
+        });
+        if (writeProgress) await writeProgress(shared.progressPatch(queuePath, pending.length));
+      });
+      return { ingested: 0, failed: chunkMeta.length, chunkNum };
+    }
+
+    submittedCount = ready.length;
+    submittedKeys = new Set(ready.map((r) => r.key));
+
+    await shared.lock(async () => {
+      shared.jobs.push({
+        chunk: chunkNum,
+        name: null,
+        requested: chunkMeta.length,
+        submitted: ready.length,
+        state: "submitting",
+      });
+      if (writeProgress) await writeProgress(shared.progressPatch(queuePath, pending.length));
+    });
+
+    const submitted = await submitBatchCaptionJob(ready, {
+      displayName: `v2-${citySlug(displayCity)}-chunk-${chunkNum}`,
+    });
+    jobName = submitted.jobName;
+
+    await shared.lock(async () => {
+      const idx = shared.jobs.findIndex((j) => j.chunk === chunkNum && j.state === "submitting");
+      const row = {
+        chunk: chunkNum,
+        name: jobName,
+        requested: chunkMeta.length,
+        submitted: submitted.submitted,
+        state: "submitted",
+      };
+      if (idx >= 0) shared.jobs[idx] = row;
+      else shared.jobs.push(row);
+      if (writeProgress) await writeProgress(shared.progressPatch(queuePath, pending.length));
+    });
+  }
+
+  const result = await pollUntilBatchDone(jobName, {
+    pollMs: BATCH_POLL_MS,
+    onPoll,
+    expectedCount: submittedCount || undefined,
+  });
+
+  const metaForIngest = submittedKeys
+    ? todoMeta.filter((m) => submittedKeys.has(m.key))
+    : todoMeta;
+  const { ingested, failed } = await ingestBatchChunk(
+    db,
+    displayCity,
+    cc,
+    metaForIngest,
+    result.byKey,
+  );
+  const chunkFailed = failed + skipped + Math.max(0, todoMeta.length - ingested - failed);
+
+  await shared.lock(async () => {
+    shared.totalIngested += ingested;
+    shared.totalFailed += chunkFailed;
+    shared.ingestedChunks.add(chunkNum);
+    shared.offset = contiguousBatchOffset(pending.length, BATCH_CHUNK_SIZE, shared.ingestedChunks);
+    const ingestedJob = {
+      chunk: chunkNum,
+      name: jobName,
+      requested: chunkMeta.length,
+      submitted: existingJobName ? null : (shared.jobs.find((j) => j.chunk === chunkNum)?.submitted ?? null),
+      ingested,
+      failed: chunkFailed,
+      state: "ingested",
+    };
+    const priorIdx = shared.jobs.findIndex((j) => j.chunk === chunkNum && (j.name === jobName || !j.name));
+    if (priorIdx >= 0) shared.jobs[priorIdx] = { ...shared.jobs[priorIdx], ...ingestedJob };
+    else shared.jobs.push(ingestedJob);
+    if (writeProgress) await writeProgress(shared.progressPatch(queuePath, pending.length));
+  });
+
+  console.log(
+    `[v2-batch] chunk ${chunkNum} done: ingested=${ingested} failed=${chunkFailed} ` +
+    `total=${shared.totalIngested}/${pending.length} offset=${shared.offset}`,
+  );
+  return { ingested, failed: chunkFailed, chunkNum };
+}
+
+async function runBatchIngestPipeline(db, displayCity, cc, queuePath, progress, writeProgress) {
+  const pending = readPendingQueue(queuePath);
+  if (!pending.length) {
+    console.log(`[v2-batch] no pending photos in ${queuePath}`);
+    return { ingested: 0, failed: 0, chunks: 0 };
+  }
+
+  const savedChunkSize = progress?.batch_chunk_size;
+  if (savedChunkSize && savedChunkSize !== BATCH_CHUNK_SIZE) {
+    throw new Error(
+      `[v2-batch] chunk size mismatch: progress=${savedChunkSize} env=${BATCH_CHUNK_SIZE} — ` +
+      `set V2_BATCH_CHUNK_SIZE=${savedChunkSize} to resume`,
+    );
+  }
+
+  const jobs = Array.isArray(progress?.batch_jobs) ? [...progress.batch_jobs] : [];
+  const ingestedChunks = new Set(jobs.filter((j) => j.state === "ingested").map((j) => j.chunk));
+  const submittedByChunk = new Map(
+    jobs.filter((j) => j.state === "submitted" && j.name).map((j) => [j.chunk, j.name]),
+  );
+  const totalChunks = Math.ceil(pending.length / BATCH_CHUNK_SIZE);
+  const pendingChunkNums = [];
+  for (let c = 1; c <= totalChunks; c++) {
+    if (!ingestedChunks.has(c)) pendingChunkNums.push(c);
+  }
+
+  const shared = {
+    jobs,
+    totalIngested: progress?.batch_ingested || 0,
+    totalFailed: progress?.batch_failed || 0,
+    ingestedChunks,
+    offset: progress?.batch_offset || contiguousBatchOffset(pending.length, BATCH_CHUNK_SIZE, ingestedChunks),
+    lock: createSemaphore(1),
+    progressPatch(queuePath, total) {
+      return {
+        batch_phase: "batch",
+        batch_queue_file: queuePath,
+        batch_total: total,
+        batch_offset: this.offset,
+        batch_ingested: this.totalIngested,
+        batch_failed: this.totalFailed,
+        batch_jobs: this.jobs,
+        batch_parallel: BATCH_PARALLEL,
+        batch_chunk_size: BATCH_CHUNK_SIZE,
+        photos_done: this.totalIngested,
+      };
+    },
+  };
+
+  console.log(
+    `[v2-batch] ingest pipeline ${displayCity}: ${pending.length} queued, offset=${shared.offset} ` +
+    `chunk=${BATCH_CHUNK_SIZE} parallel=${BATCH_PARALLEL} pending_chunks=${pendingChunkNums.length}`,
+  );
+
+  const resumeChunks = pendingChunkNums.filter((c) => submittedByChunk.has(c));
+  const freshChunks = pendingChunkNums.filter((c) => !submittedByChunk.has(c));
+  const workQueue = [...resumeChunks, ...freshChunks];
+  let queueIdx = 0;
+
+  async function batchWorker(workerId) {
+    for (;;) {
+      const idx = queueIdx++;
+      if (idx >= workQueue.length) return;
+      const chunkNum = workQueue[idx];
+      try {
+        await processBatchChunk({
+          db,
+          displayCity,
+          cc,
+          pending,
+          chunkNum,
+          existingJobName: submittedByChunk.get(chunkNum) || null,
+          shared,
+          writeProgress,
+          queuePath,
+        });
+      } catch (e) {
+        console.error(`[v2-batch] worker ${workerId} chunk ${chunkNum} failed: ${e.message}`);
+        throw e;
+      }
+    }
+  }
+
+  const nWorkers = Math.min(BATCH_PARALLEL, Math.max(1, workQueue.length));
+  await Promise.all(Array.from({ length: nWorkers }, (_, i) => batchWorker(i + 1)));
+
+  return { ingested: shared.totalIngested, failed: shared.totalFailed, chunks: shared.jobs.length };
+}
+
+async function loadInventoriedPhotoKeys(db, city, photoUrls) {
+  if (!photoUrls.length) return new Set();
+  const keys = new Set();
+  const chunk = 100;
+  for (let i = 0; i < photoUrls.length; i += chunk) {
+    const slice = photoUrls.slice(i, i + chunk);
+    const { data } = await db
+      .from("v2_room_inventory")
+      .select("hotel_id, photo_url")
+      .eq("city", city)
+      .in("photo_url", slice);
+    for (const row of data || []) {
+      keys.add(photoBatchKey(String(row.hotel_id), row.photo_url));
+    }
+  }
+  return keys;
 }
 
 // ── Hotel public-area photo classifier (lobby/pool/bar/...) ─────────────────
@@ -477,6 +793,8 @@ async function clearCityV2Data(db, city) {
   await db.from("v2_room_inventory").delete().eq("city", city);
   await db.from("v2_room_types_index").delete().eq("city", city);
   await db.from("v2_hotels_cache").delete().eq("city", city);
+  const queuePath = getBatchQueuePath(city);
+  if (fs.existsSync(queuePath)) fs.unlinkSync(queuePath);
 }
 
 async function writeIndexProgress(db, city, progress) {
@@ -513,8 +831,12 @@ async function rebuildV2RoomTypesIndex(db, city, { label = "final" } = {}) {
 
 /**
  * Index one catalog hotel. Returns photos added; indexed=false when quality-filtered or detail fetch failed.
+ * When captionMode=batch, queues photos to pending.jsonl instead of calling Gemini sync.
  */
-async function processOneHotel(db, { hotel, city, cc, minRoomPhotos: minRoomPhotosArg = 2, geoQuality = null }) {
+async function processOneHotel(db, {
+  hotel, city, cc, minRoomPhotos: minRoomPhotosArg = 2, geoQuality = null,
+  captionMode = CAPTION_MODE, queuePath = null,
+}) {
   const hotelId = String(hotel.id || hotel.hotelId);
   const detailRes = await liteGet(`/data/hotel?hotelId=${hotelId}`);
   if (!detailRes.ok) return { indexed: false, photosAdded: 0, skippedQuality: false };
@@ -572,7 +894,6 @@ async function processOneHotel(db, { hotel, city, cc, minRoomPhotos: minRoomPhot
     cached_at: new Date().toISOString(),
   }, { onConflict: "hotel_id" });
 
-  const MAX_PHOTOS_PER_ROOM = 8;
   const chosen = [];
   for (const room of detail.rooms || []) {
     const roomName = room.roomName || room.name || "Room";
@@ -587,6 +908,22 @@ async function processOneHotel(db, { hotel, city, cc, minRoomPhotos: minRoomPhot
       chosen.push({ roomName, roomTypeId, url, type: classifyPhoto(p, roomName) });
       roomPhotoCount++;
     }
+  }
+
+  if (captionMode === "batch") {
+    if (!queuePath) throw new Error("batch caption mode requires queuePath");
+    const pendingRows = chosen.map((photo) => ({
+      key: photoBatchKey(hotelId, photo.url),
+      hotel_id: hotelId,
+      city,
+      country_code: cc,
+      room_name: photo.roomName,
+      room_type_id: photo.roomTypeId || null,
+      photo_url: photo.url,
+      photo_type: photo.type,
+    }));
+    appendPendingPhotos(queuePath, pendingRows);
+    return { indexed: true, photosAdded: 0, photosQueued: pendingRows.length, skippedQuality: false };
   }
 
   const captionCache = new Map();
@@ -748,6 +1085,8 @@ async function reindexCityV2(city, limit = 200, forceRebuild = true, opts = {}) 
     Number(opts.indexCapOverride ?? process.env.V2_INDEX_CAP ?? cityCfg.indexCap) || 0,
   );
   const minRoomPhotos = cityCfg.minRoomPhotos;
+  const isBatch = CAPTION_MODE === "batch";
+  const batchQueuePath = isBatch ? getBatchQueuePath(displayCity) : null;
 
   const db = getDb();
   const started = new Date().toISOString();
@@ -803,6 +1142,7 @@ async function reindexCityV2(city, limit = 200, forceRebuild = true, opts = {}) 
   let hotelsSkippedStarFilter = resumeProgress?.skipped_star_filter ?? skippedStarBuilt;
   let hotelsFailed = resumeProgress?.hotels_failed || 0;
   let photosDone = resumeProgress?.photos_done || 0;
+  let photosQueued = resumeProgress?.photos_queued || 0;
   let stoppedAtCap = false;
   let lastHeartbeat = Date.now();
   const HEARTBEAT_MS = Math.max(60_000, Number(process.env.V2_PROGRESS_HEARTBEAT_MS) || 180_000);
@@ -812,7 +1152,7 @@ async function reindexCityV2(city, limit = 200, forceRebuild = true, opts = {}) 
   );
   let lastSearchRebuildCount = resumeProgress?.indexed_in_cache ?? existing.size;
 
-  const snapshotProgress = () => ({
+  const snapshotProgress = (extra = {}) => ({
     queue_offset: queueOffset,
     queue_total: sortedHotels.length,
     catalog_limit: limit,
@@ -823,24 +1163,48 @@ async function reindexCityV2(city, limit = 200, forceRebuild = true, opts = {}) 
     skipped_star_filter: hotelsSkippedStarFilter,
     hotels_failed: hotelsFailed,
     photos_done: photosDone,
+    photos_queued: photosQueued,
     catalog_scanned: catalogScanned,
     stopped_at_cap: stoppedAtCap,
+    caption_mode: isBatch ? "batch" : "sync",
+    ...(isBatch ? {
+      batch_phase: extra.batch_phase || resumeProgress?.batch_phase || "collect",
+      batch_queue_file: batchQueuePath,
+      batch_total: extra.batch_total ?? resumeProgress?.batch_total ?? photosQueued,
+      batch_offset: extra.batch_offset ?? resumeProgress?.batch_offset ?? 0,
+      batch_ingested: extra.batch_ingested ?? resumeProgress?.batch_ingested ?? 0,
+      batch_failed: extra.batch_failed ?? resumeProgress?.batch_failed ?? 0,
+      batch_jobs: extra.batch_jobs ?? resumeProgress?.batch_jobs ?? [],
+    } : {}),
     quality_policy: {
       minStars: cityCfg.minStars,
       minGuestRating: cityCfg.minGuestRating,
       minRoomPhotos,
       indexCap,
     },
+    ...extra,
   });
+
+  const hotelConcurrency = indexCap > 0 ? 1 : HOTEL_CONCURRENCY;
 
   console.log(
     `[v2-index] ${displayCity}: scan_limit=${limit} queue=${sortedHotels.length} ` +
     `index_cap=${indexCap || "none"} min_stars=${cityCfg.minStars} ` +
-    `batch=${BATCH_SIZE} hotel_conc=${HOTEL_CONCURRENCY} max_inflight_photos=${MAX_INFLIGHT_PHOTOS} ` +
+    `batch=${BATCH_SIZE} hotel_conc=${hotelConcurrency}${indexCap > 0 && HOTEL_CONCURRENCY > 1 ? `(cap-serialized from ${HOTEL_CONCURRENCY})` : ""} max_inflight_photos=${MAX_INFLIGHT_PHOTOS} ` +
+    `caption_mode=${isBatch ? "batch" : "sync"}${isBatch ? ` chunk=${BATCH_CHUNK_SIZE} parallel=${BATCH_PARALLEL}` : ""} ` +
     `skip_hotel_public=${SKIP_HOTEL_PUBLIC} skip_star_filter=${hotelsSkippedStarFilter} ` +
     `resume_queue_offset=${queueOffset} indexed_cache=${existing.size}`
   );
 
+  const skipCollect = isBatch
+    && resumeProgress?.batch_phase === "batch"
+    && queueOffset >= sortedHotels.length;
+
+  if (skipCollect) {
+    console.log(`[v2-batch] collect complete — resuming batch ingest from offset ${resumeProgress?.batch_offset || 0}`);
+  }
+
+  if (!skipCollect) {
   while (queueOffset < sortedHotels.length) {
     if (indexCap > 0 && existing.size >= indexCap) {
       stoppedAtCap = true;
@@ -848,7 +1212,7 @@ async function reindexCityV2(city, limit = 200, forceRebuild = true, opts = {}) 
     }
 
     const slice = [];
-    while (slice.length < HOTEL_CONCURRENCY && queueOffset < sortedHotels.length) {
+    while (slice.length < hotelConcurrency && queueOffset < sortedHotels.length) {
       if (indexCap > 0 && existing.size >= indexCap) {
         stoppedAtCap = true;
         break;
@@ -865,11 +1229,19 @@ async function reindexCityV2(city, limit = 200, forceRebuild = true, opts = {}) 
         return;
       }
       try {
-        const result = await processOneHotel(db, { hotel, city: displayCity, cc, minRoomPhotos });
+        const result = await processOneHotel(db, {
+          hotel,
+          city: displayCity,
+          cc,
+          minRoomPhotos,
+          captionMode: isBatch ? "batch" : "sync",
+          queuePath: batchQueuePath,
+        });
         if (result.skippedQuality) hotelsSkippedQuality++;
         else if (result.indexed) {
           existing.add(hotelId);
           photosDone += result.photosAdded || 0;
+          photosQueued += result.photosQueued || 0;
         }
       } catch (e) {
         hotelsFailed++;
@@ -894,6 +1266,35 @@ async function reindexCityV2(city, limit = 200, forceRebuild = true, opts = {}) 
         `skip_existing=${hotelsSkippedExisting} failed=${hotelsFailed}`
       );
     }
+  }
+  } // end collect loop
+
+  if (isBatch) {
+    const pendingCount = readPendingQueue(batchQueuePath).length;
+    photosQueued = pendingCount;
+    await writeIndexProgress(db, displayCity, snapshotProgress({
+      batch_phase: "batch",
+      batch_total: pendingCount,
+      photos_queued: pendingCount,
+    }));
+    console.log(
+      `[v2-batch] collect done ${displayCity}: ${existing.size} hotels, ${pendingCount} photos queued → starting batch ingest`,
+    );
+
+    const batchResult = await runBatchIngestPipeline(
+      db,
+      displayCity,
+      cc,
+      batchQueuePath,
+      resumeProgress?.batch_phase === "batch" ? resumeProgress : { batch_offset: 0 },
+      async (patch) => {
+        await writeIndexProgress(db, displayCity, snapshotProgress(patch));
+      },
+    );
+    photosDone = batchResult.ingested;
+    console.log(
+      `[v2-batch] ingest complete ${displayCity}: ingested=${batchResult.ingested} failed=${batchResult.failed} chunks=${batchResult.chunks}`,
+    );
   }
 
   if (!stoppedAtCap && indexCap > 0 && existing.size >= indexCap) stoppedAtCap = true;

@@ -15,17 +15,50 @@
  */
 require("dotenv").config();
 
+function getArgEarly(name) {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.split("=").slice(1).join("=") : null;
+}
+
+/** Apply launch profile env before index-city-v2 loads (caps read at module init). */
+function applyLaunchProfileEnv(profile) {
+  process.env.V2_LAUNCH_MODE = profile.mode;
+  process.env.V2_MAX_PHOTOS_PER_ROOM = String(profile.maxPhotosPerRoom);
+  process.env.V2_HOTEL_PUBLIC_CAP = String(profile.hotelPublicCap);
+  process.env.HP_PHOTOS_PER_HOTEL = String(profile.hotelPublicCap);
+}
+
+const _bootCity = getArgEarly("city");
+if (_bootCity) {
+  const { resolveCityConfig, resolveLaunchProfile } = require("./city-registry");
+  const _mode = getArgEarly("mode") || process.env.V2_LAUNCH_MODE || "cost";
+  const _captionMode = getArgEarly("caption-mode")
+    || process.env.V2_CAPTION_MODE
+    || (_mode === "cost" ? "batch" : "sync");
+  process.env.V2_CAPTION_MODE = _captionMode;
+  applyLaunchProfileEnv(resolveLaunchProfile(resolveCityConfig(_bootCity), _mode));
+  if (_captionMode === "batch" && !process.env.V2_BATCH_PARALLEL) {
+    process.env.V2_BATCH_PARALLEL = _mode === "cost" ? "4" : "2";
+    process.env.V2_BATCH_CHUNK_SIZE = process.env.V2_BATCH_CHUNK_SIZE || "200";
+    process.env.V2_BATCH_IMAGE_CONCURRENCY = process.env.V2_BATCH_IMAGE_CONCURRENCY || "12";
+    process.env.V2_BATCH_POLL_MS = process.env.V2_BATCH_POLL_MS || "15000";
+    process.env.V2_BATCH_INGEST_CONCURRENCY = process.env.V2_BATCH_INGEST_CONCURRENCY || "6";
+  }
+}
+
 // Must run before require("./index-city-v2") — that module reads env at load time.
 process.env.V2_SKIP_HOTEL_PUBLIC = process.env.V2_SKIP_HOTEL_PUBLIC || "1";
-process.env.V2_MAX_INFLIGHT_PHOTOS = process.env.V2_MAX_INFLIGHT_PHOTOS || "12";
+process.env.V2_MAX_INFLIGHT_PHOTOS = process.env.V2_MAX_INFLIGHT_PHOTOS || "8";
 process.env.V2_HOTEL_CONCURRENCY = process.env.V2_HOTEL_CONCURRENCY || "2";
 process.env.V2_BATCH_SIZE = process.env.V2_BATCH_SIZE || "10";
-process.env.V2_CAPTION_RATE_PER_MIN = process.env.V2_CAPTION_RATE_PER_MIN || "1200";
+process.env.V2_CAPTION_RATE_PER_MIN = process.env.V2_CAPTION_RATE_PER_MIN || "800";
 
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 const { createClient } = require("@supabase/supabase-js");
-const { resolveCityConfig, getVerifyThresholds } = require("./city-registry");
+const { resolveCityConfig, getVerifyThresholds, resolveLaunchProfile } = require("./city-registry");
+const { estimateGeminiCost, formatCostLine } = require("./city-launch-cost");
 const { reindexCityV2, fetchAndSortCatalog, rebuildV2RoomTypesIndex, geoBackfillCityV2 } = require("./index-city-v2");
 const {
   liteCatalogTotal,
@@ -107,7 +140,7 @@ async function phaseQuickPreflight(cityInput) {
     throw new Error("Render rollout_running=true — abort local index");
   }
   const rSt = remote.v2_indexed_cities || {};
-  if (rSt.status === "indexing" && rSt.updated_at) {
+  if (rSt.status === "indexing" && rSt.updated_at && !hasFlag("--resume")) {
     const ageMs = Date.now() - new Date(rSt.updated_at).getTime();
     if (ageMs < 5 * 60 * 1000) {
       throw new Error(`Render fresh indexing heartbeat (${Math.round(ageMs / 1000)}s ago)`);
@@ -116,10 +149,21 @@ async function phaseQuickPreflight(cityInput) {
   return { city, cfg };
 }
 
+function getLaunchMode() {
+  return getArg("mode") || process.env.V2_LAUNCH_MODE || "cost";
+}
+
+function getLaunchProfile(cfg) {
+  const profile = resolveLaunchProfile(cfg, getLaunchMode());
+  applyLaunchProfileEnv(profile);
+  return profile;
+}
+
 async function phasePreflight(cityInput) {
   const cfg = resolveCityConfig(cityInput);
   const city = cfg.displayName;
-  console.log(`\n══ city-launch preflight: ${city} ══\n`);
+  const profile = getLaunchProfile(cfg);
+  console.log(`\n══ city-launch preflight: ${city} (mode=${profile.mode}) ══\n`);
 
   const required = ["SUPABASE_URL", "SUPABASE_SERVICE_KEY", "GEMINI_KEY"];
   const liteKey = process.env.LITEAPI_PROD_KEY || process.env.LITEAPI_KEY;
@@ -138,7 +182,11 @@ async function phasePreflight(cityInput) {
     liteapiSatelliteCities: cfg.liteapiSatelliteCities || [],
     countryCode: cfg.countryCode,
     tier: cfg.tier,
-    indexCap: cfg.indexCap || "none",
+    registryIndexCap: cfg.indexCap || "none",
+    launchMode: profile.mode,
+    effectiveIndexCap: profile.indexCap || "none",
+    maxPhotosPerRoom: profile.maxPhotosPerRoom,
+    hotelPublicCap: profile.hotelPublicCap,
     minStars: cfg.minStars,
     minGuestRating: cfg.minGuestRating,
     minRoomPhotos: cfg.minRoomPhotos,
@@ -155,9 +203,31 @@ async function phasePreflight(cityInput) {
     catalogLimit,
     cfg,
   );
-  const effectiveCap = cfg.indexCap > 0 ? Math.min(cfg.indexCap, sortedQueue.length) : sortedQueue.length;
+  const effectiveCap = profile.indexCap > 0
+    ? Math.min(profile.indexCap, sortedQueue.length)
+    : sortedQueue.length;
   console.log(`  sorted queue: ${sortedQueue.length} hotels (skipped_star=${skippedStarFilter})`);
   console.log(`  will index up to: ${effectiveCap} hotels`);
+
+  const costOnDemand = estimateGeminiCost({
+    hotels: effectiveCap,
+    maxPhotosPerRoom: profile.maxPhotosPerRoom,
+    hotelPublicCap: profile.hotelPublicCap,
+    batch: false,
+  });
+  const costBatch = estimateGeminiCost({
+    hotels: effectiveCap,
+    maxPhotosPerRoom: profile.maxPhotosPerRoom,
+    hotelPublicCap: profile.hotelPublicCap,
+    batch: true,
+  });
+  console.log("\n  cost estimate (room index + public classify + neighborhoods):");
+  console.log(formatCostLine(costOnDemand));
+  console.log(formatCostLine(costBatch));
+  if (profile.mode === "cost") {
+    const capMode = process.env.V2_CAPTION_MODE || "batch";
+    console.log(`  note: cost mode — caption_mode=${capMode} (batch = ~50% Gemini savings)`);
+  }
   if (sortedQueue[0]) {
     console.log(`  top hotel: ${sortedQueue[0].name} (${sortedQueue[0].stars}★ rating=${sortedQueue[0].rating})`);
   }
@@ -193,7 +263,7 @@ async function phasePreflight(cityInput) {
   console.log(`    node scripts/city-launch.js --city=${city} --phase=index`);
   console.log(`    node scripts/city-launch.js --city=${city} --phase=watch --interval=5`);
   console.log("\n  Do NOT POST /api/v2/reindex-city on Render while local index runs.");
-  return { city, cfg, catalogLimit, sortedQueue: sortedQueue.length, effectiveCap };
+  return { city, cfg, catalogLimit, sortedQueue: sortedQueue.length, effectiveCap, profile, costOnDemand, costBatch };
 }
 
 function createLogStream(city) {
@@ -213,9 +283,14 @@ function teeWrite(stream, args) {
 }
 
 async function phaseIndex(cityInput) {
-  const { city, cfg } = hasFlag("--full-preflight")
-    ? await phasePreflight(cityInput)
-    : await phaseQuickPreflight(cityInput);
+  const cfg = resolveCityConfig(cityInput);
+  const profile = getLaunchProfile(cfg);
+  let city;
+  if (hasFlag("--full-preflight")) {
+    ({ city } = await phasePreflight(cityInput));
+  } else {
+    ({ city } = await phaseQuickPreflight(cityInput));
+  }
 
   applyIndexEnv();
   const catalogTotal = await liteCatalogTotal(city, cfg.countryCode);
@@ -225,8 +300,9 @@ async function phaseIndex(cityInput) {
   const opts = {};
   if (canary) {
     opts.indexCapOverride = Number(canary);
-    // Canary only needs enough catalog to fill the cap with 3★+ hotels — skip full 19k scan.
     catalogLimit = Math.min(catalogLimit, 8000);
+  } else if (profile.indexCap > 0) {
+    opts.indexCapOverride = profile.indexCap;
   }
 
   const { logPath, stream } = createLogStream(city);
@@ -237,7 +313,12 @@ async function phaseIndex(cityInput) {
   console.warn = (...args) => { origWarn(teeWrite(stream, args)); };
   console.error = (...args) => { origErr(teeWrite(stream, args)); };
 
-  console.log(`\n══ index start ${city} force=${force} catalogLimit=${catalogLimit} cap=${opts.indexCapOverride || cfg.indexCap || "registry"} ══`);
+  console.log(
+    `\n══ index start ${city} mode=${profile.mode} caption=${process.env.V2_CAPTION_MODE || "sync"} ` +
+    `force=${force} catalogLimit=${catalogLimit} ` +
+    `cap=${opts.indexCapOverride || profile.indexCap || "none"} ` +
+    `photos/room=${profile.maxPhotosPerRoom} public=${profile.hotelPublicCap} ══`,
+  );
 
   try {
     const result = await reindexCityV2(city, catalogLimit, force, opts);
@@ -257,21 +338,86 @@ async function phaseIndex(cityInput) {
   }
 }
 
+async function phasePostIndex(cityInput) {
+  const cfg = resolveCityConfig(cityInput);
+  const city = cfg.displayName;
+  const mode = getLaunchMode();
+  const { logPath, stream } = createLogStream(`${city}-post-index`);
+  const origLog = console.log;
+  const origWarn = console.warn;
+  const origErr = console.error;
+  console.log = (...args) => { origLog(teeWrite(stream, args)); };
+  console.warn = (...args) => { origWarn(teeWrite(stream, args)); };
+  console.error = (...args) => { origErr(teeWrite(stream, args)); };
+
+  const steps = [
+    "classify-public",
+    "neighborhoods",
+    "repair-fences",
+    "coverage",
+    "rebuild-search",
+    "readiness",
+  ];
+
+  console.log(`\n══ post-index pipeline: ${city} mode=${mode} ══\n`);
+  let failedStep = null;
+  try {
+    for (const step of steps) {
+      console.log(`\n── post-index step: ${step} ──\n`);
+      const r = spawnSync(
+        process.execPath,
+        ["scripts/city-launch.js", `--city=${city}`, `--phase=${step}`, `--mode=${mode}`],
+        { cwd: process.cwd(), env: process.env, stdio: "pipe", encoding: "utf8" },
+      );
+      if (r.stdout) stream.write(r.stdout);
+      if (r.stderr) stream.write(r.stderr);
+      if (r.status !== 0) {
+        failedStep = step;
+        console.error(`  ✗ ${step} exited ${r.status}`);
+        if (step === "readiness") break;
+        console.warn(`  continuing after ${step} failure…`);
+      } else {
+        console.log(`  ✓ ${step} done`);
+      }
+    }
+    if (failedStep === "readiness") {
+      origErr(`\n✗ Post-index finished with readiness failures — log: ${logPath}`);
+      process.exit(1);
+    }
+    origLog(`\n✓ Post-index pipeline complete — log: ${logPath}`);
+  } finally {
+    console.log = origLog;
+    console.warn = origWarn;
+    console.error = origErr;
+    stream.end();
+  }
+}
+
 async function phaseWatch(cityInput) {
   const cfg = resolveCityConfig(cityInput);
   const city = cfg.displayName;
-  const intervalMin = Number(getArg("interval") || "5");
+  const intervalMin = Number(getArg("interval") || process.env.LAUNCH_WATCH_INTERVAL_MIN || "10");
   const autoFix = !hasFlag("--no-auto-fix");
   const { snapshot, formatReport, checkAndFix } = require("./launch-watchdog");
-  const logPath = path.join(process.cwd(), "logs", `${city.toLowerCase().replace(/\s+/g, "-")}-launch-monitor.log`);
-  const statePath = path.join(process.cwd(), "logs", `${city.toLowerCase().replace(/\s+/g, "-")}-watchdog.state.json`);
+  const slug = city.toLowerCase().replace(/\s+/g, "-");
+  const logPath = path.join(process.cwd(), "logs", `${slug}-launch-monitor.log`);
+  const statePath = path.join(process.cwd(), "logs", `${slug}-watchdog.state.json`);
+  const appendLog = (text) => {
+    fs.mkdirSync(path.dirname(logPath), { recursive: true });
+    fs.appendFileSync(logPath, `${new Date().toISOString()}\n${text}\n`);
+  };
+  appendLog(`[watch] started pid=${process.pid} every ${intervalMin}m autoFix=${autoFix}`);
   console.log(
     `Watching ${city} every ${intervalMin}m (${autoFix ? "auto-fix ON" : "observe only"})… Ctrl+C to stop\n`,
   );
   for (;;) {
     const s = await snapshot(city);
-    const actions = await checkAndFix(s, { city, logPath, statePath, autoFix });
-    console.log(formatReport(s, actions));
+    const actions = await checkAndFix(s, {
+      city, logPath, statePath, autoFix, mode: getLaunchMode(),
+    });
+    const report = formatReport(s, actions);
+    appendLog(report);
+    console.log(report);
     console.log("");
     await new Promise((r) => setTimeout(r, intervalMin * 60 * 1000));
   }
@@ -482,7 +628,7 @@ async function main() {
   const cityInput = getArg("city");
   const phase = getArg("phase") || "preflight";
   if (!cityInput) {
-    console.error("Usage: node scripts/city-launch.js --city=London --phase=preflight|index|watch|classify-public|neighborhoods|verify|readiness|rebuild-search|repair-fences|geo-backfill|coverage|rebuild-districts");
+    console.error("Usage: node scripts/city-launch.js --city=Tokyo --mode=cost|full --phase=preflight|index|watch|...");
     process.exit(1);
   }
 
@@ -493,8 +639,16 @@ async function main() {
     case "index":
       await phaseIndex(cityInput);
       break;
+    case "post-index":
+      await phasePostIndex(cityInput);
+      break;
     case "watch":
       await phaseWatch(cityInput);
+      break;
+    case "supervise":
+      await require("./launch-supervisor").runMainLoop(
+        require("./launch-supervisor").resolveCtx(cityInput),
+      );
       break;
     case "classify-public":
       await phaseClassifyPublic(cityInput);

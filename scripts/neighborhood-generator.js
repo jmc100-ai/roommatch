@@ -4,6 +4,8 @@
  * Imported by both server.js and index-city.js — no circular deps.
  */
 
+const fs = require("fs");
+const path = require("path");
 const GEMINI_MODEL = "gemini-2.5-flash-lite";
 const {
   buildNeighborhoodVibeData,
@@ -258,20 +260,37 @@ Polygons must fully cover each cluster bbox (slightly expanded). Bboxes must tig
 Return ONLY a valid JSON array — no markdown, no explanation.`;
 }
 
-async function callGemini(prompt, geminiKey) {
+async function callGemini(prompt, geminiKey, retries = 12) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${geminiKey}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.3, maxOutputTokens: 8192 },
-    }),
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!res.ok) throw new Error(`Gemini API error: ${res.status}`);
-  const data = await res.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 8192 },
+        }),
+        signal: AbortSignal.timeout(120000),
+      });
+      if (res.status === 429 || res.status === 503) {
+        if (attempt >= retries) throw new Error(`Gemini API error: ${res.status}`);
+        const delay = Math.min(180000, 5000 * (attempt + 1) ** 2);
+        console.warn(`[neighborhood-generator] Gemini ${res.status} — retry ${attempt + 1}/${retries} in ${Math.round(delay / 1000)}s`);
+        await new Promise((r) => setTimeout(r, delay));
+        continue;
+      }
+      if (!res.ok) throw new Error(`Gemini API error: ${res.status}`);
+      const data = await res.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    } catch (e) {
+      if (attempt >= retries || !/429|503|timeout|fetch/i.test(e.message)) throw e;
+      const delay = Math.min(180000, 5000 * (attempt + 1) ** 2);
+      console.warn(`[neighborhood-generator] Gemini error — retry ${attempt + 1}/${retries} in ${Math.round(delay / 1000)}s: ${e.message}`);
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+  throw new Error("Gemini API error: exhausted retries");
 }
 
 // Visual keywords extracted from vibe_short — skip filler words, keep concrete nouns/adjectives
@@ -981,14 +1000,24 @@ async function generateNeighborhoods(city, db, geminiKey, unsplashKey, googlePla
     return data || [];
   }
 
-  const prompt = buildNeighborhoodPrompt(city);
-  const raw = await callGemini(prompt, geminiKey);
-  const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+  const seedPath = path.join(
+    __dirname,
+    "data",
+    `${String(city).toLowerCase().replace(/\s+/g, "-")}-neighborhoods-seed.json`,
+  );
   let items;
   try {
+    const prompt = buildNeighborhoodPrompt(city);
+    const raw = await callGemini(prompt, geminiKey);
+    const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
     items = JSON.parse(cleaned);
   } catch (e) {
-    throw new Error(`Gemini returned invalid JSON for ${city}: ${e.message}\n${cleaned.slice(0, 200)}`);
+    if (fs.existsSync(seedPath)) {
+      console.warn(`[neighborhoods] Gemini failed (${e.message}) — using seed ${seedPath}`);
+      items = JSON.parse(fs.readFileSync(seedPath, "utf8"));
+    } else {
+      throw e;
+    }
   }
   return ingestGeminiNeighborhoodItems(
     city, items, db, geminiKey, unsplashKey, googlePlacesKey, pexelsKey, flickrKey,

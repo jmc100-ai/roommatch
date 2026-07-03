@@ -27,6 +27,38 @@ const DEFAULTS = {
   minRoomPhotos: 2,
 };
 
+/** @type {Record<string, { indexCap?: number, maxPhotosPerRoom: number, hotelPublicCap: number }>} */
+const LAUNCH_MODES = {
+  cost: {
+    indexCap: 2500,
+    maxPhotosPerRoom: 4,
+    hotelPublicCap: 4,
+  },
+  full: {
+    maxPhotosPerRoom: 8,
+    hotelPublicCap: 12,
+  },
+};
+
+/**
+ * Merge registry city config with launch mode (cost vs full catalog depth).
+ * @param {CityConfig & typeof DEFAULTS} cfg
+ * @param {'cost'|'full'|string} [mode]
+ */
+function resolveLaunchProfile(cfg, mode = "cost") {
+  const profile = LAUNCH_MODES[mode] || LAUNCH_MODES.cost;
+  const registryCap = cfg.indexCap || 0;
+  let indexCap = profile.indexCap != null ? profile.indexCap : registryCap;
+  if (mode === "full" && registryCap > 0) indexCap = registryCap;
+  if (mode === "full" && registryCap === 0) indexCap = 0;
+  return {
+    mode: LAUNCH_MODES[mode] ? mode : "cost",
+    indexCap,
+    maxPhotosPerRoom: profile.maxPhotosPerRoom,
+    hotelPublicCap: profile.hotelPublicCap,
+  };
+}
+
 /** @type {CityConfig[]} */
 const CITY_LIST = [
   // Live / reference cities (no index cap — already complete)
@@ -155,7 +187,9 @@ module.exports = {
   COUNTRY_CODES,
   DEFAULTS,
   ALIASES,
+  LAUNCH_MODES,
   resolveCityConfig,
+  resolveLaunchProfile,
   passesCatalogFilter,
   getVerifyThresholds,
   getCoverageThreshold,

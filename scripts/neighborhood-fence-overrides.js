@@ -83,7 +83,20 @@ const FENCE_OVERRIDES = {
       note: "Paddington Station + Bayswater hotel belt",
     },
   },
-  // Tokyo, Rome, etc. — add overrides during each city's nbhd QA pass
+  Tokyo: {
+    Shimokitazawa: {
+      bbox: { lat_min: 35.655, lat_max: 35.672, lon_min: 139.660, lon_max: 139.682 },
+      note: "Seed bbox lat span 0.010° — below MIN_FENCE_SPAN; expand to station + vintage-shop belt",
+    },
+    Odaiba: {
+      bbox: { lat_min: 35.590, lat_max: 35.660, lon_min: 139.740, lon_max: 139.820 },
+      note: "OSM bay polygon under-counts catalog hotels on the artificial island + waterfront",
+    },
+    Edogawa: {
+      bbox: { lat_min: 35.660, lat_max: 35.720, lon_min: 139.850, lon_max: 139.950 },
+      note: "Supplemental ward hood — OSM admin polygon had hotel_count=0 vs catalog east Tokyo",
+    },
+  },
 };
 
 function resolveFenceBbox(entry) {
