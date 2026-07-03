@@ -1047,7 +1047,7 @@
   const HISTORY_LIMIT     = 6;
   /** Default city field + initial `S.city` — launch market (V2 catalog). */
   const DEFAULT_HOME_CITY = 'Mexico City';
-  const LAUNCH_CITY_ONLY_MSG = 'Only Mexico City, Paris, and London are available for searching right now. More cities coming soon.';
+  const LAUNCH_CITY_ONLY_MSG = 'Only Mexico City, Paris, London, and Tokyo are available for searching right now. More cities coming soon.';
 
   // ════════════════════════════════════════════════════════
   //  DISCOVERY FLOW — 4-step state machine
@@ -1545,6 +1545,7 @@
     ) return 'Mexico City';
     if (k === 'paris') return 'Paris';
     if (k === 'london') return 'London';
+    if (k === 'tokyo') return 'Tokyo';
     return null;
   }
 
@@ -13901,7 +13902,7 @@
       </div>`;
   }
 
-  // ── City combobox (curated list; Mexico City + Paris + London live) ────────
+  // ── City combobox (curated list; Tokyo searchable but not in "Available now" chips yet) ──
   let cityPanelActiveIdx = -1;
   let cityPanelFiltered = [];
   let _cityComboboxInit = true;
@@ -14100,6 +14101,7 @@
     { name: 'Mexico City', country: 'Mexico', thumb: _U('1584669727833-88b47506defb', 80) },
     { name: 'Paris', country: 'France', thumb: _U('1502602898657-3e91760cbb34', 80) },
     { name: 'London', country: 'United Kingdom', thumb: _U('1513635269975-59663e0ac1ad', 80) },
+    { name: 'Tokyo', country: 'Japan', thumb: _U('1518998053901-5348d3961a04', 80) },
   ];
   /** Slot index 1 maps to `.polaroid--2` (largest, centre frame). */
   const MX_HERO = { src: _U('1584669727833-88b47506defb', 600), alt: 'Mexico City skyline' };

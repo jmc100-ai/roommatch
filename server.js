@@ -5909,6 +5909,7 @@ function resolveLaunchCityServer(name) {
   ) return "Mexico City";
   if (k === "paris") return "Paris";
   if (k === "london") return "London";
+  if (k === "tokyo") return "Tokyo";
   return null;
 }
 
