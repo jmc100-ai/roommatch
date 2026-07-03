@@ -2070,7 +2070,29 @@
     };
 
     // Merge — never clobber trip / nbhdScene slots filled by parallel prefetches.
-    BOOP_WIZARD_IMAGES[cityK] = { ...(BOOP_WIZARD_IMAGES[cityK] || {}), ...result };
+    const prev = BOOP_WIZARD_IMAGES[cityK] || {};
+    BOOP_WIZARD_IMAGES[cityK] = { ...prev, ...result, trip: prev.trip, nbhdScene: prev.nbhdScene };
+  }
+
+  function boopTripImagesComplete(trip) {
+    return !!(trip?.first && trip?.repeat && trip?.expert);
+  }
+
+  /** Detect wizard PNG / generic fallbacks mistaken for city-specific art. */
+  function boopTripLooksStatic(trip) {
+    if (!trip) return true;
+    const repeat = String(trip.repeat || '');
+    const expert = String(trip.expert || '');
+    return repeat.includes('trip-been-before') || expert.includes('trip-know-well')
+      || repeat.includes('images/wizard/') || expert.includes('images/wizard/');
+  }
+
+  function boopInvalidateTripClientCache(cityK) {
+    if (!cityK) return;
+    if (BOOP_WIZARD_IMAGES[cityK]?.trip) delete BOOP_WIZARD_IMAGES[cityK].trip;
+    BOOP_TRIP_READY.delete(cityK);
+    BOOP_TRIP_PIXELS_PRELOADED.delete(cityK);
+    BOOP_TRIP_LOAD_PROMISES.delete(cityK);
   }
 
   /** True when neighborhood-derived wizard art (legacy morning/night/…) is already built. */
@@ -2208,11 +2230,12 @@
   }
 
   /** Load city-specific trip card photos. Resolves when API returns; optionally decodes pixels. */
-  function prefetchBoopTripWizardImages(city, { preloadImages = true } = {}) {
+  function prefetchBoopTripWizardImages(city, { preloadImages = true, force = false } = {}) {
     const cityK = cityKey(city);
     if (!cityK) return Promise.resolve();
+    if (force) boopInvalidateTripClientCache(cityK);
     const existingTrip = BOOP_WIZARD_IMAGES[cityK]?.trip;
-    if (existingTrip?.first) {
+    if (boopTripImagesComplete(existingTrip) && !boopTripLooksStatic(existingTrip)) {
       if (preloadImages && !BOOP_TRIP_PIXELS_PRELOADED.has(cityK)) {
         BOOP_TRIP_PIXELS_PRELOADED.add(cityK);
         return boopPreloadTripWizardImages(existingTrip);
@@ -2507,7 +2530,7 @@
     BOOP.saved = saved;
     resetBoopState();
     if (S.city) {
-      prefetchBoopTripWizardImages(S.city);
+      await prefetchBoopTripWizardImages(S.city);
       prefetchBoopNbhdSceneWizardImages(S.city);
     }
     renderBoopQuestion();
@@ -4439,8 +4462,9 @@
         const tripImgPending = q.id === 'trip' && !imgSrc;
         const nbhdDynamicPending = q.id === 'nbhdScene' && BOOP_NBHD_SCENE_DYNAMIC.includes(o.id) && !imgSrc;
         const cardImgPending = tripImgPending || nbhdDynamicPending;
+        const cardFallback = o.image || 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80';
         const imgTag = imgSrc
-          ? `<img src="${escAttr(imgSrc)}" alt="${escHtml(o.title)}" ${q.id === 'trip' ? `loading="eager" decoding="async"${cardIdx === 0 ? ' fetchpriority="high"' : ''}` : 'loading="lazy"'} onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80';" />`
+          ? `<img src="${escAttr(imgSrc)}" alt="${escHtml(o.title)}" ${q.id === 'trip' ? `loading="eager" decoding="async"${cardIdx === 0 ? ' fetchpriority="high"' : ''}` : 'loading="lazy"'} onerror="this.onerror=null;this.src='${escAttr(cardFallback)}';" />`
           : (cardImgPending ? '<div class="boop-card-img-skeleton" aria-hidden="true"></div>' : '');
         return `
         <button class="boop-card${isCurrent ? ' boop-card--current' : ''}" onclick="boopChoose('${q.id}','${o.id}')">
@@ -4647,7 +4671,8 @@
     S.mustHaves = null;
     clearNbhdPickerMatchCache();
     resetBudgetFilter();
-    prefetchBoopTripWizardImages(city);
+    boopInvalidateTripClientCache(cityKey(city));
+    prefetchBoopTripWizardImages(city, { force: true });
     prefetchBoopNbhdSceneWizardImages(city);
     prefetchBoopWizardImages(city);
     boopPreloadStaticWizardImages();

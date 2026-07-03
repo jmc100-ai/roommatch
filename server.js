@@ -4555,21 +4555,43 @@ app.get("/api/boop-trip-images", async (req, res) => {
     const db = supabaseAdmin || supabase;
 
     if (!forceRefresh) {
-      const hit = _boopTripImgCache.get(cacheKey);
-      if (hit && Date.now() - hit.at < BOOP_TRIP_CACHE_MS) {
-        return res.json({ city, images: hit.images, meta: hit.meta, cached: true, db_cached: !!hit.db_cached });
-      }
+      // DB row wins over the 14-day memory cache so refreshed boop_trip_images
+      // URLs (e.g. after Google Places photo links expire) propagate immediately.
       if (db) {
         const row = await loadBoopTripImages().loadBoopTripImagesFromDb(db, city);
         if (row) {
-          _boopTripImgCache.set(cacheKey, {
-            at: Date.now(),
-            images: row.images,
-            meta: row.meta,
+          const rowTs = String(row.generated_at || "");
+          const hit = _boopTripImgCache.get(cacheKey);
+          if (!hit || hit.generated_at !== rowTs) {
+            _boopTripImgCache.set(cacheKey, {
+              at: Date.now(),
+              generated_at: rowTs,
+              images: row.images,
+              meta: row.meta,
+              db_cached: true,
+            });
+          }
+          const mem = _boopTripImgCache.get(cacheKey);
+          return res.json({
+            city,
+            images: mem.images,
+            meta: mem.meta,
+            generated_at: rowTs || null,
+            cached: true,
             db_cached: true,
           });
-          return res.json({ city, images: row.images, meta: row.meta, cached: true, db_cached: true });
         }
+      }
+      const hit = _boopTripImgCache.get(cacheKey);
+      if (hit && Date.now() - hit.at < BOOP_TRIP_CACHE_MS) {
+        return res.json({
+          city,
+          images: hit.images,
+          meta: hit.meta,
+          generated_at: hit.generated_at || null,
+          cached: true,
+          db_cached: !!hit.db_cached,
+        });
       }
     }
 
@@ -4584,6 +4606,7 @@ app.get("/api/boop-trip-images", async (req, res) => {
     if (db) await loadBoopTripImages().saveBoopTripImagesToDb(db, city, result);
     _boopTripImgCache.set(cacheKey, {
       at: Date.now(),
+      generated_at: new Date().toISOString(),
       images: result.images,
       meta: result.meta,
       db_cached: false,
