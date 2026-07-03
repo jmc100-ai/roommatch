@@ -14101,10 +14101,11 @@
     { name: 'Mexico City', country: 'Mexico', thumb: _U('1584669727833-88b47506defb', 80) },
     { name: 'Paris', country: 'France', thumb: _U('1502602898657-3e91760cbb34', 80) },
     { name: 'London', country: 'United Kingdom', thumb: _U('1513635269975-59663e0ac1ad', 80) },
-    { name: 'Tokyo', country: 'Japan', thumb: _U('1518998053901-5348d3961a04', 80) },
+    { name: 'Tokyo', country: 'Japan', thumb: _U('1750167541972-1950f072986d', 80) },
   ];
   /** Slot index 1 maps to `.polaroid--2` (largest, centre frame). */
   const MX_HERO = { src: _U('1584669727833-88b47506defb', 600), alt: 'Mexico City skyline' };
+  const TOKYO_HERO = { src: _U('1750167541972-1950f072986d', 600), alt: 'Shibuya Crossing, Tokyo' };
   /** Six polaroid slots per home hero city — URLs HEAD-verified (invalid IDs 404 on Unsplash). */
   const HOME_POLAROID_SETS = {
     'mexico city': [
@@ -14140,12 +14141,12 @@
       { src: _U('1600585154526-990dced4db0d'), alt: 'Modern hotel interior' },
     ],
     tokyo: [
-      { src: _U('1445116572660-236099ec97a0'), alt: 'Café interior' },
-      { src: _U('1518998053901-5348d3961a04'), alt: 'Neon street scene' },
-      { src: _U('1559339352-11d035aa65de'), alt: 'Restaurant interior' },
-      { src: _U('1477959858617-67f85cf4f1df'), alt: 'City lights at night' },
-      { src: '/images/wizard/vibrant-busy.png', alt: 'Busy neighborhood street' },
-      { src: _U('1555396273-367ea4eb4db5'), alt: 'Lively dining scene' },
+      { src: _U('1768329236503-17f6fb69afd9'), alt: 'Tokyo Tower' },
+      TOKYO_HERO,
+      { src: _U('1565707990801-71e6d5f10ac6'), alt: 'Senso-ji Temple, Asakusa' },
+      { src: _U('1746555702225-a591a905183a'), alt: 'Tokyo Skytree' },
+      { src: _U('1763775360405-9fca3c8da95d'), alt: 'Shibuya Crossing at night' },
+      { src: _U('1758721378135-be02842f17c7'), alt: 'Shinjuku neon streets' },
     ],
     dubai: [
       { src: _U('1518684079-3c830dcef090'), alt: 'Dubai Marina' },
