@@ -2069,7 +2069,14 @@
       // dealbreakers: pickCityQuestionFallback('dealbreakers', ['street_feel', 'shops', 'restaurants']),
     };
 
-    BOOP_WIZARD_IMAGES[cityK] = result;
+    // Merge — never clobber trip / nbhdScene slots filled by parallel prefetches.
+    BOOP_WIZARD_IMAGES[cityK] = { ...(BOOP_WIZARD_IMAGES[cityK] || {}), ...result };
+  }
+
+  /** True when neighborhood-derived wizard art (legacy morning/night/…) is already built. */
+  function boopWizardHoodMapBuilt(cityK) {
+    const m = BOOP_WIZARD_IMAGES[cityK];
+    return !!(m && (m.morning || m.night || m.environment || m.mobility));
   }
 
   // True when neighborhood prefetch produced URLs keyed to *current* BOOP_QUESTIONS ids/options.
@@ -2352,7 +2359,7 @@
 
   async function prefetchBoopWizardImages(city) {
     const cityK = cityKey(city);
-    if (!cityK || BOOP_WIZARD_IMAGES[cityK] || BOOP_WIZARD_FETCHING.has(cityK)) return;
+    if (!cityK || boopWizardHoodMapBuilt(cityK) || BOOP_WIZARD_FETCHING.has(cityK)) return;
     BOOP_WIZARD_FETCHING.add(cityK);
     try {
       const resp = await apiFetch(`${BACKEND}/api/neighborhoods?city=${encodeURIComponent(city)}`);
@@ -14596,13 +14603,14 @@
       }
     } catch (_) {}
 
-    if (!cityInput.value.trim()) {
-      S.city = DEFAULT_HOME_CITY;
-      updateHomePolaroids(DEFAULT_HOME_CITY);
-      prefetchBoopTripWizardImages(S.city);
-      prefetchBoopNbhdSceneWizardImages(S.city);
-      boopPreloadStaticWizardImages();
-    }
+    // Warm trip + nbhdScene art for the launch city even when the combobox is empty
+    // (S.city defaults to Mexico City before the user clicks Go).
+    const bootCity = resolveLaunchCity(cityInput.value.trim()) || S.city || DEFAULT_HOME_CITY;
+    S.city = bootCity;
+    if (!cityInput.value.trim()) updateHomePolaroids(bootCity);
+    prefetchBoopTripWizardImages(bootCity);
+    prefetchBoopNbhdSceneWizardImages(bootCity);
+    boopPreloadStaticWizardImages();
   });
 
   // ── Lightbox ──────────────────────────────────────────────────────────────
