@@ -599,7 +599,207 @@
     "lp39892": "london-heathrow-marriott-hotel-london",
     "lp2acde": "novotel-london-tower-bridge-london",
     "lp1db46": "ten-manchester-street-london",
-    "lp30c34": "eccleston-square-hotel-london"
+    "lp30c34": "eccleston-square-hotel-london",
+    "lp1ced2": "imperial-hotel-tokyo-tokyo",
+    "lp8bbee": "hotel-gajoen-tokyo-tokyo",
+    "lp1dd8c": "the-okura-tokyo-tokyo",
+    "lp6586256d": "fairmont-tokyo-tokyo",
+    "lp274b3": "the-tokyo-station-hotel-tokyo",
+    "lp2f87d": "cerulean-tower-tokyu-hotel-tokyo",
+    "lp23803": "palace-hotel-tokyo-tokyo",
+    "lp661e3": "hotel-chinzanso-tokyo-tokyo",
+    "lp1bd9c": "the-capitol-hotel-tokyu-tokyo",
+    "lp38cb6": "the-prince-gallery-tokyo-kioicho-a-luxury-collec-tokyo",
+    "lp21e1d": "grand-nikko-tokyo-daiba-tokyo",
+    "lp1a871": "park-hyatt-tokyo-tokyo",
+    "lp656c3d5d": "bellustar-tokyo-a-pan-pacific-hotel-tokyo",
+    "lp85306": "hotel-new-otani-tokyo-executive-house-zen-tokyo",
+    "lp656c3da0": "bvlgari-hotel-tokyo-tokyo",
+    "lp657b3385": "the-okura-heritage-tokyo-tokyo",
+    "lp3dae2": "the-ritz-carlton-tokyo-tokyo",
+    "lp38690": "conrad-tokyo-tokyo",
+    "lp658630b3": "premium-apart-monday-ginza-east-tokyo",
+    "lp3e709": "the-peninsula-tokyo-tokyo",
+    "lp394d6": "mandarin-oriental-tokyo-tokyo",
+    "lp23823": "the-prince-sakura-tower-tokyo-autograph-collecti-tokyo",
+    "lp6555ad8e": "villa-fontaine-grand-haneda-airport-directly-con-tokyo",
+    "lp6554d43a": "four-seasons-hotel-tokyo-at-otemachi-tokyo",
+    "lp655654a1": "the-aoyama-grand-hotel-tokyo",
+    "lp4b5e0": "shangri-la-tokyo-tokyo",
+    "lp6e855": "andaz-tokyo-toranomon-hills-a-concept-by-hyatt-tokyo",
+    "lpfdefe": "pullman-tokyo-tamachi-tokyo",
+    "lp657f15b3": "illi-gran-azabujuban-tokyo",
+    "lp322a0": "four-seasons-hotel-tokyo-at-marunouchi-tokyo",
+    "lp6586617f": "grand-monday-ginza-tokyo",
+    "lp656c42b4": "hotel-toranomon-hills-the-unbound-collection-by-tokyo",
+    "lpfc904": "the-gate-hotel-tokyo-by-hulic-tokyo",
+    "lpa7230": "ascott-marunouchi-tokyo-tokyo",
+    "lp656c3e0e": "section-l-yushima-ueno-tokyo",
+    "lp1d4b3": "intercontinental-tokyo-bay-by-ihg-tokyo",
+    "lp33a25": "grand-hyatt-tokyo-tokyo",
+    "lp65582c11": "koko-hotel-residence-asakusa-tawaramachi-tokyo",
+    "lp65554bc4": "villa-fontaine-premier-haneda-airport-directly-c-tokyo",
+    "lp65872ace": "hotel-all-in-tokyo-asakusabashi-tokyo",
+    "lp8a7ef": "oakwood-premier-tokyo-tokyo",
+    "lp3460b8": "kimpton-shinjuku-tokyo-by-ihg-tokyo",
+    "lp657fa8f8": "illi-rom-hamamatsucho-tokyo",
+    "lp65872af2": "tokyo-nook-tokyo",
+    "lp6584d04c": "tokyomonogtari-shinobi-tokyo",
+    "lp65839357": "yadoya-kisakata-tokyo",
+    "lp6584f72f": "corehotel-tokyo",
+    "lp1eecd": "ana-intercontinental-tokyo-by-ihg-tokyo",
+    "lp410fe": "the-strings-by-intercontinental-tokyo-by-ihg-tokyo",
+    "lp358b3": "the-kitano-hotel-tokyo-tokyo",
+    "lp656c429b": "trunk-hotel-yoyogi-park-tokyo",
+    "lp6556c395": "monday-apart-premium-akihabara-asakusabashi-sta-tokyo",
+    "lp37b85": "the-prince-park-tower-tokyo-preferred-hotels-and-tokyo",
+    "lp656c413f": "the-tokyo-edition-ginza-tokyo",
+    "lp6554bce0": "minn-ueno-iriya-tokyo",
+    "lp99a3c": "hoshinoya-tokyo-tokyo",
+    "lp390bc0": "mesm-tokyo-autograph-collection-tokyo",
+    "lp884ea": "richmond-hotel-premier-tokyo-schole-tokyo",
+    "lp347d05": "prostyle-ryokan-tokyo-asakusa-tokyo",
+    "lp1a841": "the-westin-tokyo-tokyo",
+    "lp26a523": "mimaru-tokyo-ueno-okachimachi-tokyo",
+    "lp6559400f": "petals-tokyo-floating-hotel-tokyo",
+    "lp6554bd36": "the-gate-hotel-ryogoku-by-hulic-tokyo",
+    "lpc4b31": "hotel-1899-tokyo-tokyo",
+    "lpba5b2": "hyatt-centric-ginza-tokyo-tokyo",
+    "lp357ee": "daiichi-hotel-tokyo-tokyo",
+    "lp657c526b": "illi-tas-shinjuku-tokyo",
+    "lp7b870": "hotel-ryumeikan-ochanomizu-honten-tokyo",
+    "lp37228d": "mimaru-tokyo-shinjuku-west-tokyo",
+    "lp655925f8": "fav-tokyo-ryogoku-tokyo",
+    "lp1f3ce": "hilton-tokyo-odaiba-tokyo",
+    "lp656c45f2": "hotel-metropolitan-tokyo-haneda-tokyo",
+    "lp6557edea": "mimaru-tokyo-kinshicho-tokyo",
+    "lp6585b735": "yotel-tokyo-ginza-tokyo",
+    "lp65574898": "monday-apart-premium-ueno-tokyo",
+    "lpa8747": "trunk-hotel-cat-street-tokyo",
+    "lp21989f": "mimaru-tokyo-ginza-east-tokyo",
+    "lp657c4b9c": "illi-mani-shibuya-tokyo",
+    "lp661df": "kaminarimon-ryokan-tokyo",
+    "lp199df8": "mimaru-tokyo-hatchobori-tokyo",
+    "lp6555ab6a": "hotel-k5-tokyo",
+    "lp62dc8": "the-gate-hotel-kaminarimon-by-hulic-tokyo",
+    "lp65773d64": "illi-surp-shiba-park-tokyo",
+    "lp6557a2cb": "la-vista-tokyo-bay-tokyo",
+    "lp32483": "the-royal-park-hotel-iconic-tokyo-shiodome-tokyo",
+    "lp209821": "onyado-nono-asakusa-natural-hot-spring-tokyo",
+    "lp6586f703": "lyf-shibuya-tokyo-tokyo",
+    "lp657dd623": "grand-monday-asakusa-tokyo",
+    "lp656c1df5": "illi-mani-shibuya-tokyo-6c1df5",
+    "lp6557f015": "somerset-ginza-east-tokyo-tokyo",
+    "lp65566fd8": "the-tokyo-edition-toranomon-tokyo",
+    "lpfd1cc": "marunouchi-hotel-tokyo",
+    "lp57c74": "hotel-niwa-tokyo-tokyo",
+    "lp6576d741": "b-c-apartment-asakusa-hanazono-dori-hotel-with-r-tokyo",
+    "lpc3d39": "mimaru-tokyo-akasaka-tokyo",
+    "lp6556d660": "mimaru-tokyo-asakusa-station-tokyo",
+    "lpc9632": "mimaru-tokyo-nihombashi-suitengumae-tokyo",
+    "lp3e90a": "hotel-metropolitan-tokyo-marunouchi-tokyo",
+    "lp656c4098": "hyatt-house-tokyo-shibuya-tokyo",
+    "lp656c3daf": "hotel-indigo-tokyo-shibuya-tokyo",
+    "lpce21d": "hotel-gracery-asakusa-tokyo",
+    "lp65808b92": "illi-com-shimokitazawa-tokyo",
+    "lp655740a7": "monday-apart-premium-ueno-okachimachi-tokyo",
+    "lpde8d5": "mimaru-tokyo-ueno-inaricho-tokyo",
+    "lp65866a31": "kaiyoutateishi-tokyo",
+    "lp656c1e42": "seirai-asakusa-vacation-rental-tokyo",
+    "lpf6639": "karaksa-hotel-premier-tokyo-ginza-tokyo",
+    "lp657b63de": "illi-enu-yotsuya-tokyo",
+    "lp65565a6c": "monday-apart-hamamatsucho-daimon-tokyo",
+    "lp13d278": "hotel-monday-premium-toyosu-tokyo",
+    "lp1b8d5": "hotel-new-otani-tokyo-the-main-tokyo",
+    "lp924d1": "hotel-allamanda-aoyama-tokyo-tokyo",
+    "lp65826356": "skytree-house-tokyo",
+    "lp655b60b3": "hotel-minato-tokyo",
+    "lp1c729": "grand-prince-hotel-shin-takanawa-tokyo",
+    "lp396f4": "hilton-tokyo-hotel-tokyo",
+    "lp655b6125": "hotel-hisoca-ikebukuro-tokyo",
+    "lp656eec40": "hotel-k5-tokyo-6eec40",
+    "lp65862515": "wznet-umeyashiki-tokyo",
+    "lp74a54": "hotel-new-otani-tokyo-garden-tower-tokyo",
+    "lp656c4151": "onyado-nono-asakusa-annex-natural-hot-spring-tokyo",
+    "lp6555d45f": "monday-apart-premium-nihonbashi-tokyo",
+    "lpb7d31": "mimaru-tokyo-ueno-north-tokyo",
+    "lp656c3fa2": "mercure-tokyo-haneda-airport-tokyo",
+    "lp6555595e": "monday-apart-ueno-shin-okachimachi-tokyo",
+    "lp19ee3": "keio-plaza-hotel-tokyo-tokyo",
+    "lp1e35bf": "kario-sasazuka-tokyo",
+    "lp6555d43a": "monday-apart-nihonbashi-ningyocho-formerly-monda-tokyo",
+    "lp2755a": "hotel-metropolitan-edmont-tokyo-tokyo",
+    "lp656c3dc8": "hotel-groove-shinjuku-a-parkroyal-hotel-tokyo",
+    "lp658887ec": "hotel-new-otani-tokyo-garden-tower-tokyo-8887ec",
+    "lp657e25d4": "hotel-tomos-asakusa-tokyo",
+    "lp65581c4a": "koko-hotel-residence-asakusa-kappabashi-tokyo",
+    "lp61263": "hotel-bellclassic-tokyo-tokyo",
+    "lp6556cb9a": "monday-apart-premium-akihabara-tokyo",
+    "lp1f83a": "royal-park-hotel-tokyo-nihonbashi-tokyo",
+    "lp235f6": "hotel-metropolitan-tokyo-ikebukuro-tokyo",
+    "lp22f331": "mitsui-garden-hotel-roppongi-tokyo-premier-tokyo",
+    "lp657b4a76": "section-l-shimbashi-west-tokyo",
+    "lp2323b": "century-southern-tower-hotel-tokyo",
+    "lp657a5817": "hotel-all-in-tokyo-asakusabashi-tokyo-7a5817",
+    "lp65551f8e": "mitsui-garden-hotel-toyosu-premier-tokyo-tokyo",
+    "lp65560928": "tokyo-bay-shiomi-prince-hotel-tokyo",
+    "lp655857f2": "mimaru-suites-tokyo-asakusa-tokyo",
+    "lp65792569": "mini-house-tokyo-south-tokyo",
+    "lp655925f5": "flower-terrace-higashi-shinjuku-tokyo",
+    "lp1d255": "sheraton-miyako-hotel-tokyo-tokyo",
+    "lpfa4fb": "shibuya-stream-hotel-tokyo",
+    "lpf2daa": "nohga-hotel-ueno-tokyo-tokyo",
+    "lp50090": "hotel-ryumeikan-tokyo-tokyo",
+    "lp657719f0": "dai-ichi-hotel-tokyo-tokyo",
+    "lp226d71": "the-lively-tokyo-azabujuban-tokyo",
+    "lpdddd1": "mimaru-tokyo-ueno-east-tokyo",
+    "lpa5d26": "hotel-the-celestine-ginza-tokyo",
+    "lp1bcf4": "shiba-park-hotel-tokyo",
+    "lp655836b6": "mimaru-suites-tokyo-nihombashi-tokyo",
+    "lp349c12": "asakusa-view-hotel-annex-rokku-tokyo",
+    "lp655723c4": "oakwood-hotel-and-apartments-azabu-tokyo-tokyo",
+    "lp6555c149": "ac-hotel-by-marriott-tokyo-ginza-tokyo",
+    "lp6555b128": "nohga-hotel-akihabara-tokyo-tokyo",
+    "lp1db0a1": "the-blossom-hibiya-tokyo",
+    "lp655b5aa4": "muji-hotel-ginza-tokyo",
+    "lp65703251": "m-w-hotel-tokyo",
+    "lp657b4169": "royal-park-hotel-tokyo",
+    "lp70c26": "millennium-mitsui-garden-hotel-tokyo-ginza-tokyo",
+    "lp83179": "daiwa-roynet-hotel-ginza-premier-tokyo",
+    "lp6557a9f6": "hotel-monte-hermana-tokyo-tokyo",
+    "lp6559262c": "minn-nihonbashi-tokyo",
+    "lp6559d161": "oakwood-residence-aoyama-tokyo-tokyo",
+    "lp6556579b": "tokyo-east-side-hotel-kaie-tokyo",
+    "lp657f85da": "flower-terrace-higashi-shinjuku-tokyo-7f85da",
+    "lp74689": "tobu-hotel-levant-tokyo-tokyo",
+    "lp32d36": "park-hotel-tokyo-tokyo",
+    "lp379d4": "hotel-the-celestine-tokyo-shiba-tokyo",
+    "lpc371f": "mitsui-garden-hotel-gotanda-tokyo-tokyo",
+    "lpd6796": "mitsui-garden-hotel-nihonbashi-premier-tokyo",
+    "lp591df": "hundred-stay-tokyo-shinjuku-tokyo",
+    "lp3ed46": "mitsui-garden-hotel-ginza-premier-tokyo",
+    "lp657ca41e": "odakyu-hotel-century-southern-tower-tokyo",
+    "lp6556e67c": "monday-apart-premium-ginza-shintomicho-tokyo",
+    "lp265445": "hotel-monday-premium-ueno-okachimachi-tokyo",
+    "lp65574d5f": "hotel-grandbach-tokyo-ginza-tokyo",
+    "lp65589ab3": "fav-tokyo-nishinippori-tokyo",
+    "lp6566e937": "oakwood-apartments-nishi-shinjuku-tokyo-tokyo",
+    "lp657a4839": "shibuya-stream-hotel-tokyo-7a4839",
+    "lp1db3d7": "mitsui-garden-hotel-ginza-gochome-tokyo",
+    "lp1c72a": "sunshine-city-prince-hotel-tokyo",
+    "lp6574aa4f": "best-shinjuku-modern-full-furnished-apartment2-o-tokyo",
+    "lp6557ede1": "mimaru-tokyo-station-east-tokyo",
+    "lp657b8f58": "mitsui-garden-hotel-ginza-tsukiji-tokyo",
+    "lpef002": "daiwa-roynet-hotel-nishi-shinjuku-premier-tokyo",
+    "lp6554a246": "aloft-by-marriott-tokyo-ginza-tokyo",
+    "lp1c71be": "tsuki-tokyo-tokyo",
+    "lp50273": "hotel-villa-fontaine-grand-tokyo-roppongi-tokyo",
+    "lp656eeac2": "monday-apart-premium-nihonbashi-tokyo-6eeac2",
+    "lp6587c2b6": "kizen-villa-tokyo",
+    "lp369e3": "tokyo-marriott-hotel-tokyo",
+    "lp655926b5": "minn-asakusa-kappabashi-tokyo",
+    "lp25a015": "hotel-jal-city-tokyo-toyosu-tokyo",
+    "lp6556ea82": "monday-apart-asakusabashi-akihabara-tokyo"
   },
   "hotels": [
     {
@@ -4801,6 +5001,1406 @@
       "city": "London",
       "name": "Eccleston Square Hotel",
       "path": "/stays/eccleston-square-hotel-london"
+    },
+    {
+      "hotelId": "lp1ced2",
+      "slug": "imperial-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Imperial Hotel, Tokyo",
+      "path": "/stays/imperial-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp8bbee",
+      "slug": "hotel-gajoen-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Gajoen Tokyo",
+      "path": "/stays/hotel-gajoen-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp1dd8c",
+      "slug": "the-okura-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "The Okura Tokyo",
+      "path": "/stays/the-okura-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp6586256d",
+      "slug": "fairmont-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Fairmont Tokyo",
+      "path": "/stays/fairmont-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp274b3",
+      "slug": "the-tokyo-station-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "The Tokyo Station Hotel",
+      "path": "/stays/the-tokyo-station-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp2f87d",
+      "slug": "cerulean-tower-tokyu-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Cerulean Tower Tokyu Hotel",
+      "path": "/stays/cerulean-tower-tokyu-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp23803",
+      "slug": "palace-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Palace Hotel Tokyo",
+      "path": "/stays/palace-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp661e3",
+      "slug": "hotel-chinzanso-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Chinzanso Tokyo",
+      "path": "/stays/hotel-chinzanso-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp1bd9c",
+      "slug": "the-capitol-hotel-tokyu-tokyo",
+      "city": "Tokyo",
+      "name": "The Capitol Hotel Tokyu",
+      "path": "/stays/the-capitol-hotel-tokyu-tokyo"
+    },
+    {
+      "hotelId": "lp38cb6",
+      "slug": "the-prince-gallery-tokyo-kioicho-a-luxury-collec-tokyo",
+      "city": "Tokyo",
+      "name": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel",
+      "path": "/stays/the-prince-gallery-tokyo-kioicho-a-luxury-collec-tokyo"
+    },
+    {
+      "hotelId": "lp21e1d",
+      "slug": "grand-nikko-tokyo-daiba-tokyo",
+      "city": "Tokyo",
+      "name": "Grand Nikko Tokyo Daiba",
+      "path": "/stays/grand-nikko-tokyo-daiba-tokyo"
+    },
+    {
+      "hotelId": "lp1a871",
+      "slug": "park-hyatt-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Park Hyatt Tokyo",
+      "path": "/stays/park-hyatt-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp656c3d5d",
+      "slug": "bellustar-tokyo-a-pan-pacific-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "BELLUSTAR TOKYO, A Pan Pacific Hotel",
+      "path": "/stays/bellustar-tokyo-a-pan-pacific-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp85306",
+      "slug": "hotel-new-otani-tokyo-executive-house-zen-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel New Otani Tokyo EXECUTIVE HOUSE ZEN",
+      "path": "/stays/hotel-new-otani-tokyo-executive-house-zen-tokyo"
+    },
+    {
+      "hotelId": "lp656c3da0",
+      "slug": "bvlgari-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Bvlgari Hotel Tokyo",
+      "path": "/stays/bvlgari-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp657b3385",
+      "slug": "the-okura-heritage-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "The Okura Heritage Tokyo",
+      "path": "/stays/the-okura-heritage-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp3dae2",
+      "slug": "the-ritz-carlton-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "The Ritz-Carlton, Tokyo",
+      "path": "/stays/the-ritz-carlton-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp38690",
+      "slug": "conrad-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Conrad Tokyo",
+      "path": "/stays/conrad-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp658630b3",
+      "slug": "premium-apart-monday-ginza-east-tokyo",
+      "city": "Tokyo",
+      "name": "Premium Apart MONday GINZA EAST",
+      "path": "/stays/premium-apart-monday-ginza-east-tokyo"
+    },
+    {
+      "hotelId": "lp3e709",
+      "slug": "the-peninsula-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "The Peninsula Tokyo",
+      "path": "/stays/the-peninsula-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp394d6",
+      "slug": "mandarin-oriental-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Mandarin Oriental, Tokyo",
+      "path": "/stays/mandarin-oriental-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp23823",
+      "slug": "the-prince-sakura-tower-tokyo-autograph-collecti-tokyo",
+      "city": "Tokyo",
+      "name": "The Prince Sakura Tower Tokyo, Autograph Collection",
+      "path": "/stays/the-prince-sakura-tower-tokyo-autograph-collecti-tokyo"
+    },
+    {
+      "hotelId": "lp6555ad8e",
+      "slug": "villa-fontaine-grand-haneda-airport-directly-con-tokyo",
+      "city": "Tokyo",
+      "name": "Villa Fontaine Grand Haneda Airport - Directly connected to Haneda Airport Terminal 3",
+      "path": "/stays/villa-fontaine-grand-haneda-airport-directly-con-tokyo"
+    },
+    {
+      "hotelId": "lp6554d43a",
+      "slug": "four-seasons-hotel-tokyo-at-otemachi-tokyo",
+      "city": "Tokyo",
+      "name": "Four Seasons Hotel Tokyo at Otemachi",
+      "path": "/stays/four-seasons-hotel-tokyo-at-otemachi-tokyo"
+    },
+    {
+      "hotelId": "lp655654a1",
+      "slug": "the-aoyama-grand-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "THE AOYAMA GRAND HOTEL",
+      "path": "/stays/the-aoyama-grand-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp4b5e0",
+      "slug": "shangri-la-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Shangri-La Tokyo",
+      "path": "/stays/shangri-la-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp6e855",
+      "slug": "andaz-tokyo-toranomon-hills-a-concept-by-hyatt-tokyo",
+      "city": "Tokyo",
+      "name": "Andaz Tokyo Toranomon Hills - a concept by Hyatt",
+      "path": "/stays/andaz-tokyo-toranomon-hills-a-concept-by-hyatt-tokyo"
+    },
+    {
+      "hotelId": "lpfdefe",
+      "slug": "pullman-tokyo-tamachi-tokyo",
+      "city": "Tokyo",
+      "name": "Pullman Tokyo Tamachi",
+      "path": "/stays/pullman-tokyo-tamachi-tokyo"
+    },
+    {
+      "hotelId": "lp657f15b3",
+      "slug": "illi-gran-azabujuban-tokyo",
+      "city": "Tokyo",
+      "name": "illi Gran Azabujuban",
+      "path": "/stays/illi-gran-azabujuban-tokyo"
+    },
+    {
+      "hotelId": "lp322a0",
+      "slug": "four-seasons-hotel-tokyo-at-marunouchi-tokyo",
+      "city": "Tokyo",
+      "name": "Four Seasons Hotel Tokyo at Marunouchi",
+      "path": "/stays/four-seasons-hotel-tokyo-at-marunouchi-tokyo"
+    },
+    {
+      "hotelId": "lp6586617f",
+      "slug": "grand-monday-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "GRAND MONday GINZA",
+      "path": "/stays/grand-monday-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp656c42b4",
+      "slug": "hotel-toranomon-hills-the-unbound-collection-by-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Toranomon Hills, The Unbound Collection By Hyatt",
+      "path": "/stays/hotel-toranomon-hills-the-unbound-collection-by-tokyo"
+    },
+    {
+      "hotelId": "lpfc904",
+      "slug": "the-gate-hotel-tokyo-by-hulic-tokyo",
+      "city": "Tokyo",
+      "name": "The Gate Hotel Tokyo by Hulic",
+      "path": "/stays/the-gate-hotel-tokyo-by-hulic-tokyo"
+    },
+    {
+      "hotelId": "lpa7230",
+      "slug": "ascott-marunouchi-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Ascott Marunouchi Tokyo",
+      "path": "/stays/ascott-marunouchi-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp656c3e0e",
+      "slug": "section-l-yushima-ueno-tokyo",
+      "city": "Tokyo",
+      "name": "Section L Yushima - Ueno",
+      "path": "/stays/section-l-yushima-ueno-tokyo"
+    },
+    {
+      "hotelId": "lp1d4b3",
+      "slug": "intercontinental-tokyo-bay-by-ihg-tokyo",
+      "city": "Tokyo",
+      "name": "InterContinental Tokyo Bay by IHG",
+      "path": "/stays/intercontinental-tokyo-bay-by-ihg-tokyo"
+    },
+    {
+      "hotelId": "lp33a25",
+      "slug": "grand-hyatt-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Grand Hyatt Tokyo",
+      "path": "/stays/grand-hyatt-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp65582c11",
+      "slug": "koko-hotel-residence-asakusa-tawaramachi-tokyo",
+      "city": "Tokyo",
+      "name": "KOKO HOTEL Residence Asakusa Tawaramachi",
+      "path": "/stays/koko-hotel-residence-asakusa-tawaramachi-tokyo"
+    },
+    {
+      "hotelId": "lp65554bc4",
+      "slug": "villa-fontaine-premier-haneda-airport-directly-c-tokyo",
+      "city": "Tokyo",
+      "name": "Villa Fontaine Premier Haneda Airport - Directly connected to Haneda Airport Terminal 3",
+      "path": "/stays/villa-fontaine-premier-haneda-airport-directly-c-tokyo"
+    },
+    {
+      "hotelId": "lp65872ace",
+      "slug": "hotel-all-in-tokyo-asakusabashi-tokyo",
+      "city": "Tokyo",
+      "name": "HOTEL ALL IN TOKYO ASAKUSABASHI",
+      "path": "/stays/hotel-all-in-tokyo-asakusabashi-tokyo"
+    },
+    {
+      "hotelId": "lp8a7ef",
+      "slug": "oakwood-premier-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Oakwood Premier Tokyo",
+      "path": "/stays/oakwood-premier-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp3460b8",
+      "slug": "kimpton-shinjuku-tokyo-by-ihg-tokyo",
+      "city": "Tokyo",
+      "name": "Kimpton Shinjuku Tokyo by IHG",
+      "path": "/stays/kimpton-shinjuku-tokyo-by-ihg-tokyo"
+    },
+    {
+      "hotelId": "lp657fa8f8",
+      "slug": "illi-rom-hamamatsucho-tokyo",
+      "city": "Tokyo",
+      "name": "illi Rom Hamamatsucho",
+      "path": "/stays/illi-rom-hamamatsucho-tokyo"
+    },
+    {
+      "hotelId": "lp65872af2",
+      "slug": "tokyo-nook-tokyo",
+      "city": "Tokyo",
+      "name": "Tokyo Nook",
+      "path": "/stays/tokyo-nook-tokyo"
+    },
+    {
+      "hotelId": "lp6584d04c",
+      "slug": "tokyomonogtari-shinobi-tokyo",
+      "city": "Tokyo",
+      "name": "Tokyomonogtari Shinobi",
+      "path": "/stays/tokyomonogtari-shinobi-tokyo"
+    },
+    {
+      "hotelId": "lp65839357",
+      "slug": "yadoya-kisakata-tokyo",
+      "city": "Tokyo",
+      "name": "YADOYA Kisakata",
+      "path": "/stays/yadoya-kisakata-tokyo"
+    },
+    {
+      "hotelId": "lp6584f72f",
+      "slug": "corehotel-tokyo",
+      "city": "Tokyo",
+      "name": "COREHOTEL",
+      "path": "/stays/corehotel-tokyo"
+    },
+    {
+      "hotelId": "lp1eecd",
+      "slug": "ana-intercontinental-tokyo-by-ihg-tokyo",
+      "city": "Tokyo",
+      "name": "ANA InterContinental Tokyo by IHG",
+      "path": "/stays/ana-intercontinental-tokyo-by-ihg-tokyo"
+    },
+    {
+      "hotelId": "lp410fe",
+      "slug": "the-strings-by-intercontinental-tokyo-by-ihg-tokyo",
+      "city": "Tokyo",
+      "name": "The Strings by InterContinental, Tokyo by IHG",
+      "path": "/stays/the-strings-by-intercontinental-tokyo-by-ihg-tokyo"
+    },
+    {
+      "hotelId": "lp358b3",
+      "slug": "the-kitano-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "THE KITANO HOTEL TOKYO",
+      "path": "/stays/the-kitano-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp656c429b",
+      "slug": "trunk-hotel-yoyogi-park-tokyo",
+      "city": "Tokyo",
+      "name": "TRUNK(HOTEL) YOYOGI PARK",
+      "path": "/stays/trunk-hotel-yoyogi-park-tokyo"
+    },
+    {
+      "hotelId": "lp6556c395",
+      "slug": "monday-apart-premium-akihabara-asakusabashi-sta-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Premium AKIHABARA ASAKUSABASHI Sta.",
+      "path": "/stays/monday-apart-premium-akihabara-asakusabashi-sta-tokyo"
+    },
+    {
+      "hotelId": "lp37b85",
+      "slug": "the-prince-park-tower-tokyo-preferred-hotels-and-tokyo",
+      "city": "Tokyo",
+      "name": "The Prince Park Tower Tokyo - Preferred Hotels & Resorts, LVX Collection",
+      "path": "/stays/the-prince-park-tower-tokyo-preferred-hotels-and-tokyo"
+    },
+    {
+      "hotelId": "lp656c413f",
+      "slug": "the-tokyo-edition-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "The Tokyo EDITION, Ginza",
+      "path": "/stays/the-tokyo-edition-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp6554bce0",
+      "slug": "minn-ueno-iriya-tokyo",
+      "city": "Tokyo",
+      "name": "Minn Ueno Iriya",
+      "path": "/stays/minn-ueno-iriya-tokyo"
+    },
+    {
+      "hotelId": "lp99a3c",
+      "slug": "hoshinoya-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "HOSHINOYA Tokyo",
+      "path": "/stays/hoshinoya-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp390bc0",
+      "slug": "mesm-tokyo-autograph-collection-tokyo",
+      "city": "Tokyo",
+      "name": "mesm Tokyo, Autograph Collection",
+      "path": "/stays/mesm-tokyo-autograph-collection-tokyo"
+    },
+    {
+      "hotelId": "lp884ea",
+      "slug": "richmond-hotel-premier-tokyo-schole-tokyo",
+      "city": "Tokyo",
+      "name": "Richmond Hotel Premier Tokyo Schole",
+      "path": "/stays/richmond-hotel-premier-tokyo-schole-tokyo"
+    },
+    {
+      "hotelId": "lp347d05",
+      "slug": "prostyle-ryokan-tokyo-asakusa-tokyo",
+      "city": "Tokyo",
+      "name": "PROSTYLE RYOKAN TOKYO ASAKUSA",
+      "path": "/stays/prostyle-ryokan-tokyo-asakusa-tokyo"
+    },
+    {
+      "hotelId": "lp1a841",
+      "slug": "the-westin-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "The Westin Tokyo",
+      "path": "/stays/the-westin-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp26a523",
+      "slug": "mimaru-tokyo-ueno-okachimachi-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Ueno Okachimachi",
+      "path": "/stays/mimaru-tokyo-ueno-okachimachi-tokyo"
+    },
+    {
+      "hotelId": "lp6559400f",
+      "slug": "petals-tokyo-floating-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "PETALS TOKYO - Floating Hotel",
+      "path": "/stays/petals-tokyo-floating-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp6554bd36",
+      "slug": "the-gate-hotel-ryogoku-by-hulic-tokyo",
+      "city": "Tokyo",
+      "name": "The Gate Hotel Ryogoku by Hulic",
+      "path": "/stays/the-gate-hotel-ryogoku-by-hulic-tokyo"
+    },
+    {
+      "hotelId": "lpc4b31",
+      "slug": "hotel-1899-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel 1899 Tokyo",
+      "path": "/stays/hotel-1899-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lpba5b2",
+      "slug": "hyatt-centric-ginza-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hyatt Centric Ginza Tokyo",
+      "path": "/stays/hyatt-centric-ginza-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp357ee",
+      "slug": "daiichi-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Daiichi Hotel Tokyo",
+      "path": "/stays/daiichi-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp657c526b",
+      "slug": "illi-tas-shinjuku-tokyo",
+      "city": "Tokyo",
+      "name": "illi Tas Shinjuku",
+      "path": "/stays/illi-tas-shinjuku-tokyo"
+    },
+    {
+      "hotelId": "lp7b870",
+      "slug": "hotel-ryumeikan-ochanomizu-honten-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Ryumeikan Ochanomizu Honten",
+      "path": "/stays/hotel-ryumeikan-ochanomizu-honten-tokyo"
+    },
+    {
+      "hotelId": "lp37228d",
+      "slug": "mimaru-tokyo-shinjuku-west-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Shinjuku West",
+      "path": "/stays/mimaru-tokyo-shinjuku-west-tokyo"
+    },
+    {
+      "hotelId": "lp655925f8",
+      "slug": "fav-tokyo-ryogoku-tokyo",
+      "city": "Tokyo",
+      "name": "fav TOKYO RYOGOKU",
+      "path": "/stays/fav-tokyo-ryogoku-tokyo"
+    },
+    {
+      "hotelId": "lp1f3ce",
+      "slug": "hilton-tokyo-odaiba-tokyo",
+      "city": "Tokyo",
+      "name": "Hilton Tokyo Odaiba",
+      "path": "/stays/hilton-tokyo-odaiba-tokyo"
+    },
+    {
+      "hotelId": "lp656c45f2",
+      "slug": "hotel-metropolitan-tokyo-haneda-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Metropolitan Tokyo Haneda",
+      "path": "/stays/hotel-metropolitan-tokyo-haneda-tokyo"
+    },
+    {
+      "hotelId": "lp6557edea",
+      "slug": "mimaru-tokyo-kinshicho-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Kinshicho",
+      "path": "/stays/mimaru-tokyo-kinshicho-tokyo"
+    },
+    {
+      "hotelId": "lp6585b735",
+      "slug": "yotel-tokyo-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "YOTEL Tokyo Ginza",
+      "path": "/stays/yotel-tokyo-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp65574898",
+      "slug": "monday-apart-premium-ueno-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Premium UENO",
+      "path": "/stays/monday-apart-premium-ueno-tokyo"
+    },
+    {
+      "hotelId": "lpa8747",
+      "slug": "trunk-hotel-cat-street-tokyo",
+      "city": "Tokyo",
+      "name": "TRUNK(HOTEL)CAT STREET",
+      "path": "/stays/trunk-hotel-cat-street-tokyo"
+    },
+    {
+      "hotelId": "lp21989f",
+      "slug": "mimaru-tokyo-ginza-east-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Ginza East",
+      "path": "/stays/mimaru-tokyo-ginza-east-tokyo"
+    },
+    {
+      "hotelId": "lp657c4b9c",
+      "slug": "illi-mani-shibuya-tokyo",
+      "city": "Tokyo",
+      "name": "illi Mani Shibuya",
+      "path": "/stays/illi-mani-shibuya-tokyo"
+    },
+    {
+      "hotelId": "lp661df",
+      "slug": "kaminarimon-ryokan-tokyo",
+      "city": "Tokyo",
+      "name": "Kaminarimon Ryokan",
+      "path": "/stays/kaminarimon-ryokan-tokyo"
+    },
+    {
+      "hotelId": "lp199df8",
+      "slug": "mimaru-tokyo-hatchobori-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Hatchobori",
+      "path": "/stays/mimaru-tokyo-hatchobori-tokyo"
+    },
+    {
+      "hotelId": "lp6555ab6a",
+      "slug": "hotel-k5-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel K5",
+      "path": "/stays/hotel-k5-tokyo"
+    },
+    {
+      "hotelId": "lp62dc8",
+      "slug": "the-gate-hotel-kaminarimon-by-hulic-tokyo",
+      "city": "Tokyo",
+      "name": "The Gate Hotel Kaminarimon by Hulic",
+      "path": "/stays/the-gate-hotel-kaminarimon-by-hulic-tokyo"
+    },
+    {
+      "hotelId": "lp65773d64",
+      "slug": "illi-surp-shiba-park-tokyo",
+      "city": "Tokyo",
+      "name": "illi Surp Shiba-Park",
+      "path": "/stays/illi-surp-shiba-park-tokyo"
+    },
+    {
+      "hotelId": "lp6557a2cb",
+      "slug": "la-vista-tokyo-bay-tokyo",
+      "city": "Tokyo",
+      "name": "La Vista Tokyo Bay",
+      "path": "/stays/la-vista-tokyo-bay-tokyo"
+    },
+    {
+      "hotelId": "lp32483",
+      "slug": "the-royal-park-hotel-iconic-tokyo-shiodome-tokyo",
+      "city": "Tokyo",
+      "name": "The Royal Park Hotel Iconic Tokyo Shiodome",
+      "path": "/stays/the-royal-park-hotel-iconic-tokyo-shiodome-tokyo"
+    },
+    {
+      "hotelId": "lp209821",
+      "slug": "onyado-nono-asakusa-natural-hot-spring-tokyo",
+      "city": "Tokyo",
+      "name": "Onyado Nono Asakusa Natural Hot Spring",
+      "path": "/stays/onyado-nono-asakusa-natural-hot-spring-tokyo"
+    },
+    {
+      "hotelId": "lp6586f703",
+      "slug": "lyf-shibuya-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "lyf Shibuya Tokyo",
+      "path": "/stays/lyf-shibuya-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp657dd623",
+      "slug": "grand-monday-asakusa-tokyo",
+      "city": "Tokyo",
+      "name": "GRAND MONday ASAKUSA",
+      "path": "/stays/grand-monday-asakusa-tokyo"
+    },
+    {
+      "hotelId": "lp656c1df5",
+      "slug": "illi-mani-shibuya-tokyo-6c1df5",
+      "city": "Tokyo",
+      "name": "illi Mani Shibuya",
+      "path": "/stays/illi-mani-shibuya-tokyo-6c1df5"
+    },
+    {
+      "hotelId": "lp6557f015",
+      "slug": "somerset-ginza-east-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Somerset Ginza East Tokyo",
+      "path": "/stays/somerset-ginza-east-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp65566fd8",
+      "slug": "the-tokyo-edition-toranomon-tokyo",
+      "city": "Tokyo",
+      "name": "The Tokyo EDITION, Toranomon",
+      "path": "/stays/the-tokyo-edition-toranomon-tokyo"
+    },
+    {
+      "hotelId": "lpfd1cc",
+      "slug": "marunouchi-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Marunouchi Hotel",
+      "path": "/stays/marunouchi-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp57c74",
+      "slug": "hotel-niwa-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Niwa Tokyo",
+      "path": "/stays/hotel-niwa-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp6576d741",
+      "slug": "b-c-apartment-asakusa-hanazono-dori-hotel-with-r-tokyo",
+      "city": "Tokyo",
+      "name": "B/C APARTMENT Asakusa Hanazono Dori Hotel with Rental Car and Sauna",
+      "path": "/stays/b-c-apartment-asakusa-hanazono-dori-hotel-with-r-tokyo"
+    },
+    {
+      "hotelId": "lpc3d39",
+      "slug": "mimaru-tokyo-akasaka-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Akasaka",
+      "path": "/stays/mimaru-tokyo-akasaka-tokyo"
+    },
+    {
+      "hotelId": "lp6556d660",
+      "slug": "mimaru-tokyo-asakusa-station-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Asakusa Station",
+      "path": "/stays/mimaru-tokyo-asakusa-station-tokyo"
+    },
+    {
+      "hotelId": "lpc9632",
+      "slug": "mimaru-tokyo-nihombashi-suitengumae-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Nihombashi Suitengumae",
+      "path": "/stays/mimaru-tokyo-nihombashi-suitengumae-tokyo"
+    },
+    {
+      "hotelId": "lp3e90a",
+      "slug": "hotel-metropolitan-tokyo-marunouchi-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Metropolitan Tokyo Marunouchi",
+      "path": "/stays/hotel-metropolitan-tokyo-marunouchi-tokyo"
+    },
+    {
+      "hotelId": "lp656c4098",
+      "slug": "hyatt-house-tokyo-shibuya-tokyo",
+      "city": "Tokyo",
+      "name": "Hyatt House Tokyo Shibuya",
+      "path": "/stays/hyatt-house-tokyo-shibuya-tokyo"
+    },
+    {
+      "hotelId": "lp656c3daf",
+      "slug": "hotel-indigo-tokyo-shibuya-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Indigo Tokyo Shibuya",
+      "path": "/stays/hotel-indigo-tokyo-shibuya-tokyo"
+    },
+    {
+      "hotelId": "lpce21d",
+      "slug": "hotel-gracery-asakusa-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Gracery Asakusa",
+      "path": "/stays/hotel-gracery-asakusa-tokyo"
+    },
+    {
+      "hotelId": "lp65808b92",
+      "slug": "illi-com-shimokitazawa-tokyo",
+      "city": "Tokyo",
+      "name": "illi Com Shimokitazawa",
+      "path": "/stays/illi-com-shimokitazawa-tokyo"
+    },
+    {
+      "hotelId": "lp655740a7",
+      "slug": "monday-apart-premium-ueno-okachimachi-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Premium UENO OKACHIMACHI",
+      "path": "/stays/monday-apart-premium-ueno-okachimachi-tokyo"
+    },
+    {
+      "hotelId": "lpde8d5",
+      "slug": "mimaru-tokyo-ueno-inaricho-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Ueno Inaricho",
+      "path": "/stays/mimaru-tokyo-ueno-inaricho-tokyo"
+    },
+    {
+      "hotelId": "lp65866a31",
+      "slug": "kaiyoutateishi-tokyo",
+      "city": "Tokyo",
+      "name": "KAIYOUTATEISHI",
+      "path": "/stays/kaiyoutateishi-tokyo"
+    },
+    {
+      "hotelId": "lp656c1e42",
+      "slug": "seirai-asakusa-vacation-rental-tokyo",
+      "city": "Tokyo",
+      "name": "Seirai Asakusa Vacation Rental",
+      "path": "/stays/seirai-asakusa-vacation-rental-tokyo"
+    },
+    {
+      "hotelId": "lpf6639",
+      "slug": "karaksa-hotel-premier-tokyo-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "karaksa hotel premier Tokyo Ginza",
+      "path": "/stays/karaksa-hotel-premier-tokyo-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp657b63de",
+      "slug": "illi-enu-yotsuya-tokyo",
+      "city": "Tokyo",
+      "name": "illi Enu Yotsuya",
+      "path": "/stays/illi-enu-yotsuya-tokyo"
+    },
+    {
+      "hotelId": "lp65565a6c",
+      "slug": "monday-apart-hamamatsucho-daimon-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Hamamatsucho Daimon",
+      "path": "/stays/monday-apart-hamamatsucho-daimon-tokyo"
+    },
+    {
+      "hotelId": "lp13d278",
+      "slug": "hotel-monday-premium-toyosu-tokyo",
+      "city": "Tokyo",
+      "name": "hotel MONday Premium TOYOSU",
+      "path": "/stays/hotel-monday-premium-toyosu-tokyo"
+    },
+    {
+      "hotelId": "lp1b8d5",
+      "slug": "hotel-new-otani-tokyo-the-main-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel New Otani Tokyo The Main",
+      "path": "/stays/hotel-new-otani-tokyo-the-main-tokyo"
+    },
+    {
+      "hotelId": "lp924d1",
+      "slug": "hotel-allamanda-aoyama-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Allamanda Aoyama Tokyo",
+      "path": "/stays/hotel-allamanda-aoyama-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp65826356",
+      "slug": "skytree-house-tokyo",
+      "city": "Tokyo",
+      "name": "SKYTREE HOUSE",
+      "path": "/stays/skytree-house-tokyo"
+    },
+    {
+      "hotelId": "lp655b60b3",
+      "slug": "hotel-minato-tokyo",
+      "city": "Tokyo",
+      "name": "HOTELみなと-MINATO-",
+      "path": "/stays/hotel-minato-tokyo"
+    },
+    {
+      "hotelId": "lp1c729",
+      "slug": "grand-prince-hotel-shin-takanawa-tokyo",
+      "city": "Tokyo",
+      "name": "Grand Prince Hotel Shin Takanawa",
+      "path": "/stays/grand-prince-hotel-shin-takanawa-tokyo"
+    },
+    {
+      "hotelId": "lp396f4",
+      "slug": "hilton-tokyo-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Hilton Tokyo Hotel",
+      "path": "/stays/hilton-tokyo-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp655b6125",
+      "slug": "hotel-hisoca-ikebukuro-tokyo",
+      "city": "Tokyo",
+      "name": "hotel hisoca ikebukuro",
+      "path": "/stays/hotel-hisoca-ikebukuro-tokyo"
+    },
+    {
+      "hotelId": "lp656eec40",
+      "slug": "hotel-k5-tokyo-6eec40",
+      "city": "Tokyo",
+      "name": "Hotel K5",
+      "path": "/stays/hotel-k5-tokyo-6eec40"
+    },
+    {
+      "hotelId": "lp65862515",
+      "slug": "wznet-umeyashiki-tokyo",
+      "city": "Tokyo",
+      "name": "WZNET UMEYASHIKI",
+      "path": "/stays/wznet-umeyashiki-tokyo"
+    },
+    {
+      "hotelId": "lp74a54",
+      "slug": "hotel-new-otani-tokyo-garden-tower-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel New Otani Tokyo Garden Tower",
+      "path": "/stays/hotel-new-otani-tokyo-garden-tower-tokyo"
+    },
+    {
+      "hotelId": "lp656c4151",
+      "slug": "onyado-nono-asakusa-annex-natural-hot-spring-tokyo",
+      "city": "Tokyo",
+      "name": "Onyado Nono Asakusa Annex - Natural Hot Spring",
+      "path": "/stays/onyado-nono-asakusa-annex-natural-hot-spring-tokyo"
+    },
+    {
+      "hotelId": "lp6555d45f",
+      "slug": "monday-apart-premium-nihonbashi-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Premium NIHONBASHI",
+      "path": "/stays/monday-apart-premium-nihonbashi-tokyo"
+    },
+    {
+      "hotelId": "lpb7d31",
+      "slug": "mimaru-tokyo-ueno-north-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Ueno North",
+      "path": "/stays/mimaru-tokyo-ueno-north-tokyo"
+    },
+    {
+      "hotelId": "lp656c3fa2",
+      "slug": "mercure-tokyo-haneda-airport-tokyo",
+      "city": "Tokyo",
+      "name": "Mercure Tokyo Haneda Airport",
+      "path": "/stays/mercure-tokyo-haneda-airport-tokyo"
+    },
+    {
+      "hotelId": "lp6555595e",
+      "slug": "monday-apart-ueno-shin-okachimachi-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart UENO-SHIN-OKACHIMACHI",
+      "path": "/stays/monday-apart-ueno-shin-okachimachi-tokyo"
+    },
+    {
+      "hotelId": "lp19ee3",
+      "slug": "keio-plaza-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Keio Plaza Hotel Tokyo",
+      "path": "/stays/keio-plaza-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp1e35bf",
+      "slug": "kario-sasazuka-tokyo",
+      "city": "Tokyo",
+      "name": "KARIO Sasazuka",
+      "path": "/stays/kario-sasazuka-tokyo"
+    },
+    {
+      "hotelId": "lp6555d43a",
+      "slug": "monday-apart-nihonbashi-ningyocho-formerly-monda-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Nihonbashi Ningyocho (Formerly MONday Apart Nihonbashi Suitengumae)",
+      "path": "/stays/monday-apart-nihonbashi-ningyocho-formerly-monda-tokyo"
+    },
+    {
+      "hotelId": "lp2755a",
+      "slug": "hotel-metropolitan-edmont-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Metropolitan Edmont Tokyo",
+      "path": "/stays/hotel-metropolitan-edmont-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp656c3dc8",
+      "slug": "hotel-groove-shinjuku-a-parkroyal-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "HOTEL GROOVE SHINJUKU, A PARKROYAL Hotel",
+      "path": "/stays/hotel-groove-shinjuku-a-parkroyal-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp658887ec",
+      "slug": "hotel-new-otani-tokyo-garden-tower-tokyo-8887ec",
+      "city": "Tokyo",
+      "name": "Hotel New Otani Tokyo Garden Tower",
+      "path": "/stays/hotel-new-otani-tokyo-garden-tower-tokyo-8887ec"
+    },
+    {
+      "hotelId": "lp657e25d4",
+      "slug": "hotel-tomos-asakusa-tokyo",
+      "city": "Tokyo",
+      "name": "HOTEL TOMOS ASAKUSA",
+      "path": "/stays/hotel-tomos-asakusa-tokyo"
+    },
+    {
+      "hotelId": "lp65581c4a",
+      "slug": "koko-hotel-residence-asakusa-kappabashi-tokyo",
+      "city": "Tokyo",
+      "name": "KOKO HOTEL Residence Asakusa Kappabashi",
+      "path": "/stays/koko-hotel-residence-asakusa-kappabashi-tokyo"
+    },
+    {
+      "hotelId": "lp61263",
+      "slug": "hotel-bellclassic-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Bellclassic Tokyo",
+      "path": "/stays/hotel-bellclassic-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp6556cb9a",
+      "slug": "monday-apart-premium-akihabara-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Premium Akihabara",
+      "path": "/stays/monday-apart-premium-akihabara-tokyo"
+    },
+    {
+      "hotelId": "lp1f83a",
+      "slug": "royal-park-hotel-tokyo-nihonbashi-tokyo",
+      "city": "Tokyo",
+      "name": "Royal Park Hotel Tokyo Nihonbashi",
+      "path": "/stays/royal-park-hotel-tokyo-nihonbashi-tokyo"
+    },
+    {
+      "hotelId": "lp235f6",
+      "slug": "hotel-metropolitan-tokyo-ikebukuro-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Metropolitan Tokyo Ikebukuro",
+      "path": "/stays/hotel-metropolitan-tokyo-ikebukuro-tokyo"
+    },
+    {
+      "hotelId": "lp22f331",
+      "slug": "mitsui-garden-hotel-roppongi-tokyo-premier-tokyo",
+      "city": "Tokyo",
+      "name": "Mitsui Garden Hotel Roppongi Tokyo Premier",
+      "path": "/stays/mitsui-garden-hotel-roppongi-tokyo-premier-tokyo"
+    },
+    {
+      "hotelId": "lp657b4a76",
+      "slug": "section-l-shimbashi-west-tokyo",
+      "city": "Tokyo",
+      "name": "Section L Shimbashi West",
+      "path": "/stays/section-l-shimbashi-west-tokyo"
+    },
+    {
+      "hotelId": "lp2323b",
+      "slug": "century-southern-tower-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Century Southern Tower Hotel",
+      "path": "/stays/century-southern-tower-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp657a5817",
+      "slug": "hotel-all-in-tokyo-asakusabashi-tokyo-7a5817",
+      "city": "Tokyo",
+      "name": "HOTEL ALL IN TOKYO Asakusabashi",
+      "path": "/stays/hotel-all-in-tokyo-asakusabashi-tokyo-7a5817"
+    },
+    {
+      "hotelId": "lp65551f8e",
+      "slug": "mitsui-garden-hotel-toyosu-premier-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Mitsui Garden Hotel Toyosu Premier - Tokyo",
+      "path": "/stays/mitsui-garden-hotel-toyosu-premier-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp65560928",
+      "slug": "tokyo-bay-shiomi-prince-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Tokyo Bay Shiomi Prince Hotel",
+      "path": "/stays/tokyo-bay-shiomi-prince-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp655857f2",
+      "slug": "mimaru-suites-tokyo-asakusa-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU SUITES Tokyo Asakusa",
+      "path": "/stays/mimaru-suites-tokyo-asakusa-tokyo"
+    },
+    {
+      "hotelId": "lp65792569",
+      "slug": "mini-house-tokyo-south-tokyo",
+      "city": "Tokyo",
+      "name": "MINI HOUSE Tokyo South",
+      "path": "/stays/mini-house-tokyo-south-tokyo"
+    },
+    {
+      "hotelId": "lp655925f5",
+      "slug": "flower-terrace-higashi-shinjuku-tokyo",
+      "city": "Tokyo",
+      "name": "Flower Terrace Higashi Shinjuku",
+      "path": "/stays/flower-terrace-higashi-shinjuku-tokyo"
+    },
+    {
+      "hotelId": "lp1d255",
+      "slug": "sheraton-miyako-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Sheraton Miyako Hotel Tokyo",
+      "path": "/stays/sheraton-miyako-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lpfa4fb",
+      "slug": "shibuya-stream-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "SHIBUYA STREAM HOTEL",
+      "path": "/stays/shibuya-stream-hotel-tokyo"
+    },
+    {
+      "hotelId": "lpf2daa",
+      "slug": "nohga-hotel-ueno-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "NOHGA HOTEL UENO TOKYO",
+      "path": "/stays/nohga-hotel-ueno-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp50090",
+      "slug": "hotel-ryumeikan-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Ryumeikan Tokyo",
+      "path": "/stays/hotel-ryumeikan-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp657719f0",
+      "slug": "dai-ichi-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Dai-ichi Hotel Tokyo",
+      "path": "/stays/dai-ichi-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp226d71",
+      "slug": "the-lively-tokyo-azabujuban-tokyo",
+      "city": "Tokyo",
+      "name": "THE LIVELY TOKYO AZABUJUBAN",
+      "path": "/stays/the-lively-tokyo-azabujuban-tokyo"
+    },
+    {
+      "hotelId": "lpdddd1",
+      "slug": "mimaru-tokyo-ueno-east-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Ueno East",
+      "path": "/stays/mimaru-tokyo-ueno-east-tokyo"
+    },
+    {
+      "hotelId": "lpa5d26",
+      "slug": "hotel-the-celestine-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel The Celestine Ginza",
+      "path": "/stays/hotel-the-celestine-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp1bcf4",
+      "slug": "shiba-park-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Shiba Park Hotel",
+      "path": "/stays/shiba-park-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp655836b6",
+      "slug": "mimaru-suites-tokyo-nihombashi-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU SUITES Tokyo Nihombashi",
+      "path": "/stays/mimaru-suites-tokyo-nihombashi-tokyo"
+    },
+    {
+      "hotelId": "lp349c12",
+      "slug": "asakusa-view-hotel-annex-rokku-tokyo",
+      "city": "Tokyo",
+      "name": "Asakusa View Hotel Annex Rokku",
+      "path": "/stays/asakusa-view-hotel-annex-rokku-tokyo"
+    },
+    {
+      "hotelId": "lp655723c4",
+      "slug": "oakwood-hotel-and-apartments-azabu-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Oakwood Hotel & Apartments Azabu Tokyo",
+      "path": "/stays/oakwood-hotel-and-apartments-azabu-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp6555c149",
+      "slug": "ac-hotel-by-marriott-tokyo-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "AC Hotel by Marriott Tokyo Ginza",
+      "path": "/stays/ac-hotel-by-marriott-tokyo-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp6555b128",
+      "slug": "nohga-hotel-akihabara-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "NOHGA HOTEL AKIHABARA TOKYO",
+      "path": "/stays/nohga-hotel-akihabara-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp1db0a1",
+      "slug": "the-blossom-hibiya-tokyo",
+      "city": "Tokyo",
+      "name": "THE BLOSSOM HIBIYA",
+      "path": "/stays/the-blossom-hibiya-tokyo"
+    },
+    {
+      "hotelId": "lp655b5aa4",
+      "slug": "muji-hotel-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "MUJI HOTEL GINZA",
+      "path": "/stays/muji-hotel-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp65703251",
+      "slug": "m-w-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "M/W HOTEL",
+      "path": "/stays/m-w-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp657b4169",
+      "slug": "royal-park-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Royal Park Hotel",
+      "path": "/stays/royal-park-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp70c26",
+      "slug": "millennium-mitsui-garden-hotel-tokyo-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "Millennium Mitsui Garden Hotel Tokyo - Ginza",
+      "path": "/stays/millennium-mitsui-garden-hotel-tokyo-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp83179",
+      "slug": "daiwa-roynet-hotel-ginza-premier-tokyo",
+      "city": "Tokyo",
+      "name": "Daiwa Roynet Hotel Ginza PREMIER",
+      "path": "/stays/daiwa-roynet-hotel-ginza-premier-tokyo"
+    },
+    {
+      "hotelId": "lp6557a9f6",
+      "slug": "hotel-monte-hermana-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Monte Hermana Tokyo",
+      "path": "/stays/hotel-monte-hermana-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp6559262c",
+      "slug": "minn-nihonbashi-tokyo",
+      "city": "Tokyo",
+      "name": "Minn Nihonbashi",
+      "path": "/stays/minn-nihonbashi-tokyo"
+    },
+    {
+      "hotelId": "lp6559d161",
+      "slug": "oakwood-residence-aoyama-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Oakwood Residence Aoyama Tokyo",
+      "path": "/stays/oakwood-residence-aoyama-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp6556579b",
+      "slug": "tokyo-east-side-hotel-kaie-tokyo",
+      "city": "Tokyo",
+      "name": "TOKYO EAST SIDE HOTEL KAIE",
+      "path": "/stays/tokyo-east-side-hotel-kaie-tokyo"
+    },
+    {
+      "hotelId": "lp657f85da",
+      "slug": "flower-terrace-higashi-shinjuku-tokyo-7f85da",
+      "city": "Tokyo",
+      "name": "FLOWER TERRACE Higashi Shinjuku",
+      "path": "/stays/flower-terrace-higashi-shinjuku-tokyo-7f85da"
+    },
+    {
+      "hotelId": "lp74689",
+      "slug": "tobu-hotel-levant-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Tobu Hotel Levant Tokyo",
+      "path": "/stays/tobu-hotel-levant-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp32d36",
+      "slug": "park-hotel-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Park Hotel Tokyo",
+      "path": "/stays/park-hotel-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp379d4",
+      "slug": "hotel-the-celestine-tokyo-shiba-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel The Celestine Tokyo Shiba",
+      "path": "/stays/hotel-the-celestine-tokyo-shiba-tokyo"
+    },
+    {
+      "hotelId": "lpc371f",
+      "slug": "mitsui-garden-hotel-gotanda-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Mitsui Garden Hotel Gotanda Tokyo",
+      "path": "/stays/mitsui-garden-hotel-gotanda-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lpd6796",
+      "slug": "mitsui-garden-hotel-nihonbashi-premier-tokyo",
+      "city": "Tokyo",
+      "name": "Mitsui Garden Hotel Nihonbashi Premier",
+      "path": "/stays/mitsui-garden-hotel-nihonbashi-premier-tokyo"
+    },
+    {
+      "hotelId": "lp591df",
+      "slug": "hundred-stay-tokyo-shinjuku-tokyo",
+      "city": "Tokyo",
+      "name": "Hundred Stay Tokyo Shinjuku",
+      "path": "/stays/hundred-stay-tokyo-shinjuku-tokyo"
+    },
+    {
+      "hotelId": "lp3ed46",
+      "slug": "mitsui-garden-hotel-ginza-premier-tokyo",
+      "city": "Tokyo",
+      "name": "Mitsui Garden Hotel Ginza Premier",
+      "path": "/stays/mitsui-garden-hotel-ginza-premier-tokyo"
+    },
+    {
+      "hotelId": "lp657ca41e",
+      "slug": "odakyu-hotel-century-southern-tower-tokyo",
+      "city": "Tokyo",
+      "name": "Odakyu Hotel Century Southern Tower",
+      "path": "/stays/odakyu-hotel-century-southern-tower-tokyo"
+    },
+    {
+      "hotelId": "lp6556e67c",
+      "slug": "monday-apart-premium-ginza-shintomicho-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Premium GINZA SHINTOMICHO",
+      "path": "/stays/monday-apart-premium-ginza-shintomicho-tokyo"
+    },
+    {
+      "hotelId": "lp265445",
+      "slug": "hotel-monday-premium-ueno-okachimachi-tokyo",
+      "city": "Tokyo",
+      "name": "hotel MONday Premium Ueno Okachimachi",
+      "path": "/stays/hotel-monday-premium-ueno-okachimachi-tokyo"
+    },
+    {
+      "hotelId": "lp65574d5f",
+      "slug": "hotel-grandbach-tokyo-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel GrandBach Tokyo Ginza",
+      "path": "/stays/hotel-grandbach-tokyo-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp65589ab3",
+      "slug": "fav-tokyo-nishinippori-tokyo",
+      "city": "Tokyo",
+      "name": "fav TOKYO NISHINIPPORI",
+      "path": "/stays/fav-tokyo-nishinippori-tokyo"
+    },
+    {
+      "hotelId": "lp6566e937",
+      "slug": "oakwood-apartments-nishi-shinjuku-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "Oakwood Apartments Nishi-Shinjuku Tokyo",
+      "path": "/stays/oakwood-apartments-nishi-shinjuku-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp657a4839",
+      "slug": "shibuya-stream-hotel-tokyo-7a4839",
+      "city": "Tokyo",
+      "name": "Shibuya STREAM HOTEL",
+      "path": "/stays/shibuya-stream-hotel-tokyo-7a4839"
+    },
+    {
+      "hotelId": "lp1db3d7",
+      "slug": "mitsui-garden-hotel-ginza-gochome-tokyo",
+      "city": "Tokyo",
+      "name": "Mitsui Garden Hotel Ginza-gochome",
+      "path": "/stays/mitsui-garden-hotel-ginza-gochome-tokyo"
+    },
+    {
+      "hotelId": "lp1c72a",
+      "slug": "sunshine-city-prince-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Sunshine City Prince Hotel",
+      "path": "/stays/sunshine-city-prince-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp6574aa4f",
+      "slug": "best-shinjuku-modern-full-furnished-apartment2-o-tokyo",
+      "city": "Tokyo",
+      "name": "Best Shinjuku Modern Full-furnished Apartment2 ONLY 2min to Shinjuku by Train",
+      "path": "/stays/best-shinjuku-modern-full-furnished-apartment2-o-tokyo"
+    },
+    {
+      "hotelId": "lp6557ede1",
+      "slug": "mimaru-tokyo-station-east-tokyo",
+      "city": "Tokyo",
+      "name": "MIMARU Tokyo Station East",
+      "path": "/stays/mimaru-tokyo-station-east-tokyo"
+    },
+    {
+      "hotelId": "lp657b8f58",
+      "slug": "mitsui-garden-hotel-ginza-tsukiji-tokyo",
+      "city": "Tokyo",
+      "name": "Mitsui Garden Hotel Ginza Tsukiji",
+      "path": "/stays/mitsui-garden-hotel-ginza-tsukiji-tokyo"
+    },
+    {
+      "hotelId": "lpef002",
+      "slug": "daiwa-roynet-hotel-nishi-shinjuku-premier-tokyo",
+      "city": "Tokyo",
+      "name": "Daiwa Roynet Hotel Nishi-Shinjuku PREMIER",
+      "path": "/stays/daiwa-roynet-hotel-nishi-shinjuku-premier-tokyo"
+    },
+    {
+      "hotelId": "lp6554a246",
+      "slug": "aloft-by-marriott-tokyo-ginza-tokyo",
+      "city": "Tokyo",
+      "name": "Aloft by Marriott Tokyo Ginza",
+      "path": "/stays/aloft-by-marriott-tokyo-ginza-tokyo"
+    },
+    {
+      "hotelId": "lp1c71be",
+      "slug": "tsuki-tokyo-tokyo",
+      "city": "Tokyo",
+      "name": "TSUKI Tokyo",
+      "path": "/stays/tsuki-tokyo-tokyo"
+    },
+    {
+      "hotelId": "lp50273",
+      "slug": "hotel-villa-fontaine-grand-tokyo-roppongi-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel Villa Fontaine Grand Tokyo - Roppongi",
+      "path": "/stays/hotel-villa-fontaine-grand-tokyo-roppongi-tokyo"
+    },
+    {
+      "hotelId": "lp656eeac2",
+      "slug": "monday-apart-premium-nihonbashi-tokyo-6eeac2",
+      "city": "Tokyo",
+      "name": "MONday Apart Premium Nihonbashi",
+      "path": "/stays/monday-apart-premium-nihonbashi-tokyo-6eeac2"
+    },
+    {
+      "hotelId": "lp6587c2b6",
+      "slug": "kizen-villa-tokyo",
+      "city": "Tokyo",
+      "name": "KIZEN VILLA",
+      "path": "/stays/kizen-villa-tokyo"
+    },
+    {
+      "hotelId": "lp369e3",
+      "slug": "tokyo-marriott-hotel-tokyo",
+      "city": "Tokyo",
+      "name": "Tokyo Marriott Hotel",
+      "path": "/stays/tokyo-marriott-hotel-tokyo"
+    },
+    {
+      "hotelId": "lp655926b5",
+      "slug": "minn-asakusa-kappabashi-tokyo",
+      "city": "Tokyo",
+      "name": "Minn Asakusa Kappabashi",
+      "path": "/stays/minn-asakusa-kappabashi-tokyo"
+    },
+    {
+      "hotelId": "lp25a015",
+      "slug": "hotel-jal-city-tokyo-toyosu-tokyo",
+      "city": "Tokyo",
+      "name": "Hotel JAL City Tokyo Toyosu",
+      "path": "/stays/hotel-jal-city-tokyo-toyosu-tokyo"
+    },
+    {
+      "hotelId": "lp6556ea82",
+      "slug": "monday-apart-asakusabashi-akihabara-tokyo",
+      "city": "Tokyo",
+      "name": "MONday Apart Asakusabashi Akihabara",
+      "path": "/stays/monday-apart-asakusabashi-akihabara-tokyo"
     }
   ]
 }

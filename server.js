@@ -519,6 +519,7 @@ const SITEMAP_FILENAMES = [
   "sitemap-stays-mexico-city.xml",
   "sitemap-stays-paris.xml",
   "sitemap-stays-london.xml",
+  "sitemap-stays-tokyo.xml",
 ];
 function serveSitemapFile(filename) {
   const fp = path.join(__dirname, "client", filename);

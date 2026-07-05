@@ -15,6 +15,7 @@ const ROUTES = new Set([
   "/sitemap-stays-mexico-city.xml",
   "/sitemap-stays-paris.xml",
   "/sitemap-stays-london.xml",
+  "/sitemap-stays-tokyo.xml",
   ...Object.keys(marketingHtmlMap()),
 ]);
 

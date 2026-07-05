@@ -20,6 +20,7 @@ const {
   factLabel,
   utmLink,
   saveManifest,
+  loadManifest,
 } = require("./marketing-build-core");
 const { hotelStaySlug } = require("./marketing-slug");
 
@@ -33,8 +34,36 @@ const LIMITS = {
   "Mexico City": Number(arg("mxLimit", arg("limit", "200"))) || 200,
   Paris: Number(arg("parisLimit", "200")) || 200,
   London: Number(arg("londonLimit", "200")) || 200,
+  Tokyo: Number(arg("tokyoLimit", "200")) || 200,
 };
 const ONLY_CITY = arg("city", "");
+
+const CITY_CONFIG = {
+  "Mexico City": {
+    campaign: "cdmx_seo_2026",
+    hotels: "mexico-city-hotels",
+    where: "where-to-stay-in-mexico-city",
+    short: "CDMX",
+  },
+  Paris: {
+    campaign: "paris_seo_2026",
+    hotels: "paris-hotels",
+    where: "where-to-stay-in-paris",
+    short: "Paris",
+  },
+  London: {
+    campaign: "london_seo_2026",
+    hotels: "london-hotels",
+    where: "where-to-stay-in-london",
+    short: "London",
+  },
+  Tokyo: {
+    campaign: "tokyo_seo_2026",
+    hotels: "tokyo-hotels",
+    where: "where-to-stay-in-tokyo",
+    short: "Tokyo",
+  },
+};
 
 function stars(n) {
   const s = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
@@ -43,12 +72,7 @@ function stars(n) {
 }
 
 function header(city, campaign, slug) {
-  const hub =
-    city === "Paris"
-      ? { hotels: "paris-hotels", short: "Paris" }
-      : city === "London"
-        ? { hotels: "london-hotels", short: "London" }
-        : { hotels: "mexico-city-hotels", short: "CDMX" };
+  const hub = CITY_CONFIG[city] || CITY_CONFIG["Mexico City"];
   return `<header class="mhead">
     <div class="mhead-inner">
       <a class="mbrand" href="__ORIGIN__/">
@@ -128,8 +152,10 @@ function hotelSchema(name, slug, meta, city, photos) {
 }
 
 async function buildCity(db, city) {
-  const campaign = city === "Paris" ? "paris_seo_2026" : "cdmx_seo_2026";
-  const limit = LIMITS[city];
+  const cfg = CITY_CONFIG[city];
+  if (!cfg) throw new Error(`Unsupported city for stays: ${city}`);
+  const campaign = cfg.campaign;
+  const limit = LIMITS[city] || 200;
   const ranked = await topHotelsForCity(db, city, limit);
   const ids = ranked.map((r) => r.id);
   const meta = await fetchLiteMetaBatch(ids);
@@ -210,7 +236,7 @@ async function buildCity(db, city) {
     <section class="msec">
       <p class="msec-kicker">Explore</p>
       <h2 class="msec-title">Plan your stay</h2>
-      <p class="msec-lead"><a href="${appHref}">View full hotel details</a> · <a href="${searchHref}">Search similar hotels</a> · <a href="__ORIGIN__/${city === "Paris" ? "where-to-stay-in-paris" : "where-to-stay-in-mexico-city"}">Where to stay in ${escHtml(city)}</a></p>
+      <p class="msec-lead"><a href="${appHref}">View full hotel details</a> · <a href="${searchHref}">Search similar hotels</a> · <a href="__ORIGIN__/${cfg.where}">Where to stay in ${escHtml(city)}</a></p>
     </section>
   </div>`;
 
@@ -243,27 +269,39 @@ async function buildCity(db, city) {
   return { slugByHotelId, staysRoutes, manifestHotels };
 }
 
+function slugMapFromStays(staysRoutes) {
+  const slugByHotelId = {};
+  for (const r of staysRoutes) {
+    if (r.hotelId && r.path) slugByHotelId[r.hotelId] = r.path.replace(/^\/stays\//, "");
+  }
+  return slugByHotelId;
+}
+
 async function main() {
   const db = getDb();
   const generated = loadGeneratedRoutes();
-  generated.staysRoutes = [];
-  generated.slugByHotelId = {};
+  const priorManifest = loadManifest();
 
-  const cities = ONLY_CITY ? [ONLY_CITY] : ["Mexico City", "Paris", "London"];
-  const allManifest = { slugByHotelId: {}, hotels: [] };
+  const cities = ONLY_CITY ? [ONLY_CITY] : ["Mexico City", "Paris", "London", "Tokyo"];
+  let staysRoutes = ONLY_CITY
+    ? (generated.staysRoutes || []).filter((r) => r.city !== ONLY_CITY)
+    : [];
+  let manifestHotels = ONLY_CITY
+    ? (priorManifest.hotels || []).filter((h) => h.city !== ONLY_CITY)
+    : [];
 
   for (const city of cities) {
     console.log(`Building stays for ${city} (limit ${LIMITS[city]})…`);
-    const { slugByHotelId, staysRoutes, manifestHotels } = await buildCity(db, city);
-    Object.assign(generated.slugByHotelId, slugByHotelId);
-    generated.staysRoutes.push(...staysRoutes);
-    Object.assign(allManifest.slugByHotelId, slugByHotelId);
-    allManifest.hotels.push(...manifestHotels);
-    console.log(`${city}: ${staysRoutes.length} stay pages`);
+    const { staysRoutes: cityStays, manifestHotels: cityManifest } = await buildCity(db, city);
+    staysRoutes.push(...cityStays);
+    manifestHotels.push(...cityManifest);
+    console.log(`${city}: ${cityStays.length} stay pages`);
   }
 
+  generated.staysRoutes = staysRoutes;
+  generated.slugByHotelId = slugMapFromStays(staysRoutes);
   saveGeneratedRoutes(generated);
-  saveManifest(allManifest);
+  saveManifest({ slugByHotelId: generated.slugByHotelId, hotels: manifestHotels });
   console.log(`Done — ${generated.staysRoutes.length} total stay pages`);
 }
 
