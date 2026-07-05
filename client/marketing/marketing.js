@@ -19,12 +19,14 @@
     const city = marketingCity();
     if (city === 'Paris') return 'paris_seo_2026';
     if (city === 'London') return 'london_seo_2026';
+    if (city === 'Tokyo') return 'tokyo_seo_2026';
     return 'cdmx_seo_2026';
   }
 
   function cityLabel(city) {
     if (city === 'Paris') return 'Paris';
     if (city === 'London') return 'London';
+    if (city === 'Tokyo') return 'Tokyo';
     return 'Mexico City';
   }
 

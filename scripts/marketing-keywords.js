@@ -3,6 +3,7 @@ const { searchableLabel } = require("./marketing-city-stats");
 const PARIS_COUNT = searchableLabel("Paris");
 const CDMX_COUNT = searchableLabel("Mexico City");
 const LONDON_COUNT = searchableLabel("London");
+const TOKYO_COUNT = searchableLabel("Tokyo");
 
 /**
  * Per-page SEO copy: titles, descriptions, H1/H2 overrides.
@@ -10,8 +11,8 @@ const LONDON_COUNT = searchableLabel("London");
  */
 const SEO_META = {
   destinations: {
-    title: "Paris, Mexico City & London Hotel Guides — Search by Room Photos",
-    desc: "Hotel guides for Paris, Mexico City (CDMX), and London: where to stay, neighborhood comparisons, and visual room search using real bathroom and suite photos. Free on TravelByVibe.",
+    title: "Paris, Mexico City, London & Tokyo Hotel Guides — Search by Room Photos",
+    desc: "Hotel guides for Paris, Mexico City (CDMX), London, and Tokyo: where to stay, neighborhood comparisons, and visual room search using real bathroom and suite photos. Free on TravelByVibe.",
   },
   "where-to-stay-in-paris": {
     title: "Where to Stay in Paris — Hotels by Neighborhood (2026)",
@@ -475,6 +476,191 @@ const SEO_META = {
     h1: "Best Design Hotels in London",
     desc: "Sleek Shoreditch conversions, polished Marylebone boutiques, and design-forward rooms — ranked by real photos, not lobby renders.",
     h2Featured: "Design-forward London hotel picks",
+  },
+  // ── Tokyo hub pages ───────────────────────────────────────────────────────
+  "where-to-stay-in-tokyo": {
+    title: "Where to Stay in Tokyo — Hotels by Neighborhood (2026)",
+    h1: "Where to Stay in Tokyo — Hotels by Neighborhood",
+    desc: "Where to stay in Tokyo: compare Shinjuku, Shibuya, Ginza, Asakusa, and Akihabara. Match hotels by neighborhood vibe and real room photos.",
+    h2Featured: "Best Tokyo neighborhoods for hotels",
+    h2Hotels: "Best Tokyo hotels by neighborhood",
+  },
+  "tokyo-hotels": {
+    title: "Tokyo Hotels — Search by Real Room Photos",
+    h1: "Best Hotels in Tokyo",
+    desc: `Best hotels in Tokyo: browse ${TOKYO_COUNT} properties with real room photos — plus where to stay in Tokyo by neighborhood (Shinjuku, Shibuya, Asakusa). Free on TravelByVibe.`,
+    h2Travel: "Best Tokyo hotels by neighborhood",
+  },
+  "travel-tokyo-hotels": {
+    title: "Travel Tokyo Hotels — Plan Your Stay by Vibe",
+    h1: "Travel Tokyo Hotels",
+    desc: `Travel Tokyo hotels the smart way — pick Shinjuku, Shibuya, or Ginza, run the vibe quiz, then search ${TOKYO_COUNT} Tokyo hotels by real room photos before you book.`,
+    breadcrumbLabel: "Travel Tokyo hotels",
+    h2Featured: "How to plan travel to Tokyo hotels",
+    h2Hotels: "Best Tokyo hotels for travellers",
+    h2Neighborhoods: "Travel Tokyo hotels by neighborhood",
+  },
+  "safe-neighborhoods-tokyo": {
+    title: "Best Areas to Stay in Tokyo for Tourists — Hotels by Neighborhood",
+    h1: "Best Areas to Stay in Tokyo for Tourists",
+    desc: "Where to stay in Tokyo: Shinjuku, Shibuya, Ginza, and Asakusa are popular visitor districts. Compare areas, then match hotels by real room photos.",
+    breadcrumbLabel: "Best areas for tourists",
+    h2Featured: "Best Tokyo neighborhoods for visitors",
+    h2Hotels: "Best hotels in visitor-friendly Tokyo neighborhoods",
+  },
+  "tokyo-walkable-hotels": {
+    title: "Best Walkable Hotels in Tokyo — Shinjuku, Shibuya & South Bank",
+    h1: "Best Walkable Hotels in Tokyo",
+    desc: "Walkable Tokyo hotels in Shinjuku, Shibuya, and Ginza — central districts where museums and pubs are on foot. Search real room photos.",
+    h2Intro: "Best walkable Tokyo hotel neighborhoods",
+    h2Featured: "Walkable Tokyo hotel picks",
+  },
+  "tokyo-cafe-vibe-hotels": {
+    title: "Best Café Culture Hotels in Tokyo (Asakusa & Tokyo Station Area)",
+    h1: "Best Café Culture Hotels in Tokyo",
+    desc: "Hotels near Tokyo café culture — Asakusa High Street mornings, Tokyo Station Area market weekends, and Soho wine bars. Search real room photos by vibe.",
+    h2Intro: "Best café-culture hotels in Tokyo",
+    h2Featured: "Tokyo hotels near great cafés",
+  },
+  "tokyo-neighborhood-stays": {
+    title: "Tokyo Hotels by Neighborhood — Where to Stay",
+    h1: "Tokyo Hotels by Neighborhood",
+    desc: "Pick a Tokyo district that fits your trip — Shinjuku, Shibuya, Ginza, Akihabara, or Tokyo Station Area — then find hotels with real room photos.",
+  },
+  "tokyo-neighborhood-guide": {
+    title: "Tokyo Neighborhood Guide — Hotels & Where to Stay",
+    h1: "Tokyo Neighborhood Guide — Hotels by Area",
+    desc: "Tokyo neighborhood guide: Shinjuku, Shibuya, Ginza, Asakusa, Akihabara, and Tokyo Station Area — hotel picks and vibe search.",
+    h2Hotels: "Best Tokyo hotels by neighborhood",
+  },
+  "tokyo-hotel-finder": {
+    title: "Tokyo Hotel Finder — Where to Stay by Vibe",
+    desc: "Where should you stay in Tokyo? Compare Shinjuku, Shibuya, Ginza, and more — then search hotels with real room photos.",
+  },
+  "tokyo-visual-search": {
+    title: "Tokyo Hotels — Search by Rainfall Shower & Room Photos",
+    h1: "Search Tokyo Hotels by Room & Bathroom Photos",
+    desc: "Search Tokyo hotels by describing your ideal room — rainfall shower, Traditional Japanese windows, Tokyo Bay view — matched to real hotel photography.",
+    h2Featured: "Tokyo hotel rooms that match your description",
+  },
+  "tokyo-boutique-hotels": {
+    title: "Best Boutique Hotels in Tokyo",
+    desc: "Best boutique hotels in Tokyo — Georgian townhouses and design-forward small hotels in Asakusa, Shibuya, and Tokyo Station Area. Search real room photos on TravelByVibe.",
+    h2Intro: "Best boutique hotels in Tokyo by neighborhood",
+    h2Featured: "Boutique hotel picks in Shinjuku, Shibuya & Asakusa",
+  },
+  "tokyo-luxury-hotels": {
+    title: "Best Luxury Hotels in Tokyo",
+    desc: "Best luxury hotels in Tokyo — Mayfair flagships, Ginza classics, and suites with real marble baths. Browse indexed room photography before you book.",
+    h2Intro: "Best luxury hotels in Tokyo — Shinjuku, Asakusa & Ginza",
+    h2Featured: "Luxury Tokyo hotels to start with",
+  },
+  "tokyo-romantic-hotels": {
+    title: "Best Romantic Hotels in Tokyo with Soaking Tub",
+    h1: "Best Romantic Hotels in Tokyo",
+    desc: "Romantic Tokyo hotels with soaking tubs, moody lighting, and Tokyo Station Area views — search real room photos before you book.",
+    h2Intro: "Best romantic hotels in Tokyo for couples",
+    h2Featured: "Romantic Tokyo hotel picks",
+  },
+  "tokyo-classic-hotels": {
+    title: "Best Traditional Japanese & Classic Hotels in Tokyo",
+    h1: "Best Classic & Traditional Japanese Hotels in Tokyo",
+    desc: "Traditional Japanese townhouse hotels in Tokyo — tall windows, mouldings, and pale morning light. Search real room photography on TravelByVibe.",
+    h2Intro: "Best Traditional Japanese and classic Tokyo hotels",
+    h2Featured: "Classic Tokyo hotel stays",
+  },
+  "hotels-in-shinjuku": {
+    title: "Best Hotels in Shinjuku Tokyo",
+    desc: "Best hotels in Shinjuku, Tokyo — Shibuya Crossing, Shinjuku Abbey, and St James's Park on your doorstep. See real room and bathroom photos before you book.",
+    h2Featured: "Best hotels in Shinjuku Tokyo",
+    heroAlt: "Shinjuku Tokyo Shibuya Crossing and Parliament",
+  },
+  "hotels-in-shibuya": {
+    title: "Best Hotels in Shibuya Tokyo",
+    desc: "Best hotels in Shibuya, Tokyo — Yamanote Line theatre, street performers, and buzzy pedestrian streets. Real room photos on TravelByVibe.",
+    h2Featured: "Best hotels in Shibuya Tokyo",
+    heroAlt: "Shibuya Tokyo market and theatre district",
+  },
+  "hotels-in-ginza": {
+    title: "Best Hotels in Ginza Tokyo",
+    desc: "Best hotels in Ginza, Tokyo — V&A, Natural History Museum, and refined Traditional Japanese streets near Ueno Park.",
+    h2Featured: "Best hotels in Ginza Tokyo",
+    heroAlt: "Ginza Tokyo museum quarter",
+  },
+  "hotels-in-asakusa": {
+    title: "Best Hotels in Asakusa Tokyo",
+    desc: "Best hotels in Asakusa, Tokyo — boutique charm on Asakusa High Street, leafy squares, minutes from Omotesando.",
+    h2Featured: "Best hotels in Asakusa Tokyo",
+    heroAlt: "Asakusa High Street Tokyo",
+  },
+  "hotels-in-akihabara": {
+    title: "Best Hotels in Akihabara Tokyo",
+    desc: "Best hotels in Akihabara, Tokyo — street art, rooftop bars, and East Tokyo warehouse conversions. Browse real suite photos.",
+    h2Featured: "Best hotels in Akihabara Tokyo",
+    heroAlt: "Akihabara Tokyo street art district",
+  },
+  "hotels-in-tokyo-station": {
+    title: "Best Hotels in Tokyo Station Area Tokyo",
+    desc: "Best hotels in Tokyo Station Area, Tokyo — Portobello Road, pastel townhouses, and village feel in west Tokyo.",
+    h2Featured: "Best hotels in Tokyo Station Area Tokyo",
+    heroAlt: "Tokyo Station Area Tokyo Portobello Road",
+  },
+  "shinjuku-vs-shibuya": {
+    title: "Shinjuku vs Shibuya: Where to Stay in Tokyo",
+    desc: "Shinjuku vs Shibuya — royal icons or Yamanote Line buzz? Compare Tokyo neighborhoods, then find hotels by real photos.",
+  },
+  "ginza-vs-asakusa": {
+    title: "Ginza vs Asakusa: Where to Stay in Tokyo",
+    desc: "Ginza vs Asakusa — museum mornings or village boutiques? Compare Tokyo neighborhoods and hotel vibes.",
+  },
+  "asakusa-vs-shibuya": {
+    title: "Akihabara vs Shinjuku: Where to Stay in Tokyo",
+    desc: "Akihabara vs Shinjuku — East Tokyo edge or postcard icons? Compare Tokyo hotel neighborhoods.",
+  },
+  "best-area-to-stay-in-tokyo-first-time": {
+    title: "Best Area to Stay in Tokyo for First-Time Visitors — Hotels",
+    h1: "Best Area to Stay in Tokyo for First-Time Visitors",
+    desc: "First trip to Tokyo? Compare Shinjuku, Shibuya, and Ginza for walkable museums, pubs, and hotels — then see real room photos.",
+    breadcrumbLabel: "Best area for first-time visitors",
+    h2Featured: "Best Tokyo neighborhoods for first-time visitors",
+    h2Hotels: "Best Tokyo hotels for first-time visitors",
+  },
+  "tokyo-hotels-near-shibuya-crossing": {
+    title: "Tokyo Hotels Near Shibuya Crossing — See Real Rooms",
+    h1: "Tokyo Hotels Near Shibuya Crossing & Shinjuku",
+    desc: "Hotels near Shibuya Crossing and Shinjuku in Tokyo — neon nights, izakaya lanes, and indexed room photos you can verify before booking.",
+    breadcrumbLabel: "Hotels near Shibuya Crossing",
+    h2Featured: "Best areas near Shibuya Crossing",
+  },
+  "tokyo-hotels-with-rainfall-shower": {
+    title: "Best Tokyo Hotels with Rainfall Shower",
+    h1: "Best Tokyo Hotels with Rainfall Shower",
+    desc: "Search Tokyo hotels whose indexed bathroom photos show rainfall showers — boutique and luxury picks across Shinjuku, Asakusa, and Ginza.",
+    h2Featured: "Tokyo hotels with rainfall shower bathrooms",
+  },
+  "tokyo-hotels-with-balcony": {
+    title: "Best Tokyo Hotels with a Balcony",
+    h1: "Best Tokyo Hotels with a Balcony",
+    desc: "Terrace mornings and Tokyo Bay glimpses — Tokyo hotels with balcony room photos you can verify before you book.",
+    h2Featured: "Tokyo hotels with balcony rooms",
+  },
+  "tokyo-hotels-for-couples": {
+    title: "Best Romantic Hotels in Tokyo for Couples",
+    h1: "Best Tokyo Hotels for Couples",
+    desc: "Romantic Tokyo hotels with soaking tubs, moody suites, and Tokyo Station Area views — matched to real room photography.",
+    h2Featured: "Romantic Tokyo hotel picks for couples",
+  },
+  "tokyo-quiet-hotels": {
+    title: "Best Quiet Hotels in Tokyo",
+    h1: "Best Quiet Hotels in Tokyo",
+    desc: "Asakusa calm, Ginza hush, and cozy room moods — for travellers who want rest after busy Tokyo days.",
+    h2Featured: "Quiet Tokyo hotel neighborhoods",
+  },
+  "tokyo-design-hotels": {
+    title: "Best Design Hotels in Tokyo",
+    h1: "Best Design Hotels in Tokyo",
+    desc: "Sleek Akihabara conversions, polished Asakusa boutiques, and design-forward rooms — ranked by real photos, not lobby renders.",
+    h2Featured: "Design-forward Tokyo hotel picks",
   },
 };
 

@@ -219,6 +219,112 @@
       "title": "Best Hotels in Heathrow, London",
       "city": "London",
       "category": "neighborhood"
+    },
+    {
+      "path": "/tokyo-hotels-by-vibe",
+      "file": "tokyo-hotels.html",
+      "title": "Tokyo Hotels by Vibe — Visual Search",
+      "city": "Tokyo",
+      "category": "hub",
+      "alias": true
+    },
+    {
+      "path": "/tokyo-hotels-with-rainfall-shower",
+      "file": "tokyo-hotels-with-rainfall-shower.html",
+      "title": "Best Tokyo Hotels with Rainfall Shower",
+      "city": "Tokyo",
+      "category": "vibe"
+    },
+    {
+      "path": "/tokyo-hotels-with-balcony",
+      "file": "tokyo-hotels-with-balcony.html",
+      "title": "Best Tokyo Hotels with a Balcony",
+      "city": "Tokyo",
+      "category": "vibe"
+    },
+    {
+      "path": "/tokyo-hotels-for-couples",
+      "file": "tokyo-hotels-for-couples.html",
+      "title": "Best Tokyo Hotels for Couples",
+      "city": "Tokyo",
+      "category": "vibe"
+    },
+    {
+      "path": "/tokyo-quiet-hotels",
+      "file": "tokyo-quiet-hotels.html",
+      "title": "Best Quiet Hotels in Tokyo",
+      "city": "Tokyo",
+      "category": "vibe"
+    },
+    {
+      "path": "/tokyo-design-hotels",
+      "file": "tokyo-design-hotels.html",
+      "title": "Best Design Hotels in Tokyo",
+      "city": "Tokyo",
+      "category": "vibe"
+    },
+    {
+      "path": "/hotels-in-ueno",
+      "file": "hotels-in-ueno.html",
+      "title": "Best Hotels in Ueno, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-ebisu",
+      "file": "hotels-in-ebisu.html",
+      "title": "Best Hotels in Ebisu, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-ikebukuro",
+      "file": "hotels-in-ikebukuro.html",
+      "title": "Best Hotels in Ikebukuro, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-odaiba",
+      "file": "hotels-in-odaiba.html",
+      "title": "Best Hotels in Odaiba, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-kichijoji",
+      "file": "hotels-in-kichijoji.html",
+      "title": "Best Hotels in Kichijoji, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-akasaka",
+      "file": "hotels-in-akasaka.html",
+      "title": "Best Hotels in Akasaka, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-shimokitazawa",
+      "file": "hotels-in-shimokitazawa.html",
+      "title": "Best Hotels in Shimokitazawa, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-tsukiji",
+      "file": "hotels-in-tsukiji.html",
+      "title": "Best Hotels in Tsukiji, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
+    },
+    {
+      "path": "/hotels-in-yanaka",
+      "file": "hotels-in-yanaka.html",
+      "title": "Best Hotels in Yanaka, Tokyo",
+      "city": "Tokyo",
+      "category": "neighborhood"
     }
   ],
   "staysRoutes": [

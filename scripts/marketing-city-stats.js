@@ -52,7 +52,7 @@ async function refreshCityStats() {
   const db = createClient(url, key);
   const stats = { generatedAt: new Date().toISOString(), cities: {} };
 
-  for (const city of ["Paris", "Mexico City", "London"]) {
+  for (const city of ["Paris", "Mexico City", "London", "Tokyo"]) {
     const [{ data: ic }, inv] = await Promise.all([
       db.from("v2_indexed_cities").select("status,hotel_count,photo_count").eq("city", city).maybeSingle(),
       countSearchableHotels(db, city),
@@ -91,12 +91,12 @@ function cityStat(city, field) {
 }
 
 function searchableLabel(city) {
-  const fallbacks = { Paris: "700+", "Mexico City": "3,500+", London: "3,900+" };
+  const fallbacks = { Paris: "700+", "Mexico City": "3,500+", London: "3,900+", Tokyo: "3,500+" };
   return cityStat(city, "searchableLabel") || fallbacks[city] || "1,000+";
 }
 
 function socialProofSpan(city) {
-  const labels = { Paris: "Paris", "Mexico City": "Mexico City", London: "London" };
+  const labels = { Paris: "Paris", "Mexico City": "Mexico City", London: "London", Tokyo: "Tokyo" };
   return `${searchableLabel(city)} ${labels[city] || city} hotels with room photos`;
 }
 

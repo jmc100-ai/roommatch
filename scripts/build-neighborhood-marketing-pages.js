@@ -37,6 +37,15 @@ const LONDON_HAND_BUILT = new Set([
   "notting-hill",
 ]);
 
+const TOKYO_HAND_BUILT = new Set([
+  "shinjuku",
+  "shibuya",
+  "ginza",
+  "asakusa",
+  "akihabara",
+  "tokyo-station",
+]);
+
 const SKIP_NBHD_SLUGS = new Set([
   "saint-germain-des-pres",
   "opera-grands-boulevards",
@@ -49,12 +58,15 @@ const IMG = {
     "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Mexico_City_Skyline_%285604867225%29.jpg/1280px-Mexico_City_Skyline_%285604867225%29.jpg",
   London:
     "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Palace_of_Westminster%2C_London_-_Feb_2007.jpg/1280px-Palace_of_Westminster%2C_London_-_Feb_2007.jpg",
+  Tokyo:
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Shibuya_Scramble_Crossing_2018.jpg/1280px-Shibuya_Scramble_Crossing_2018.jpg",
 };
 
 const CITY_HUB_PATH = {
   Paris: { hotels: "paris-hotels", where: "where-to-stay-in-paris", short: "Paris" },
   "Mexico City": { hotels: "mexico-city-hotels", where: "where-to-stay-in-mexico-city", short: "CDMX" },
   London: { hotels: "london-hotels", where: "where-to-stay-in-london", short: "London" },
+  Tokyo: { hotels: "tokyo-hotels", where: "where-to-stay-in-tokyo", short: "Tokyo" },
 };
 
 function normalizeName(name) {
@@ -85,12 +97,18 @@ function shouldSkipNeighborhood(name) {
       if (EXISTING_PATHS.has(`/hotels-in-${hs}`)) return true;
     }
   }
+  for (const hs of TOKYO_HAND_BUILT) {
+    const hsNorm = hs.replace(/-/g, " ");
+    if (norm.includes(hsNorm) || slug.startsWith(hs + "-") || slug === hs) {
+      if (EXISTING_PATHS.has(`/hotels-in-${hs}`)) return true;
+    }
+  }
   return false;
 }
 
 function buildMetaDesc(nbhd, city, h1) {
   const cityLabel =
-    city === "Paris" ? "Paris" : city === "London" ? "London" : "Mexico City (CDMX)";
+    city === "Paris" ? "Paris" : city === "London" ? "London" : city === "Tokyo" ? "Tokyo" : "Mexico City (CDMX)";
   const long = (nbhd.vibe_long || "").replace(/\s+/g, " ").trim();
   const short = (nbhd.vibe_short || "").trim();
   const tags = Array.isArray(nbhd.tags) ? nbhd.tags.slice(0, 3).join(", ") : "";
@@ -243,7 +261,7 @@ async function main() {
   const { data: neighborhoods, error } = await db
     .from("neighborhoods")
     .select("name, city, vibe_short, vibe_long, tags, photo_url, bbox, attributes, hotel_count")
-    .in("city", ["Mexico City", "Paris", "London"])
+    .in("city", ["Mexico City", "Paris", "London", "Tokyo"])
     .order("hotel_count", { ascending: false });
   if (error) throw error;
 
@@ -263,9 +281,15 @@ async function main() {
     activePaths.add(pathKey);
 
     const campaign =
-      nbhd.city === "Paris" ? "paris_seo_2026" : nbhd.city === "London" ? "london_seo_2026" : "cdmx_seo_2026";
+      nbhd.city === "Paris"
+        ? "paris_seo_2026"
+        : nbhd.city === "London"
+          ? "london_seo_2026"
+          : nbhd.city === "Tokyo"
+            ? "tokyo_seo_2026"
+            : "cdmx_seo_2026";
     const cityLabel =
-      nbhd.city === "Paris" ? "Paris" : nbhd.city === "London" ? "London" : "Mexico City";
+      nbhd.city === "Paris" ? "Paris" : nbhd.city === "London" ? "London" : nbhd.city === "Tokyo" ? "Tokyo" : "Mexico City";
     const h1 = `Best Hotels in ${nbhd.name}, ${cityLabel}`;
     const hotelIds = await hotelsInBbox(db, nbhd.city, nbhd.bbox, 9);
     const meta = await fetchLiteMetaBatch(hotelIds);

@@ -1086,5 +1086,409 @@
         "tag": "Walkable base"
       }
     ]
+  },
+  "tokyo-akihabara": {
+    "luxury": [
+      {
+        "id": "lp657a5817",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Palace stay"
+      },
+      {
+        "id": "lp23803",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Five-star Tokyo"
+      }
+    ],
+    "boutique": [
+      {
+        "id": "lp1ced2",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lp656c3da0",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "value": [
+      {
+        "id": "lp274b3",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp8a7ef",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ]
+  },
+  "tokyo-asakusa": {
+    "luxury": [
+      {
+        "id": "lp6576d741",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Palace stay"
+      },
+      {
+        "id": "lp65839357",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Five-star Tokyo"
+      }
+    ],
+    "boutique": [
+      {
+        "id": "lp661df",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lp347d05",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "value": [
+      {
+        "id": "lp656c4151",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp657e25d4",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ]
+  },
+  "tokyo-ginza": {
+    "luxury": [
+      {
+        "id": "lp38690",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Palace stay"
+      },
+      {
+        "id": "lp3e709",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Five-star Tokyo"
+      }
+    ],
+    "boutique": [
+      {
+        "id": "lpba5b2",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lpfc904",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "value": [
+      {
+        "id": "lp6555c149",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp656c413f",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ]
+  },
+  "tokyo-shibuya": {
+    "luxury": [
+      {
+        "id": "lp1a871",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Palace stay"
+      },
+      {
+        "id": "lp6586f703",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Five-star Tokyo"
+      }
+    ],
+    "boutique": [
+      {
+        "id": "lp655654a1",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lp656c429b",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "value": [
+      {
+        "id": "lp3460b8",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp657c4b9c",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ]
+  },
+  "tokyo-shinjuku": {
+    "luxury": [
+      {
+        "id": "lp656c3d5d",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Palace stay"
+      },
+      {
+        "id": "lp85306",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Five-star Tokyo"
+      }
+    ],
+    "boutique": [
+      {
+        "id": "lp1bd9c",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lp657b63de",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "value": [
+      {
+        "id": "lp1b8d5",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp656c3e4b",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ]
+  },
+  "tokyo-tokyo-station": {
+    "luxury": [
+      {
+        "id": "lp6586256d",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Palace stay"
+      },
+      {
+        "id": "lp1dd8c",
+        "fallbackName": "Tokyo luxury hotel",
+        "tag": "Five-star Tokyo"
+      }
+    ],
+    "boutique": [
+      {
+        "id": "lpfdefe",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lpc4b31",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "value": [
+      {
+        "id": "lp199df8",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp357ee",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ]
+  },
+  "tokyo-luxury": [
+    {
+      "id": "lp657a5817",
+      "fallbackName": "Luxury Tokyo hotel",
+      "tag": "Palace stay"
+    },
+    {
+      "id": "lp23803",
+      "fallbackName": "Luxury Tokyo hotel",
+      "tag": "Five-star Tokyo"
+    },
+    {
+      "id": "lp1ced2",
+      "fallbackName": "Luxury Tokyo hotel",
+      "tag": "Tokyo stay"
+    },
+    {
+      "id": "lp656c3da0",
+      "fallbackName": "Luxury Tokyo hotel",
+      "tag": "Tokyo stay"
+    }
+  ],
+  "tokyo-romantic": [
+    {
+      "id": "lp1ced2",
+      "fallbackName": "Romantic Tokyo hotel",
+      "tag": "Palace stay"
+    },
+    {
+      "id": "lp656c3da0",
+      "fallbackName": "Romantic Tokyo hotel",
+      "tag": "Five-star Tokyo"
+    },
+    {
+      "id": "lp274b3",
+      "fallbackName": "Romantic Tokyo hotel",
+      "tag": "Tokyo stay"
+    },
+    {
+      "id": "lp8a7ef",
+      "fallbackName": "Romantic Tokyo hotel",
+      "tag": "Tokyo stay"
+    }
+  ],
+  "tokyo-classic": [
+    {
+      "id": "lp274b3",
+      "fallbackName": "Classic Tokyo hotel",
+      "tag": "Palace stay"
+    },
+    {
+      "id": "lp8a7ef",
+      "fallbackName": "Classic Tokyo hotel",
+      "tag": "Five-star Tokyo"
+    },
+    {
+      "id": "lp6576d741",
+      "fallbackName": "Classic Tokyo hotel",
+      "tag": "Tokyo stay"
+    },
+    {
+      "id": "lp65839357",
+      "fallbackName": "Classic Tokyo hotel",
+      "tag": "Tokyo stay"
+    }
+  ],
+  "tokyo-boutique": {
+    "shinjuku": [
+      {
+        "id": "lp1bd9c",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lp657b63de",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "shibuya": [
+      {
+        "id": "lp655654a1",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lp656c429b",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "asakusa": [
+      {
+        "id": "lp661df",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Design boutique"
+      },
+      {
+        "id": "lp347d05",
+        "fallbackName": "Tokyo boutique hotel",
+        "tag": "Neighborhood gem"
+      }
+    ],
+    "romantic": [
+      {
+        "id": "lp1ced2",
+        "fallbackName": "Romantic Tokyo hotel",
+        "tag": "Palace stay"
+      },
+      {
+        "id": "lp656c3da0",
+        "fallbackName": "Romantic Tokyo hotel",
+        "tag": "Five-star Tokyo"
+      }
+    ]
+  },
+  "tokyo-cafe-vibe": [
+    {
+      "id": "lp661df",
+      "fallbackName": "Tokyo boutique hotel",
+      "tag": "Design boutique"
+    },
+    {
+      "id": "lp347d05",
+      "fallbackName": "Tokyo boutique hotel",
+      "tag": "Neighborhood gem"
+    },
+    {
+      "id": "lpfdefe",
+      "fallbackName": "Tokyo boutique hotel",
+      "tag": "Design boutique"
+    },
+    {
+      "id": "lpc4b31",
+      "fallbackName": "Tokyo boutique hotel",
+      "tag": "Neighborhood gem"
+    }
+  ],
+  "tokyo-walkable": {
+    "shinjuku": [
+      {
+        "id": "lp1b8d5",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp656c3e4b",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ],
+    "shibuya": [
+      {
+        "id": "lp3460b8",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp657c4b9c",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ],
+    "ginza": [
+      {
+        "id": "lp6555c149",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Central value"
+      },
+      {
+        "id": "lp656c413f",
+        "fallbackName": "Tokyo value hotel",
+        "tag": "Walkable base"
+      }
+    ]
   }
 }

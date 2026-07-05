@@ -8,6 +8,7 @@ const { searchableLabel } = require("./marketing-city-stats");
 const PARIS_COUNT = searchableLabel("Paris");
 const CDMX_COUNT = searchableLabel("Mexico City");
 const LONDON_COUNT = searchableLabel("London");
+const TOKYO_COUNT = searchableLabel("Tokyo");
 
 function attrEsc(s) {
   return String(s || "")
@@ -505,6 +506,100 @@ const HUB_FAQS = {
       a: "Yes — TravelByVibe is built for that. Search rainfall shower, bright suite, or design mood and browse indexed room and bathroom photos across the city.",
     },
   ],
+  "where-to-stay-in-tokyo": [
+    {
+      q: "What is the best neighborhood to stay in Tokyo for first-time visitors?",
+      a: "Shinjuku and Shibuya are the most popular first-timer picks: walkable, central, and full of icons. Ginza suits museum-heavy trips. Use our neighborhood guide, then match hotels by real room photos.",
+    },
+    {
+      q: "Is Shibuya a good area to stay in Tokyo?",
+      a: "Yes — Shibuya is one of Tokyo's best-loved districts for hotels: flat, theatre-dense, and lively without needing a car. Compare it with Asakusa if you prefer quieter evenings.",
+    },
+    {
+      q: "Which Tokyo neighborhood is best for couples?",
+      a: "Yanaka and Ginza lead for romance — temple lanes and museum mornings versus polished boulevards. Search for moody lighting, soaking tubs, or Tokyo Bay views on TravelByVibe.",
+    },
+    {
+      q: "Can I search Tokyo hotels by bathroom photos?",
+      a: "Yes. TravelByVibe indexes real room and bathroom photography. Describe rainfall shower, marble bath, or double vanity and we rank hotels whose photos match.",
+    },
+    {
+      q: "How does TravelByVibe differ from Booking or Expedia?",
+      a: "We rank hotels by neighborhood vibe and actual room photos — not just star ratings and lobby shots. Describe the room you want, then browse matches before you add dates.",
+    },
+  ],
+  "tokyo-hotels": [
+    {
+      q: "How do I find Tokyo hotels with real room photos?",
+      a: `TravelByVibe indexes room photography across ${TOKYO_COUNT} Tokyo hotels with searchable room photos. Search by vibe — bathroom features, minimalist Japanese light, design mood — before you commit on a booking site.`,
+    },
+    {
+      q: "What is visual hotel search for Tokyo?",
+      a: "Type the room you picture — minimalist Japanese bedroom, rainfall shower, Tokyo Bay view — and we rank Tokyo hotels whose indexed photos look like your description.",
+    },
+    {
+      q: "Which Tokyo district has the best boutique hotels?",
+      a: "Asakusa, Shibuya, and Shimokitazawa have the deepest boutique stock. Browse our boutique hotels guide or search by vibe for design-forward small hotels.",
+    },
+    {
+      q: "Is TravelByVibe free to use?",
+      a: "Yes — browsing and visual search are free. Add travel dates when you are ready to see live rates, then book through our partner links.",
+    },
+    {
+      q: "How many Tokyo hotels does TravelByVibe cover?",
+      a: `We index ${TOKYO_COUNT} Tokyo hotels with enough room photography for visual search. Paris (${PARIS_COUNT}) and Mexico City (${CDMX_COUNT}) are comparably deep on the same platform.`,
+    },
+  ],
+  "tokyo-hotel-finder": [
+    {
+      q: "Where should I stay in Tokyo for 3 days?",
+      a: "For a short trip, stay central: Shinjuku, Shibuya, or Ginza keep museums and dinner within walking distance. Our vibe quiz narrows neighborhood and room style in under a minute.",
+    },
+    {
+      q: "Shinjuku or Shibuya — which is better?",
+      a: "Shinjuku is iconic and park-led; Shibuya is buzzier and theatre-focused. See our Shinjuku vs Shibuya comparison, then search hotels by room photos.",
+    },
+    {
+      q: "Is Akihabara too far from central Tokyo?",
+      a: "Akihabara is east of the core but well connected by metro and JR. Trade a few extra minutes on the train for pop-culture energy and late-night dining.",
+    },
+    {
+      q: "What is the vibe wizard?",
+      a: "A short quiz that captures trip pace, neighborhood feel, and room must-haves — then opens TravelByVibe with your city and context pre-loaded.",
+    },
+  ],
+  "tokyo-visual-search": [
+    {
+      q: "Can I search Tokyo hotels by describing the bathroom?",
+      a: "Yes — try rainfall shower, marble bathroom, soaking tub, or walk-in shower. We surface hotels whose indexed bathroom photos match.",
+    },
+    {
+      q: "What should I type for a classic minimalist Japanese Tokyo hotel room?",
+      a: "Try minimalist Japanese light, tall windows, mouldings, or classic Tokyo townhouse hotel. Visual search ranks rooms with that photography.",
+    },
+    {
+      q: "Does visual search work for luxury Tokyo hotels?",
+      a: "Yes. Shinjuku and Asakusa have strong luxury coverage. Describe palace bath, Tokyo Bay view, or art-deco mood to see matching suites.",
+    },
+    {
+      q: "Do I need an account to search?",
+      a: "No account required during beta. Open a city, describe your room, and browse ranked results.",
+    },
+  ],
+  "travel-tokyo-hotels": [
+    {
+      q: "How do I find hotels when traveling to Tokyo?",
+      a: `Start with neighborhood — Shinjuku, Shibuya, Ginza, Asakusa, or Akihabara — then run TravelByVibe's vibe quiz or describe the room you want. We rank ${TOKYO_COUNT} Tokyo hotels by real photography before you book elsewhere.`,
+    },
+    {
+      q: "What is the best area to stay when traveling to Tokyo?",
+      a: "First-time visitors often pick Shinjuku or Shibuya for walkable icons and theatres. Ginza suits museum trips; Asakusa for boutique calm.",
+    },
+    {
+      q: "Can I see hotel rooms before booking my Tokyo trip?",
+      a: "Yes — TravelByVibe is built for that. Search rainfall shower, bright suite, or design mood and browse indexed room and bathroom photos across the city.",
+    },
+  ],
 };
 
 const CITY_HUB = {
@@ -550,6 +645,20 @@ const CITY_HUB = {
     crossCity: { href: "/where-to-stay-in-paris", label: "Where to stay in Paris" },
     footerLine: "photo-first hotel discovery for Mexico City travellers",
   },
+  Tokyo: {
+    hotels: "/tokyo-hotels",
+    hotelsLabel: "Tokyo hotels",
+    travelGuide: "/travel-tokyo-hotels",
+    travelGuideLabel: "Travel Tokyo hotels",
+    where: "/where-to-stay-in-tokyo",
+    whereLabel: "Where to stay in Tokyo",
+    finder: "/tokyo-hotel-finder",
+    finderLabel: "Tokyo hotel finder",
+    visual: "/tokyo-visual-search",
+    visualLabel: "Tokyo visual search",
+    crossCity: { href: "/where-to-stay-in-london", label: "Where to stay in London" },
+    footerLine: "photo-first hotel discovery for Tokyo travellers",
+  },
 };
 
 function hubLinks(city) {
@@ -572,6 +681,12 @@ function hubLinks(city) {
       <a href="__ORIGIN__/london-walkable-hotels">Walkable London hotels</a>
       <a href="__ORIGIN__/london-hotels-near-big-ben">Hotels near Big Ben</a>
       <a href="__ORIGIN__/london-cafe-vibe-hotels">Café culture hotels</a>`,
+    Tokyo: `<a href="__ORIGIN__/best-area-to-stay-in-tokyo-first-time">Tokyo first-time guide</a>
+      <a href="__ORIGIN__/travel-tokyo-hotels">Travel Tokyo hotels</a>
+      <a href="__ORIGIN__/safe-neighborhoods-tokyo">Best areas for tourists</a>
+      <a href="__ORIGIN__/tokyo-walkable-hotels">Walkable Tokyo hotels</a>
+      <a href="__ORIGIN__/tokyo-hotels-near-shibuya-crossing">Hotels near Shibuya Crossing</a>
+      <a href="__ORIGIN__/tokyo-cafe-vibe-hotels">Café culture hotels</a>`,
   };
   const nbhdByCity = {
     Paris: {
@@ -603,6 +718,16 @@ function hubLinks(city) {
       cmpLabel: "Westminster vs Covent Garden",
       vibe: "london-boutique-hotels",
       vibeLabel: "London boutique hotels",
+    },
+    Tokyo: {
+      a: "shinjuku",
+      aLabel: "Hotels in Shinjuku",
+      b: "shibuya",
+      bLabel: "Hotels in Shibuya",
+      cmp: "shinjuku-vs-shibuya",
+      cmpLabel: "Shinjuku vs Shibuya",
+      vibe: "tokyo-boutique-hotels",
+      vibeLabel: "Tokyo boutique hotels",
     },
   };
   const n = nbhdByCity[city] || nbhdByCity.Paris;
@@ -818,6 +943,7 @@ function footer(city, extraLinks) {
             <li><a href="__ORIGIN__/mexico-city-hotels">Mexico City hotels</a></li>
             <li><a href="__ORIGIN__/paris-hotels">Paris hotels</a></li>
             <li><a href="__ORIGIN__/london-hotels">London hotels</a></li>
+            <li><a href="__ORIGIN__/tokyo-hotels">Tokyo hotels</a></li>
             <li><a href="__ORIGIN__/destinations">All destination guides</a></li>
           </ul>
         </div>

@@ -28,12 +28,15 @@ const IMG = {
     "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Mexico_City_Skyline_%285604867225%29.jpg/1280px-Mexico_City_Skyline_%285604867225%29.jpg",
   London:
     "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Palace_of_Westminster%2C_London_-_Feb_2007.jpg/1280px-Palace_of_Westminster%2C_London_-_Feb_2007.jpg",
+  Tokyo:
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Shibuya_Scramble_Crossing_2018.jpg/1280px-Shibuya_Scramble_Crossing_2018.jpg",
 };
 
 const CITY_HUB_PATH = {
   Paris: { hotels: "paris-hotels", where: "where-to-stay-in-paris", label: "Paris" },
   "Mexico City": { hotels: "mexico-city-hotels", where: "where-to-stay-in-mexico-city", label: "Mexico City" },
   London: { hotels: "london-hotels", where: "where-to-stay-in-london", label: "London" },
+  Tokyo: { hotels: "tokyo-hotels", where: "where-to-stay-in-tokyo", label: "Tokyo" },
 };
 
 const VIBE_PAGES = [
@@ -172,6 +175,51 @@ const VIBE_PAGES = [
     lead: "Sleek Shoreditch conversions, polished Marylebone boutiques — ranked by real room photos, not lobby renders.",
     searchQ: "sleek design hotel room",
   },
+  {
+    slug: "tokyo-hotels-with-rainfall-shower",
+    city: "Tokyo",
+    campaign: "tokyo_seo_2026",
+    fact: "rainfall_shower",
+    h1: "Best Tokyo Hotels with Rainfall Shower",
+    lead: "Onsen-style baths and boutique rain showers — search Tokyo hotels by real bathroom photography.",
+    searchQ: "rainfall shower",
+  },
+  {
+    slug: "tokyo-hotels-with-balcony",
+    city: "Tokyo",
+    campaign: "tokyo_seo_2026",
+    fact: "balcony",
+    h1: "Best Tokyo Hotels with a Balcony",
+    lead: "City skyline mornings, Tokyo Bay glimpses, and Shinjuku views — verify the room before you commit.",
+    searchQ: "balcony view",
+  },
+  {
+    slug: "tokyo-hotels-for-couples",
+    city: "Tokyo",
+    campaign: "tokyo_seo_2026",
+    fact: "soaking_tub",
+    h1: "Best Tokyo Hotels for Couples",
+    lead: "Romantic Tokyo is in the details — soaking tubs, moody suites, and skyline views matched to photos.",
+    searchQ: "romantic soaking tub",
+  },
+  {
+    slug: "tokyo-quiet-hotels",
+    city: "Tokyo",
+    campaign: "tokyo_seo_2026",
+    style: "cozy_warm",
+    h1: "Best Quiet Hotels in Tokyo",
+    lead: "Yanaka calm, Asakusa hush, and cozy room moods — when you want Tokyo without the late-night buzz.",
+    searchQ: "quiet cozy Yanaka",
+  },
+  {
+    slug: "tokyo-design-hotels",
+    city: "Tokyo",
+    campaign: "tokyo_seo_2026",
+    style: "sleek_polished",
+    h1: "Best Design Hotels in Tokyo",
+    lead: "Sleek Ginza towers, polished Shibuya boutiques — ranked by real room photos, not lobby renders.",
+    searchQ: "sleek design hotel room",
+  },
 ];
 
 const ALIAS_ROUTES = [
@@ -196,6 +244,14 @@ const ALIAS_ROUTES = [
     file: "london-hotels.html",
     title: "London Hotels by Vibe — Visual Search",
     city: "London",
+    category: "hub",
+    alias: true,
+  },
+  {
+    path: "/tokyo-hotels-by-vibe",
+    file: "tokyo-hotels.html",
+    title: "Tokyo Hotels by Vibe — Visual Search",
+    city: "Tokyo",
     category: "hub",
     alias: true,
   },

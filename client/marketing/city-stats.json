@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-22T17:16:56.977Z",
+  "generatedAt": "2026-07-05T14:49:08.984Z",
   "cities": {
     "Paris": {
       "status": "complete",
@@ -24,6 +24,14 @@
       "searchableHotels": 4051,
       "searchableLabel": "4,000+",
       "catalogLabel": "4,000+"
+    },
+    "Tokyo": {
+      "status": "complete",
+      "catalogHotels": 2500,
+      "photoCount": 59313,
+      "searchableHotels": 2498,
+      "searchableLabel": "2,400+",
+      "catalogLabel": "2,500+"
     }
   }
 }

@@ -119,5 +119,45 @@
     "hydePark": {
       "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Hyde_Park_July_2015-1.jpg/960px-Hyde_Park_July_2015-1.jpg"
     }
+  },
+  "tokyo": {
+    "hero": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Shibuya_Scramble_Crossing_2018.jpg/960px-Shibuya_Scramble_Crossing_2018.jpg",
+      "1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Shibuya_Scramble_Crossing_2018.jpg/1280px-Shibuya_Scramble_Crossing_2018.jpg",
+      "1920": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Shibuya_Scramble_Crossing_2018.jpg/1920px-Shibuya_Scramble_Crossing_2018.jpg"
+    },
+    "shinjuku": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Shinjuku_night.jpg/960px-Shinjuku_night.jpg"
+    },
+    "shibuya": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Shibuya_Scramble_Crossing_2018.jpg/960px-Shibuya_Scramble_Crossing_2018.jpg"
+    },
+    "ginza": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Ginza_Wako_clock_tower.jpg/960px-Ginza_Wako_clock_tower.jpg"
+    },
+    "asakusa": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Sensoji-Temple_Thunder_Gate_%281520%29.jpg/960px-Sensoji-Temple_Thunder_Gate_%281520%29.jpg"
+    },
+    "akihabara": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Akihabara_Electric_Town_entrance.jpg/960px-Akihabara_Electric_Town_entrance.jpg"
+    },
+    "tokyoStation": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Tokyo_Station_Marunouchi_Square.jpg/960px-Tokyo_Station_Marunouchi_Square.jpg"
+    },
+    "ueno": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Ueno_Park_-_Sakura_%282019%29.jpg/960px-Ueno_Park_-_Sakura_%282019%29.jpg"
+    },
+    "tsukiji": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Tsukiji_outer_market_2018.jpg/960px-Tsukiji_outer_market_2018.jpg"
+    },
+    "odaiba": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Rainbow_Bridge_%28Tokyo%29_at_night.jpg/960px-Rainbow_Bridge_%28Tokyo%29_at_night.jpg"
+    },
+    "metro": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Shinjuku_Station_East_Exit_2019.jpg/960px-Shinjuku_Station_East_Exit_2019.jpg"
+    },
+    "yanaka": {
+      "960": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Yanaka_Ginza_shopping_street_Tokyo.jpg/960px-Yanaka_Ginza_shopping_street_Tokyo.jpg"
+    }
   }
 }
