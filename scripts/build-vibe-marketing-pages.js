@@ -29,7 +29,7 @@ const IMG = {
   London:
     "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Palace_of_Westminster%2C_London_-_Feb_2007.jpg/1280px-Palace_of_Westminster%2C_London_-_Feb_2007.jpg",
   Tokyo:
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Shibuya_Scramble_Crossing_2018.jpg/1280px-Shibuya_Scramble_Crossing_2018.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg/1280px-Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg",
 };
 
 const CITY_HUB_PATH = {
