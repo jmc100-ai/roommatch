@@ -122,7 +122,7 @@ function hotelTiers(preset, utmBase) {
 function quizCta(text, utmContent) {
   return `<div class="quiz-callout">
         <p>${text}</p>
-        <a class="mcta" href="${utm(utmContent)}">Take the 30-second quiz →</a>
+        <a class="mcta" href="${utm(utmContent)}">Find hotels that match your vibe →</a>
       </div>`;
 }
 
@@ -177,7 +177,7 @@ PAGES.push({
       lead:
         "Le Marais, Saint-Germain, Montmartre, Latin Quarter, or Opéra? This guide maps <strong>arrondissement character</strong> to hotels that fit — then TravelByVibe matches you using <strong>real room photos</strong>.",
       heroImage: EIFFEL_HERO,
-      ctaPrimary: "Take the 30-second quiz →",
+      ctaPrimary: "Find hotels that match your vibe →",
       ctaSecondary: "Browse hotels by vibe",
       utmPrimary: "where-to-stay-paris-hero-quiz",
       utmSecondary: "where-to-stay-paris-hero-browse",
@@ -319,7 +319,7 @@ PAGES.push({
       h1: seoField("paris-hotels", "h1", "Find Paris hotels that match your vibe"),
       lead: `Search <strong>hotels in Paris</strong> by neighborhood and <strong>real room photos</strong> — browse ${PARIS_COUNT} Paris properties and match atmosphere, not just price and stars.`,
       heroImage: EIFFEL_HERO,
-      ctaPrimary: "Take the 30-second quiz →",
+      ctaPrimary: "Find hotels that match your vibe →",
       ctaSecondary: "Browse hotels by vibe",
       utmPrimary: "paris-hotels-hero-quiz",
       utmSecondary: "paris-hotels-hero-browse",
@@ -400,7 +400,7 @@ PAGES.push({
           <p>No endless filter grids — you type the trip in your head, like <em>Haussmann bedroom, rainfall shower, balcony at golden hour, Left Bank calm</em>. We line that up against real Paris hotel photos indexed on TravelByVibe.</p>
           <p>Hotels rise to the top when their rooms look close to what you asked for. Add dates when you are ready and we fold in live prices when partners send them.</p>
           <div class="section-cta" style="margin-top:18px">
-            <a class="mcta" href="${utm("paris-hotels-vibe")}">Take the 30-second quiz →</a>
+            <a class="mcta" href="${utm("paris-hotels-vibe")}">Find hotels that match your vibe →</a>
           </div>
         </div>
       </div>
@@ -490,7 +490,7 @@ PAGES.push({
       lead: "Type the scene: <strong>Haussmann bedroom, rainfall shower, balcony over rooftops, art-deco suite</strong>. We line up <strong>real Paris hotel room photos</strong> so you judge with your eyes.",
       heroImage: EIFFEL_HERO,
       ctaPrimary: "Search Paris hotels →",
-      ctaSecondary: "Take the quiz",
+      ctaSecondary: "Find hotels that match your vibe",
       utmPrimary: "paris-visual-search-hero",
       utmSecondary: "paris-visual-search-quiz",
     }) +
@@ -603,7 +603,7 @@ for (const n of nbhdPages) {
         heroImage: n.hero,
         heroAlt: seoField(n.slug, "heroAlt", ""),
         ctaPrimary: "Find more hotels by vibe →",
-        ctaSecondary: "Take the quiz",
+        ctaSecondary: "Find hotels that match your vibe",
         utmPrimary: `${n.slug}-hero`,
         utmSecondary: `${n.slug}-quiz`,
       }) +
@@ -863,7 +863,7 @@ for (const v of vibePages) {
         lead: v.lead,
         heroImage: GARNIER,
         ctaPrimary: "Discover more by vibe →",
-        ctaSecondary: "Take the quiz",
+        ctaSecondary: "Find hotels that match your vibe",
         utmPrimary: `${v.slug}-hero`,
         utmSecondary: `${v.slug}-quiz`,
       }) +

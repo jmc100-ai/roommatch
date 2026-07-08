@@ -123,7 +123,7 @@ function hotelTiers(preset, utmBase) {
 function quizCta(text, utmContent) {
   return `<div class="quiz-callout">
         <p>${text}</p>
-        <a class="mcta" href="${utm(utmContent)}">Take the 30-second quiz →</a>
+        <a class="mcta" href="${utm(utmContent)}">Find hotels that match your vibe →</a>
       </div>`;
 }
 
@@ -178,7 +178,7 @@ PAGES.push({
       lead:
         "Shinjuku, Shibuya, Ginza, Asakusa, or Akihabara? This guide maps <strong>neighborhood character</strong> to hotels that fit — then TravelByVibe matches you using <strong>real room photos</strong>.",
       heroImage: TOKYO_HERO,
-      ctaPrimary: "Take the 30-second quiz →",
+      ctaPrimary: "Find hotels that match your vibe →",
       ctaSecondary: "Browse hotels by vibe",
       utmPrimary: "where-to-stay-tokyo-hero-quiz",
       utmSecondary: "where-to-stay-tokyo-hero-browse",
@@ -320,7 +320,7 @@ PAGES.push({
       h1: seoField("tokyo-hotels", "h1", "Find Tokyo hotels that match your vibe"),
       lead: `Search <strong>hotels in Tokyo</strong> by neighborhood and <strong>real room photos</strong> — browse ${TOKYO_COUNT} Tokyo properties and match atmosphere, not just price and stars.`,
       heroImage: TOKYO_HERO,
-      ctaPrimary: "Take the 30-second quiz →",
+      ctaPrimary: "Find hotels that match your vibe →",
       ctaSecondary: "Browse hotels by vibe",
       utmPrimary: "tokyo-hotels-hero-quiz",
       utmSecondary: "tokyo-hotels-hero-browse",
@@ -402,7 +402,7 @@ PAGES.push({
           <p>No endless filter grids — you type the trip in your head, like <em>minimalist Japanese bedroom, rainfall shower, Tokyo Bay view at golden hour, Asakusa calm</em>. We line that up against real Tokyo hotel photos indexed on TravelByVibe.</p>
           <p>Hotels rise to the top when their rooms look close to what you asked for. Add dates when you are ready and we fold in live prices when partners send them.</p>
           <div class="section-cta" style="margin-top:18px">
-            <a class="mcta" href="${utm("tokyo-hotels-vibe")}">Take the 30-second quiz →</a>
+            <a class="mcta" href="${utm("tokyo-hotels-vibe")}">Find hotels that match your vibe →</a>
           </div>
         </div>
       </div>
@@ -492,7 +492,7 @@ PAGES.push({
       lead: "Type the scene: <strong>minimalist Japanese bedroom, rainfall shower, Tokyo Bay view, warehouse boutique suite</strong>. We line up <strong>real Tokyo hotel room photos</strong> so you judge with your eyes.",
       heroImage: TOKYO_HERO,
       ctaPrimary: "Search Tokyo hotels →",
-      ctaSecondary: "Take the quiz",
+      ctaSecondary: "Find hotels that match your vibe",
       utmPrimary: "tokyo-visual-search-hero",
       utmSecondary: "tokyo-visual-search-quiz",
     }) +
@@ -616,7 +616,7 @@ for (const n of nbhdPages) {
         heroImage: n.hero,
         heroAlt: seoField(n.slug, "heroAlt", ""),
         ctaPrimary: "Find more hotels by vibe →",
-        ctaSecondary: "Take the quiz",
+        ctaSecondary: "Find hotels that match your vibe",
         utmPrimary: `${n.slug}-hero`,
         utmSecondary: `${n.slug}-quiz`,
       }) +
@@ -876,7 +876,7 @@ for (const v of vibePages) {
         lead: v.lead,
         heroImage: ASAKUSA,
         ctaPrimary: "Discover more by vibe →",
-        ctaSecondary: "Take the quiz",
+        ctaSecondary: "Find hotels that match your vibe",
         utmPrimary: `${v.slug}-hero`,
         utmSecondary: `${v.slug}-quiz`,
       }) +

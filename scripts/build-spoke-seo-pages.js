@@ -178,7 +178,7 @@ function writePage(file, html) {
         "First trip to Paris? <strong>Le Marais</strong> and the <strong>Latin Quarter</strong> are the easiest bases — flat, central, and full of cafés. <strong>Saint-Germain</strong> suits Left Bank calm. Compare areas, then match hotels by real room photos.",
       image: MARAIS,
       ctaHref: parisUtm("paris-first-time-hero"),
-      ctaLabel: "Take the 30-second quiz →",
+      ctaLabel: "Find hotels that match your vibe →",
     }) +
     `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">
@@ -265,7 +265,7 @@ function writePage(file, html) {
         `Planning <strong>travel to Mexico City</strong>? Pick a neighborhood that fits your trip, run the vibe quiz, then search <strong>${CDMX_COUNT} hotels</strong> by real room and bathroom photos — before you commit on a booking site.`,
       image: SKYLINE,
       ctaHref: cdmxUtm("cdmx-travel-hotels-hero"),
-      ctaLabel: "Take the 30-second quiz →",
+      ctaLabel: "Find hotels that match your vibe →",
     }) +
     `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">
@@ -417,7 +417,7 @@ function writePage(file, html) {
         "First trip to Mexico City? <strong>Condesa</strong> and <strong>Roma Norte</strong> are the easiest bases — leafy, walkable, and full of cafés. <strong>Polanco</strong> suits museums and upscale dining. Compare areas, then match hotels by real room photos.",
       image: NBHD_CONDESA,
       ctaHref: cdmxUtm("cdmx-first-time-hero"),
-      ctaLabel: "Take the 30-second quiz →",
+      ctaLabel: "Find hotels that match your vibe →",
     }) +
     `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">
@@ -460,7 +460,7 @@ function writePage(file, html) {
         `Planning <strong>travel to Paris</strong>? Pick an arrondissement that fits your trip, run the vibe quiz, then search <strong>${PARIS_COUNT} Paris hotels</strong> by real room and bathroom photos — before you commit on a booking site.`,
       image: EIFFEL_HERO,
       ctaHref: parisUtm("paris-travel-hotels-hero"),
-      ctaLabel: "Take the 30-second quiz →",
+      ctaLabel: "Find hotels that match your vibe →",
     }) +
     `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">

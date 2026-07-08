@@ -152,7 +152,7 @@ function hotelTiers(preset, utmBase) {
 function quizCta(text, utmContent) {
   return `<div class="quiz-callout">
         <p>${text}</p>
-        <a class="mcta" href="${utm(utmContent)}">Take the 30-second quiz →</a>
+        <a class="mcta" href="${utm(utmContent)}">Find hotels that match your vibe →</a>
       </div>`;
 }
 
@@ -193,7 +193,7 @@ PAGES.push({
       lead:
         "Planning <strong>travel to Mexico City</strong>? Condesa, Roma Norte, Polanco, Juárez, or Centro Histórico — this guide maps <strong>neighborhood character</strong> to the hotels that actually fit. Browse the <a href=\"__ORIGIN__/mexico-city-hotels\">travel Mexico City hotels</a> hub, then match stays using <strong>real room photos</strong>.",
       heroImage: SKYLINE,
-      ctaPrimary: "Take the 30-second quiz →",
+      ctaPrimary: "Find hotels that match your vibe →",
       ctaSecondary: "Browse hotels by vibe",
       utmPrimary: "where-to-stay-hero-quiz",
       utmSecondary: "where-to-stay-hero-browse",
@@ -407,7 +407,7 @@ for (const n of nbhdPages) {
         heroImage: n.hero,
         heroAlt: seoField(n.slug, "heroAlt", ""),
         ctaPrimary: "Find more hotels by vibe →",
-        ctaSecondary: "Take the quiz",
+        ctaSecondary: "Find hotels that match your vibe",
         utmPrimary: `${n.slug}-hero`,
         utmSecondary: `${n.slug}-quiz`,
       }) +
@@ -651,7 +651,7 @@ for (const v of vibePages) {
         lead: v.lead,
         heroImage: BELLAS,
         ctaPrimary: "Discover more by vibe →",
-        ctaSecondary: "Take the quiz",
+        ctaSecondary: "Find hotels that match your vibe",
         utmPrimary: `${v.slug}-hero`,
         utmSecondary: `${v.slug}-quiz`,
       }) +

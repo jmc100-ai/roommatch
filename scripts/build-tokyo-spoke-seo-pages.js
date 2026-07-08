@@ -115,7 +115,7 @@ function writePage(file, html) {
           "First trip to Tokyo? <strong>Shinjuku</strong> and <strong>Shibuya</strong> are the easiest bases — walkable, central, and full of icons. <strong>Ginza</strong> suits museum-heavy days. Compare areas, then match hotels by real room photos.",
         image: SHINJUKU,
         ctaHref: tokyoUtm("tokyo-first-time-hero"),
-        ctaLabel: "Take the 30-second quiz →",
+        ctaLabel: "Find hotels that match your vibe →",
       }) +
         `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">
@@ -194,7 +194,7 @@ function writePage(file, html) {
           `Planning <strong>travel to Tokyo</strong>? Pick a district that fits your trip, run the vibe quiz, then search <strong>${TOKYO_COUNT} Tokyo hotels</strong> by real room and bathroom photos — before you commit on a booking site.`,
         image: TOKYO_HERO,
         ctaHref: tokyoUtm("tokyo-travel-hotels-hero"),
-        ctaLabel: "Take the 30-second quiz →",
+        ctaLabel: "Find hotels that match your vibe →",
       }) +
         `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">

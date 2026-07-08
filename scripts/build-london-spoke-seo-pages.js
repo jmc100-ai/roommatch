@@ -115,7 +115,7 @@ function writePage(file, html) {
           "First trip to London? <strong>Westminster</strong> and <strong>Covent Garden</strong> are the easiest bases — walkable, central, and full of icons. <strong>South Kensington</strong> suits museum-heavy days. Compare areas, then match hotels by real room photos.",
         image: WESTMINSTER,
         ctaHref: londonUtm("london-first-time-hero"),
-        ctaLabel: "Take the 30-second quiz →",
+        ctaLabel: "Find hotels that match your vibe →",
       }) +
         `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">
@@ -194,7 +194,7 @@ function writePage(file, html) {
           `Planning <strong>travel to London</strong>? Pick a district that fits your trip, run the vibe quiz, then search <strong>${LONDON_COUNT} London hotels</strong> by real room and bathroom photos — before you commit on a booking site.`,
         image: LONDON_HERO,
         ctaHref: londonUtm("london-travel-hotels-hero"),
-        ctaLabel: "Take the 30-second quiz →",
+        ctaLabel: "Find hotels that match your vibe →",
       }) +
         `<div class="wrap-wide">
     <section class="msec" style="padding-top:36px;margin-top:0;border-top:none">

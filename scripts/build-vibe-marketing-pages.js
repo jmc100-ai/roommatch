@@ -381,7 +381,7 @@ async function main() {
       <p class="hero-lead">${escHtml(page.lead)}</p>
       <div class="hero-cta-row">
         <a class="mcta" href="${utmLink(page.city, page.campaign, page.slug + "-hero", { q: page.searchQ })}">Search by vibe →</a>
-        <a class="mcta-secondary" href="${utmLink(page.city, page.campaign, page.slug + "-quiz")}">Take the quiz</a>
+        <a class="mcta-secondary" href="${utmLink(page.city, page.campaign, page.slug + "-quiz")}">Find hotels that match your vibe</a>
       </div>
     </div>
   </section>
