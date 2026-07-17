@@ -155,9 +155,9 @@ const SEO_META = {
     h2Hotels: "Best Mexico City hotels by neighborhood",
   },
   "mexico-city-hotels": {
-    title: "Best Hotels in Mexico City — Search by Real Room Photos",
+    title: "15 Best Hotels in Mexico City for 2026, Ranked by Vibe",
     h1: "Best Hotels in Mexico City",
-    desc: `Best hotels in Mexico City (CDMX): browse ${CDMX_COUNT} properties with real room photos — plus where to stay in Mexico City by neighborhood (Condesa, Roma, Polanco). Free on TravelByVibe.`,
+    desc: `15 best hotels in Mexico City for 2026 — ranked by neighborhood vibe and real room photos across Condesa, Roma Norte, Polanco, and Centro. Browse ${CDMX_COUNT} CDMX properties on TravelByVibe.`,
     h2Travel: "Best hotels in Mexico City by neighborhood",
   },
   "travel-mexico-city-hotels": {

@@ -17,6 +17,7 @@
     "generate:favicons": "node scripts/generate-favicons.js",
     "build:marketing-seo": "node scripts/build-marketing-seo-all.js",
     "audit:marketing": "node scripts/audit-marketing-links.js && node scripts/audit-stays-sample.js",
+    "audit:mexico-city-hotels": "node scripts/audit-mexico-city-hotels-guide.js",
     "ig:profile": "node scripts/render-instagram-profile.js",
     "ig:launch": "node scripts/render-instagram-launch.js",
     "ig:reels": "node scripts/record-instagram-reels.js",

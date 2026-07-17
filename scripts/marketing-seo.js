@@ -141,7 +141,7 @@ const HUB_FAQS = {
     },
     {
       q: "What are the best hotels in Mexico City?",
-      a: "Condesa and Roma Norte suit first-time visitors; Polanco for luxury and museums; Centro Histórico for maximum sightseeing. Compare neighborhoods on our where-to-stay guide, then match hotels by real room photos.",
+      a: "Our 2026 shortlist highlights Casa Polanco for intimate boutique luxury, Andaz Condesa for first-timers, Las Alcobas and Four Seasons for polished Polanco stays, Volga and Brick Hotel for design-forward Roma/Condesa energy, and Gran Hotel Ciudad de México for historic Centro drama. The right pick still depends on neighborhood vibe and the room look you want.",
     },
     {
       q: "Where should tourists stay when traveling to Mexico City?",
@@ -153,11 +153,11 @@ const HUB_FAQS = {
     },
     {
       q: "Which CDMX neighborhood has the best boutique hotels?",
-      a: "Roma Norte and Condesa lead for design boutiques; Polanco for polished luxury. Browse our boutique hotels page or run the vibe wizard.",
+      a: "Roma Norte and Condesa lead for design boutiques like Volga, Brick Hotel, and Andaz Condesa; Polanco suits polished luxury such as Casa Polanco and Las Alcobas. Browse our boutique hotels page or run the vibe wizard.",
     },
     {
-      q: "Is TravelByVibe the launch city for Mexico?",
-      a: "Yes — Mexico City has our deepest visual index and neighborhood tooling. Paris guides are expanding on the same platform.",
+      q: "How does TravelByVibe choose the best hotels in Mexico City?",
+      a: "TravelByVibe Editors compare neighborhood fit, room and bathroom photography from our visual index, property type and design signals, and published hotel positioning. We do not claim firsthand stays for every property; the list is a data-and-photo editorial shortlist for different trip styles.",
     },
     {
       q: "Is browsing free?",

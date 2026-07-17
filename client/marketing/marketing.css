@@ -918,6 +918,155 @@ li { margin-bottom: 0.35rem; }
   margin: 28px 0 4px;
 }
 .hotel-tier-title:first-child { margin-top: 0; }
+
+/* Editorial ranked guide (mexico-city-hotels) */
+.editorial-meta {
+  padding-top: 28px;
+  margin-top: 0;
+  border-top: none;
+}
+.editorial-byline {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: rgba(244, 240, 232, 0.92);
+}
+.editorial-updated {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.quick-picks {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 4px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .quick-picks { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .quick-picks { grid-template-columns: repeat(3, 1fr); }
+}
+.quick-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.quick-pick:hover {
+  border-color: var(--accent);
+  background: rgba(201, 169, 110, 0.08);
+}
+.quick-pick-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.quick-pick-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  color: rgba(244, 240, 232, 0.95);
+}
+.methodology-block .editorial-note,
+.editorial-note {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(244, 240, 232, 0.82);
+}
+.ranked-guide { padding-top: 12px; }
+.ranked-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  counter-reset: none;
+}
+.ranked-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 16px;
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.ranked-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #1a1610;
+  background: linear-gradient(145deg, #e8d5b0, #c9a96e);
+  flex-shrink: 0;
+}
+.ranked-body { min-width: 0; }
+.ranked-best-for {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ranked-name {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.ranked-name a {
+  color: var(--text);
+  text-decoration: none;
+}
+.ranked-name a:hover { color: var(--accent-soft); }
+.ranked-nbhd {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ranked-nbhd a {
+  color: rgba(232, 213, 176, 0.9);
+  text-decoration: none;
+}
+.ranked-nbhd a:hover { color: var(--accent-soft); }
+.ranked-why,
+.ranked-tradeoff {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(244, 240, 232, 0.88);
+}
+.ranked-tradeoff { color: rgba(244, 240, 232, 0.78); }
+.ranked-actions { margin: 0; }
+@media (max-width: 560px) {
+  .ranked-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ranked-badge { width: 36px; height: 36px; font-size: 1.15rem; }
+  .ranked-name { font-size: 1.28rem; }
+}
 .hub-links {
   display: flex;
   flex-wrap: wrap;
