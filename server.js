@@ -1818,7 +1818,9 @@ function serveAppHtml(res) {
   return res.send(html);
 }
 
-/** Google AdSense loader — site connection / future ad units (client id is public). */
+/** Google AdSense loader — site connection / future ad units (client id is public).
+ *  After approval: home banner + marketing + hotel landing/stay modules — see docs/adsense-rollout.md
+ */
 function adsenseClientId() {
   return String(process.env.ADSENSE_CLIENT || "ca-pub-1676426360650922").trim();
 }
