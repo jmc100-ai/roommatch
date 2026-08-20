@@ -14981,9 +14981,9 @@
     // Reveal the feedback FAB once the app is up.
     const fab = document.getElementById('beta-feedback-fab');
     if (fab) fab.hidden = false;
-    // Consent shown after the first paint so it doesn't compete with a slow
-    // Sentry/PostHog network call.
-    setTimeout(maybeShowBetaConsent, 600);
+    // Consent interstitial disabled (was: Welcome to the TravelByVibe beta).
+    // Re-enable with: setTimeout(maybeShowBetaConsent, 600);
+    // setTimeout(maybeShowBetaConsent, 600);
 
     // Auto-open the in-app legal overlay if the URL says so. Lets us share
     // /?legal=privacy or /?legal=terms while still preserving the standalone

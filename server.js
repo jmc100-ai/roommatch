@@ -164,7 +164,9 @@ function betaActivityEmailSwitch() {
 const SITE_PASSWORDS = loadSitePasswords();
 const SITE_PASSWORD_HASHES = new Set(SITE_PASSWORDS.map(hashSitePassword));
 const BETA_GATE_CONFIGURED = SITE_PASSWORDS.length > 0;
-const SITE_GATE_ACTIVE = betaGateMasterSwitch() && BETA_GATE_CONFIGURED;
+// Invite-code interstitial off for open access. Re-enable with:
+// const SITE_GATE_ACTIVE = betaGateMasterSwitch() && BETA_GATE_CONFIGURED;
+const SITE_GATE_ACTIVE = false;
 
 function siteGateCookieValid(cookieVal) {
   return !!cookieVal && SITE_PASSWORD_HASHES.has(cookieVal);
