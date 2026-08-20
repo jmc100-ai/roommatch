@@ -566,6 +566,17 @@ function serveRobotsTxt(_req, res) {
 app.get("/robots.txt", serveRobotsTxt);
 app.head("/robots.txt", serveRobotsTxt);
 
+/** AdSense ads.txt — required for authorized sellers. */
+function serveAdsTxt(_req, res) {
+  const pub = adsenseClientId().replace(/^ca-/, "");
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+  // Google's standard certification authority ID for AdSense.
+  res.send(`google.com, ${pub}, DIRECT, f08c47fec0942fa0\n`);
+}
+app.get("/ads.txt", serveAdsTxt);
+app.head("/ads.txt", serveAdsTxt);
+
 function serveIndexNowKey(_req, res) {
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800");
@@ -1807,6 +1818,27 @@ function serveAppHtml(res) {
   return res.send(html);
 }
 
+/** Google AdSense loader — site connection / future ad units (client id is public). */
+function adsenseClientId() {
+  return String(process.env.ADSENSE_CLIENT || "ca-pub-1676426360650922").trim();
+}
+
+function adsenseHeadInjectHtml() {
+  const client = adsenseClientId().replace(/[\\"']/g, "");
+  if (!client || !/^ca-pub-\d+$/.test(client)) return "";
+  return (
+    `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" ` +
+    `crossorigin="anonymous"></script>`
+  );
+}
+
+function injectAdsenseHead(html) {
+  const inj = adsenseHeadInjectHtml();
+  if (!inj || !html) return html;
+  if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, inj + "\n</head>");
+  return inj + html;
+}
+
 /** Inject PostHog key + one scrubbed $pageview on public HTML (marketing, legal). */
 function posthogPageviewInjectHtml() {
   const safe = (s) => String(s || "").replace(/[\\"']/g, "");
@@ -1843,6 +1875,7 @@ function serveMarketingHtml(req, res, filename) {
   try {
     let html = fs.readFileSync(fp, "utf8");
     html = html.replace(/__ORIGIN__/g, SITE_PUBLIC_ORIGIN);
+    html = injectAdsenseHead(html);
     html = injectPosthogPageview(html);
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=120, s-maxage=600");
@@ -1886,6 +1919,7 @@ function _legalHtml(title, body) {
 <link rel="manifest" href="/site.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+${adsenseHeadInjectHtml()}
 <style>
   *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { background:#0c0c0e; color:#e8e4dc; font-family:'DM Sans',sans-serif; line-height:1.65; padding:48px 20px 80px; }
