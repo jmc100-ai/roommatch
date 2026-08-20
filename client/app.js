@@ -238,6 +238,32 @@
   }
   window._tbTrack = track;
 
+  /** Origin + pathname only — never query/hash (search terms, UTMs with PII risk). */
+  function scrubbedPageUrl() {
+    try {
+      return location.origin + (location.pathname || '/');
+    } catch (_) {
+      return '';
+    }
+  }
+
+  // Manual $pageview (capture_pageview is off so we can scrub URLs). Dedupes
+  // consecutive identical paths so direct /hotel/:id load + openHotelDetailPage
+  // don't double-count.
+  let _lastPageviewPath = null;
+  function capturePageview(properties) {
+    try {
+      const path = location.pathname || '/';
+      if (_lastPageviewPath === path) return;
+      _lastPageviewPath = path;
+      track('$pageview', Object.assign({
+        $current_url: scrubbedPageUrl(),
+        path: path,
+      }, properties || {}));
+    } catch (_) {}
+  }
+  window._tbCapturePageview = capturePageview;
+
   /** Fire-and-forget: log city entry; server emails on every Go/chip when activity email is enabled. */
   function notifyBetaCityEntry(rawCity, source) {
     const raw = String(rawCity || '').trim();
@@ -11851,6 +11877,7 @@
         }, '', href);
       } catch (_) {}
     }
+    try { capturePageview(); } catch (_) {}
 
     try {
       const data = await _fetchHotelDetailPayload(hotelId);
@@ -11974,6 +12001,7 @@
         history.pushState({}, '', '/');
       } catch (_) {}
     }
+    try { capturePageview(); } catch (_) {}
   }
 
   // Browser back/forward handler.
@@ -14971,4 +14999,7 @@
     // Telemetry: emit a single beta_gate_passed (we know we got past the gate
     // because the SPA loaded). Distinct from beta_consent_accepted.
     track('beta_gate_passed', { path: location.pathname });
+    // True pageview (scrubbed URL). Hotel deep-links also call capturePageview
+    // inside openHotelDetailPage; consecutive same-path is deduped.
+    capturePageview();
   });

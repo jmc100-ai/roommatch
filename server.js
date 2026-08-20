@@ -1805,6 +1805,25 @@ function serveAppHtml(res) {
   return res.send(html);
 }
 
+/** Inject PostHog key + one scrubbed $pageview on public HTML (marketing, legal). */
+function posthogPageviewInjectHtml() {
+  const safe = (s) => String(s || "").replace(/[\\"']/g, "");
+  const phk = safe(process.env.POSTHOG_PROJECT_KEY || "");
+  if (!phk) return "";
+  const phh = safe(process.env.POSTHOG_HOST || "https://us.i.posthog.com");
+  return (
+    `<script>window._POSTHOG_KEY="${phk}";window._POSTHOG_HOST="${phh}";</script>` +
+    `<script src="/marketing/posthog-pageview.js" defer></script>`
+  );
+}
+
+function injectPosthogPageview(html) {
+  const inj = posthogPageviewInjectHtml();
+  if (!inj || !html) return html;
+  if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, inj + "\n</body>");
+  return html + inj;
+}
+
 /** Gate then serve SPA shell — covers /, /index.html, /hotel/*, and client-side paths. */
 async function serveGatedAppHtml(req, res) {
   setSiteGateResponseHeaders(res);
@@ -1822,6 +1841,7 @@ function serveMarketingHtml(req, res, filename) {
   try {
     let html = fs.readFileSync(fp, "utf8");
     html = html.replace(/__ORIGIN__/g, SITE_PUBLIC_ORIGIN);
+    html = injectPosthogPageview(html);
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=120, s-maxage=600");
     setIndexableRobotsHeaders(res);
@@ -1895,6 +1915,7 @@ function _legalHtml(title, body) {
     <a href="/privacy">Privacy</a>·<a href="/terms">Terms</a>·<a href="mailto:beta@travelbyvibe.com">Contact</a>
   </div>
 </div>
+${posthogPageviewInjectHtml()}
 </body>
 </html>`;
 }
