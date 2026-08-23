@@ -38,26 +38,31 @@ function injectAdsenseHead(html, env = process.env) {
   return inj + html;
 }
 
-function adsenseUnitBlock({ slot, variant }, env = process.env) {
+function adsenseUnitBlock({ slot, variant, deferPush = false }, env = process.env) {
   const client = adsenseClientId(env).replace(/[\\"']/g, "");
   const slotSafe = String(slot || "").replace(/[^\d]/g, "");
   if (!client || !slotSafe || !adsenseUnitsEnabled(env)) return "";
   const cls = variant === "home" ? "tb-ad tb-ad--home" : "tb-ad tb-ad--incontent";
+  const push = deferPush
+    ? ""
+    : `<script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>`;
   return (
     `<aside class="${cls}" aria-label="Advertisement">` +
     `<p class="tb-ad-label">Advertisement</p>` +
     `<ins class="adsbygoogle" style="display:block" data-ad-client="${client}" ` +
     `data-ad-slot="${slotSafe}" data-ad-format="auto" data-full-width-responsive="true"></ins>` +
-    `<script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>` +
+    push +
     `</aside>`
   );
 }
 
 function homeAdBannerHtml(env = process.env) {
   const slot = adsenseSlotId("ADSENSE_SLOT_HOME", env);
-  const unit = adsenseUnitBlock({ slot, variant: "home" }, env);
+  // Defer adsbygoogle.push until the client shows the banner (city step).
+  // Pushing while hidden often leaves an empty slot.
+  const unit = adsenseUnitBlock({ slot, variant: "home", deferPush: true }, env);
   if (!unit) return "";
-  return `<div id="home-ad-banner" class="home-ad-banner" hidden aria-hidden="true">${unit}</div>`;
+  return `<div id="home-ad-banner" class="home-ad-banner" hidden aria-hidden="true" data-ad-pending="1">${unit}</div>`;
 }
 
 /** In-content module for marketing hubs + /stays hotel landings. */

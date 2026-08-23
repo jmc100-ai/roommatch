@@ -39,10 +39,13 @@ const home = homeAdBannerHtml(filledEnv);
 assert.ok(home.includes('id="home-ad-banner"'));
 assert.ok(home.includes('data-ad-slot="1111111111"'));
 assert.ok(home.includes("tb-ad--home"));
+assert.ok(home.includes('data-ad-pending="1"'), "home defers adsbygoogle.push until visible");
+assert.ok(!home.includes(".push({})"), "home HTML must not push while hidden");
 
 const mkt = marketingAdModuleHtml("/mexico-city-hotels", filledEnv);
 assert.ok(mkt.includes('data-ad-slot="2222222222"'));
 assert.ok(mkt.includes("tb-ad--incontent"));
+assert.ok(mkt.includes(".push({})"), "marketing pushes immediately (in-flow, visible)");
 
 const stay = marketingAdModuleHtml("/stays/downtown-mexico-mexico-city", filledEnv);
 assert.ok(stay.includes('data-ad-slot="3333333333"'), "stay pages prefer hotel slot");

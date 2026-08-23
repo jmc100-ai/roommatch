@@ -300,6 +300,13 @@
     el.hidden = !show;
     el.setAttribute('aria-hidden', show ? 'false' : 'true');
     document.body.classList.toggle('has-home-ad', show);
+    // Fill the unit only once it is visible — AdSense often skips hidden slots.
+    if (show && el.getAttribute('data-ad-pending') === '1') {
+      el.removeAttribute('data-ad-pending');
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (_) {}
+    }
   }
   window._tbSyncHomeAdBanner = syncHomeAdBanner;
 
