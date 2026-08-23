@@ -1,6 +1,7 @@
 /**
  * AdSense HTML builders (env-gated). Used by server.js and scripts/verify-adsense-html.js.
- * Units render only when slot env vars are set (post AdSense approval).
+ * Units render only when slot env vars are set (after you create ad units in AdSense).
+ * You can create units and set slots before the site shows Ready — ads fill once Google approves.
  */
 
 function adsenseClientId(env = process.env) {
@@ -11,7 +12,7 @@ function adsenseSlotId(envKey, env = process.env) {
   return String(env[envKey] || "").trim();
 }
 
-/** True when filled ad units should render (slot IDs set after AdSense approval). */
+/** True when filled ad units should render (slot IDs set). */
 function adsenseUnitsEnabled(env = process.env) {
   const v = String(env.ADSENSE_ADS_ENABLED || "").trim().toLowerCase();
   if (v === "0" || v === "false" || v === "no") return false;

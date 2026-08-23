@@ -9926,6 +9926,7 @@
     .home-ad-banner[hidden] { display: none !important; }
     .home-ad-banner .tb-ad,
     .home-ad-banner .tb-ad--home { margin: 0 auto; max-width: 970px; }
+    .home-ad-banner .adsbygoogle { min-height: 90px; display: block; }
     .tb-ad-label {
       margin: 0 0 4px;
       font-size: 10px;
