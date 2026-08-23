@@ -9924,7 +9924,8 @@
       box-shadow: 0 -8px 24px rgba(0,0,0,0.35);
     }
     .home-ad-banner[hidden] { display: none !important; }
-    .home-ad-banner .tb-ad { margin: 0 auto; max-width: 970px; }
+    .home-ad-banner .tb-ad,
+    .home-ad-banner .tb-ad--home { margin: 0 auto; max-width: 970px; }
     .tb-ad-label {
       margin: 0 0 4px;
       font-size: 10px;
