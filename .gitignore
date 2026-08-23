@@ -6,6 +6,15 @@ node_modules/
 .env.*
 !.env.example
 
+# Local TV trend dashboard caches / secrets / personal tunnel config
+tools/tv-trends/data/*
+!tools/tv-trends/data/.gitkeep
+tools/tv-trends/.env
+tools/tv-trends/config.yml
+tools/tv-trends/node_modules/
+tools/tv-trends/test-results/
+tools/tv-trends/playwright-report/
+
 # Playwright / test output
 playwright-report/
 test-results/

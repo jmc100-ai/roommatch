@@ -1,0 +1,11 @@
+# Optional Cloudflare Tunnel config for exposing the local dashboard.
+# Copy to config.yml and fill in your tunnel details if you use cloudflared.
+# This file is optional — npm start works on localhost without it.
+
+tunnel: <your-tunnel-uuid>
+credentials-file: C:\Users\<YourUser>\.cloudflared\<your-tunnel-uuid>.json
+
+ingress:
+  - hostname: tv.example.com
+    service: http://127.0.0.1:4177
+  - service: http_status:404

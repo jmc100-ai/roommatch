@@ -1,0 +1,23 @@
+{
+  "name": "tv-trends",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only TV trend dashboard (TMDB + Trakt + IMDb)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/**/*.test.js",
+    "test:ui": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

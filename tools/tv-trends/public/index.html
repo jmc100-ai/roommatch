@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TV Trend Dashboard</title>
+  <link rel="stylesheet" href="/styles.css?v=hbo-max-label-1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-row">
+        <h1>TV Trend Dashboard</h1>
+        <details class="status-dropdown status-strip" id="health-panel" aria-label="Status and API connections">
+        <summary id="status-summary">
+          <span class="connection-dot" aria-hidden="true"></span>
+          API status
+        </summary>
+        <div class="status-dropdown-body">
+          <div class="status-inline">
+            <strong id="h-status">Loading…</strong>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <strong id="h-refresh" title="Last refresh">—</strong>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <strong id="h-mode">—</strong>
+            <span id="connections-mode" class="mode-badge" hidden>Checking…</span>
+          </div>
+          <div class="connections-grid">
+            <article class="connection-card" id="connection-tmdb" title="Trending shows, providers and release dates">
+              <span class="connection-dot" aria-hidden="true"></span>
+              <div>
+                <strong>TMDB</strong>
+                <span class="connection-status">Checking…</span>
+                <small hidden>Trending shows, providers and release dates</small>
+              </div>
+            </article>
+            <article class="connection-card" id="connection-trakt" title="Trakt trending and weekly watch charts">
+              <span class="connection-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Trakt</strong>
+                <span class="connection-status">Checking…</span>
+                <small hidden>Trending / watched / played charts</small>
+              </div>
+            </article>
+            <article class="connection-card" id="connection-imdb" title="Official daily ratings dataset; no key needed">
+              <span class="connection-dot" aria-hidden="true"></span>
+              <div>
+                <strong>IMDb</strong>
+                <span class="connection-status">Checking…</span>
+                <small hidden>Official daily ratings dataset; no key needed</small>
+              </div>
+            </article>
+            <article class="connection-card" id="connection-omdb" title="Metascore enrichment via OMDb">
+              <span class="connection-dot" aria-hidden="true"></span>
+              <div>
+                <strong>OMDb</strong>
+                <span class="connection-status">Checking…</span>
+                <small hidden>Metascore / OMDb ratings</small>
+              </div>
+            </article>
+            <article class="connection-card" id="connection-rt" title="Rotten Tomatoes Tomatometer scrape">
+              <span class="connection-dot" aria-hidden="true"></span>
+              <div>
+                <strong>RT</strong>
+                <span class="connection-status">Checking…</span>
+                <small hidden>Tomatometer scraped from RT TV pages</small>
+              </div>
+            </article>
+          </div>
+          <p id="connection-help" class="connection-help"></p>
+        </div>
+      </details>
+      </div>
+      <p class="subtitle">Trakt buzz × IMDb/RT quality × TMDB fit — with disagreement penalties</p>
+    </div>
+    <div class="top-actions">
+      <button id="btn-refresh" class="btn primary" type="button">Refresh now</button>
+      <button id="btn-notify" class="btn ghost" type="button">Enable alerts</button>
+      <button id="btn-settings" class="btn ghost" type="button">Settings</button>
+    </div>
+  </header>
+
+  <div id="alert-banner" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+  <section class="filters">
+    <label>Provider
+      <select id="f-provider">
+        <option value="">All</option>
+        <option>Apple TV</option>
+        <option>Netflix</option>
+        <option>HBO Max</option>
+        <option>Hulu</option>
+        <option>Prime Video</option>
+        <option>Disney Plus</option>
+        <option>Paramount Plus</option>
+        <option>Peacock</option>
+        <option>Starz</option>
+        <option>AMC+</option>
+        <option>MGM+</option>
+        <option>BritBox</option>
+        <option>Showtime</option>
+      </select>
+    </label>
+    <label>Genre
+      <select id="f-genre">
+        <option value="">All</option>
+        <optgroup label="TMDB genres">
+          <option>Thriller</option>
+          <option>Sci-Fi & Fantasy</option>
+          <option>Mystery</option>
+          <option>Drama</option>
+          <option>Action & Adventure</option>
+          <option>Crime</option>
+          <option>Romance</option>
+          <option>Horror</option>
+          <option>Comedy</option>
+          <option>Western</option>
+        </optgroup>
+        <optgroup label="Inferred themes*">
+          <option value="Sci-Fi">Sci-Fi*</option>
+          <option value="Fantasy">Fantasy*</option>
+          <option value="Espionage">Espionage*</option>
+          <option value="Survival">Survival*</option>
+          <option value="Post-apocalyptic">Post-apocalyptic*</option>
+          <option value="Historical / Period">Historical / Period*</option>
+          <option value="Samurai">Samurai*</option>
+          <option value="Political">Political*</option>
+          <option value="Psychological">Psychological*</option>
+          <option value="Medical">Medical*</option>
+          <option value="Gangster">Gangster*</option>
+          <option value="Dark Comedy">Dark Comedy*</option>
+          <option value="Action">Action*</option>
+          <option value="Family">Family*</option>
+          <option value="Foreign">Foreign language*</option>
+        </optgroup>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="f-complete" /> Fully released seasons</label>
+    <label class="check"><input type="checkbox" id="f-hide-watched" checked /> Hide watched / skipped</label>
+    <label>Sort by
+      <select id="f-sort">
+        <option value="rank">Rank / score</option>
+        <option value="released">Date released (newest)</option>
+        <option value="lastAired">Last aired (newest)</option>
+        <option value="imdb">IMDb rating</option>
+        <option value="tmdb">TMDB rating</option>
+        <option value="name">Name A–Z</option>
+        <option value="confidence">Confidence</option>
+        <option value="rt">RT score</option>
+      </select>
+    </label>
+    <label>Show top
+      <select id="f-limit">
+        <option value="25">Top 25</option>
+        <option value="50" selected>Top 50</option>
+        <option value="100">Top 100</option>
+        <option value="all">All</option>
+      </select>
+    </label>
+    <label class="search-field">Title search
+      <span class="search-wrap">
+        <input type="search" id="f-search" placeholder="Search titles…" autocomplete="off" spellcheck="false" />
+        <button type="button" id="f-search-clear" class="search-clear" hidden aria-label="Clear search">×</button>
+      </span>
+    </label>
+  </section>
+
+  <div class="dashboard-layout">
+    <section class="ranked-column" aria-label="Ranked shows">
+      <p id="results-count" class="results-count" aria-live="polite"></p>
+      <main id="show-list" class="show-list" aria-live="polite"></main>
+    </section>
+
+    <aside class="watch-sidebar" aria-label="Your watchlists">
+      <details id="subs-panel" open>
+        <summary>
+          <span>Subscriptions</span>
+          <span id="subs-count" class="watch-sidebar-count">0</span>
+        </summary>
+        <div id="subs-content" class="watch-sidebar-content subs-content" aria-live="polite">
+          <p class="watch-sidebar-empty">Add the services you pay for.</p>
+        </div>
+      </details>
+      <details id="watch-sidebar-panel" open>
+        <summary>
+          <span>Your watchlists</span>
+          <span id="watch-sidebar-count" class="watch-sidebar-count">0</span>
+        </summary>
+        <div id="watch-sidebar-content" class="watch-sidebar-content" aria-live="polite">
+          <p class="watch-sidebar-empty">Mark a show to keep it handy here.</p>
+        </div>
+      </details>
+      <details id="watched-history-panel">
+        <summary>
+          <span>Watched history</span>
+          <span id="watched-history-count" class="watch-sidebar-count">0</span>
+        </summary>
+        <div id="watched-history-content" class="watch-sidebar-content" aria-live="polite">
+          <p class="watch-sidebar-empty">No watched shows yet.</p>
+        </div>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.
+      IMDb ratings from the official non-commercial datasets.
+      Local-only tool — not part of the TravelByVibe production deploy.</p>
+  </footer>
+
+  <dialog id="settings-dialog">
+    <form method="dialog" id="settings-form" class="settings-form">
+      <h2>Ranking settings</h2>
+      <label class="check"><input type="checkbox" id="s-exclude-animation" /> Exclude animation</label>
+      <label class="check"><input type="checkbox" id="s-exclude-procedurals" /> Exclude procedurals entirely</label>
+      <label>Procedural penalty when not excluded — share of score removed (0–0.7)
+        <input type="number" id="s-procedural" min="0" max="0.7" step="0.05" />
+      </label>
+      <label class="check"><input type="checkbox" id="s-exclude-foreign" /> Exclude foreign-language shows entirely</label>
+      <label>Foreign-language penalty when not excluded — share of score removed (0–0.7)
+        <input type="number" id="s-foreign" min="0" max="0.7" step="0.05" />
+      </label>
+      <label>Count a show as new for this many years
+        <input type="number" id="s-recent-years" min="1" max="5" step="1" />
+      </label>
+      <label>Old-show penalty per year off the air (0–0.5)
+        <input type="number" id="s-old-penalty" min="0" max="0.5" step="0.01" />
+      </label>
+      <label>Hide shows off the air for more than N years (0 = never hide)
+        <input type="number" id="s-hide-idle" min="0" max="20" step="1" />
+      </label>
+      <label>Quality floor — dampen shows below this IMDb/TMDB rating (0 = off)
+        <input type="number" id="s-quality-floor" min="0" max="9" step="0.1" />
+      </label>
+      <label>Hide shows with IMDb below this rating (0 = off)
+        <input type="number" id="s-min-imdb" min="0" max="9" step="0.1" />
+      </label>
+      <label>Min confidence — hide shows below this evidence level (0–1)
+        <input type="number" id="f-confidence" min="0" max="1" step="0.05" value="0" />
+      </label>
+      <label>Alert score threshold
+        <input type="number" id="s-alert-threshold" min="40" max="95" step="1" />
+      </label>
+      <label>Learned taste influence (0–0.3; 0 disables)
+        <input type="number" id="s-taste-weight" min="0" max="0.3" step="0.01" />
+      </label>
+      <fieldset id="taste-panel" class="taste-panel">
+        <legend>
+          Your learned taste
+          <span id="taste-confidence" class="mode-badge">0%</span>
+        </legend>
+        <p id="taste-summary" class="taste-summary">Mark shows to start learning.</p>
+        <div id="taste-signals" class="taste-signals"></div>
+        <p id="taste-meta" class="taste-meta"></p>
+        <button id="taste-reset" class="btn small ghost" type="button">Reset learned profile</button>
+      </fieldset>
+      <label>Always include (one show per line; optional TMDB ID before “|”)
+        <textarea id="s-favorites" rows="4" placeholder="93740 | Foundation"></textarea>
+      </label>
+      <small>These shows are fetched on every live refresh even when they are absent from trending feeds, and bypass the age / procedural / confidence filters.</small>
+      <label>Bulk add by title (one per line — fuzzy-matched on TMDB)
+        <textarea id="s-bulk-add" rows="3" placeholder="Silo&#10;The Agency&#10;Slow Horses"></textarea>
+      </label>
+      <div class="dialog-actions" style="margin-top:0">
+        <button type="button" class="btn ghost" id="s-bulk-resolve">Resolve &amp; add to list</button>
+        <span id="s-bulk-status" class="subtitle"></span>
+      </div>
+      <fieldset>
+        <legend>Genre &amp; theme boosts</legend>
+        <small>Preference points when this genre or inferred theme matches (0–30). 0 disables. Strong defaults are ~18, milder ones ~6–8. Quality safeguards still apply.</small>
+        <div id="s-genre-boosts" class="genre-boost-grid"></div>
+        <button type="button" class="btn small ghost" id="s-genre-boosts-reset">Reset genre boosts</button>
+      </fieldset>
+      <fieldset>
+        <legend>Weights (relative)</legend>
+        <label>Trakt <input type="number" id="s-w-trakt" min="0" max="1" step="0.01" /></label>
+        <label>Quality <input type="number" id="s-w-quality" min="0" max="1" step="0.01" /></label>
+        <label>Consensus <input type="number" id="s-w-consensus" min="0" max="1" step="0.01" /></label>
+        <label>Preference <input type="number" id="s-w-preference" min="0" max="1" step="0.01" /></label>
+        <label>Completion <input type="number" id="s-w-completion" min="0" max="1" step="0.01" /></label>
+        <label>New-show boost <input type="number" id="s-w-freshness" min="0" max="1" step="0.01" /></label>
+      </fieldset>
+      <div class="dialog-actions">
+        <button type="submit" class="btn primary" value="save">Save</button>
+        <button type="button" class="btn ghost" id="s-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js?v=last-aired-sort-2"></script>
+</body>
+</html>
