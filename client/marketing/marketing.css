@@ -998,12 +998,34 @@ li { margin-bottom: 0.35rem; }
 }
 .ranked-item {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(140px, 200px) 1fr;
   gap: 14px 16px;
   padding: 18px 18px 16px;
   border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--surface);
+  align-items: start;
+}
+.ranked-photo {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  line-height: 0;
+  text-decoration: none;
+}
+.ranked-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.15s ease;
+}
+.ranked-photo:hover img { opacity: 0.9; }
+@media (min-width: 720px) {
+  .ranked-item { grid-template-columns: auto 220px 1fr; }
 }
 .ranked-badge {
   width: 42px;
@@ -1061,8 +1083,11 @@ li { margin-bottom: 0.35rem; }
 .ranked-actions { margin: 0; }
 @media (max-width: 560px) {
   .ranked-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto 1fr;
     gap: 10px;
+  }
+  .ranked-photo {
+    grid-column: 1 / -1;
   }
   .ranked-badge { width: 36px; height: 36px; font-size: 1.15rem; }
   .ranked-name { font-size: 1.28rem; }
