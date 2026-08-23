@@ -63,4 +63,10 @@ assert.ok(injected.indexOf("tb-ad--incontent") < injected.indexOf("<footer"));
 const disabled = homeAdBannerHtml({ ...filledEnv, ADSENSE_ADS_ENABLED: "0" });
 assert.strictEqual(disabled, "");
 
+const { adsenseStatus } = require("./adsense-html");
+const st = adsenseStatus(filledEnv);
+assert.strictEqual(st.units_enabled, true);
+assert.strictEqual(st.slots.home, true);
+assert.strictEqual(adsenseStatus(emptyEnv).units_enabled, false);
+
 console.log("adsense-html ok");

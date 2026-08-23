@@ -68,3 +68,14 @@ services:
         value: "25"
       - key: VSEARCH_GZIP
         value: "1"
+      # AdSense units — set slot IDs in Render dashboard after Google site approval
+      - key: ADSENSE_CLIENT
+        value: ca-pub-1676426360650922
+      - key: ADSENSE_SLOT_HOME
+        sync: false
+      - key: ADSENSE_SLOT_MARKETING
+        sync: false
+      - key: ADSENSE_SLOT_HOTEL
+        sync: false
+      - key: ADSENSE_ADS_ENABLED
+        value: "1"

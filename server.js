@@ -15,6 +15,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const { sortHotelsByServerVibe, deprioritizeStubHotels } = require("./lib/v2-server-rank");
 const {
   adsenseClientId,
+  adsenseStatus,
   adsenseHeadInjectHtml,
   injectAdsenseHead,
   homeAdBannerHtml,
@@ -583,6 +584,12 @@ function serveAdsTxt(_req, res) {
 }
 app.get("/ads.txt", serveAdsTxt);
 app.head("/ads.txt", serveAdsTxt);
+
+/** AdSense unit readiness (booleans only — no slot IDs). */
+app.get("/api/adsense-status", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ ok: true, ...adsenseStatus() });
+});
 
 function serveIndexNowKey(_req, res) {
   res.setHeader("Content-Type", "text/plain; charset=utf-8");

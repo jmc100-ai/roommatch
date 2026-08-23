@@ -40,9 +40,10 @@ Redeploy / restart after env changes. Units appear only when at least one slot i
 - [x] Hotel `/stays/` landings (hotel or marketing slot)
 - [x] Privacy copy — AdSense / advertising cookies (`/privacy` + in-app)
 - [x] Smoke test: `npm run test:adsense` (proves units empty without slots; fill when slots set)
+- [x] `GET /api/adsense-status` — boolean readiness (no slot secrets)
 - [ ] AdSense dashboard: site status **Ready**
 - [ ] Create 3 ad units + set Render slot env vars + restart
-- [ ] Spot-check live home / marketing / `/stays/` for `data-ad-slot`
+- [ ] Spot-check live: `/api/adsense-status` shows slots true; pages include `data-ad-slot`
 - [ ] Spot-check EEA CMP (Google consent) if enabled
 
 ## Spot-check URLs (after slots are set)

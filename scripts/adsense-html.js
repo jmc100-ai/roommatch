@@ -22,6 +22,19 @@ function adsenseUnitsEnabled(env = process.env) {
   );
 }
 
+/** Public readiness snapshot — booleans only (no slot IDs). */
+function adsenseStatus(env = process.env) {
+  return {
+    client_configured: /^ca-pub-\d+$/.test(adsenseClientId(env)),
+    units_enabled: adsenseUnitsEnabled(env),
+    slots: {
+      home: !!adsenseSlotId("ADSENSE_SLOT_HOME", env),
+      marketing: !!adsenseSlotId("ADSENSE_SLOT_MARKETING", env),
+      hotel: !!adsenseSlotId("ADSENSE_SLOT_HOTEL", env),
+    },
+  };
+}
+
 function adsenseHeadInjectHtml(env = process.env) {
   const client = adsenseClientId(env).replace(/[\\"']/g, "");
   if (!client || !/^ca-pub-\d+$/.test(client)) return "";
@@ -86,6 +99,7 @@ module.exports = {
   adsenseClientId,
   adsenseSlotId,
   adsenseUnitsEnabled,
+  adsenseStatus,
   adsenseHeadInjectHtml,
   injectAdsenseHead,
   adsenseUnitBlock,
