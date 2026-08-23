@@ -17,7 +17,13 @@
 
 ## Render env (after AdSense site = Ready)
 
-In AdSense, create three **Display** units (suggested names: `home_bottom_banner`, `marketing_incontent`, `hotel_landing_incontent`). Copy each **slot ID** (digits only), then set on Render service `roommatch`:
+In AdSense, create three **Display** units (suggested names: `home_bottom_banner`, `marketing_incontent`, `hotel_landing_incontent`). Copy each **slot ID** (digits only), then either paste them to the agent or run:
+
+```bash
+npm run adsense:slots -- --home=111 --marketing=222 --hotel=333
+```
+
+Set the printed values on Render service `roommatch` (or ask the agent to apply them):
 
 ```
 ADSENSE_CLIENT=ca-pub-1676426360650922
@@ -29,7 +35,7 @@ ADSENSE_ADS_ENABLED=1
 
 Optional kill switch: `ADSENSE_ADS_ENABLED=0` (keeps slot IDs, hides units).
 
-Redeploy / restart after env changes. Units appear only when at least one slot is set and not disabled.
+Redeploy / restart after env changes. Confirm with `GET /api/adsense-status` (`units_enabled: true`). Units appear only when at least one slot is set and not disabled.
 
 ## Checklist
 
