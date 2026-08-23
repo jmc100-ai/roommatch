@@ -13,6 +13,13 @@ const fs      = require("fs");
 // often start Node from another folder, which breaks local env on localhost.
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 const { sortHotelsByServerVibe, deprioritizeStubHotels } = require("./lib/v2-server-rank");
+const {
+  adsenseClientId,
+  adsenseHeadInjectHtml,
+  injectAdsenseHead,
+  homeAdBannerHtml,
+  injectMarketingAdModule,
+} = require("./scripts/adsense-html");
 
 // ── Sentry (server) ───────────────────────────────────────────────────────────
 // Init must happen before other requires that throw, so errors during boot are
@@ -1818,82 +1825,6 @@ function serveAppHtml(res) {
   setIndexableRobotsHeaders(res);
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   return res.send(html);
-}
-
-/** Google AdSense loader — site connection / future ad units (client id is public).
- *  After approval: home banner + marketing + hotel landing/stay modules — see docs/adsense-rollout.md
- */
-function adsenseClientId() {
-  return String(process.env.ADSENSE_CLIENT || "ca-pub-1676426360650922").trim();
-}
-
-function adsenseSlotId(envKey) {
-  return String(process.env[envKey] || "").trim();
-}
-
-/** True when we should render filled ad units (slot IDs set after AdSense approval). */
-function adsenseUnitsEnabled() {
-  const v = String(process.env.ADSENSE_ADS_ENABLED || "").trim().toLowerCase();
-  if (v === "0" || v === "false" || v === "no") return false;
-  // Default on when any slot is configured; off until then (safe pre-approval).
-  return !!(adsenseSlotId("ADSENSE_SLOT_HOME") || adsenseSlotId("ADSENSE_SLOT_MARKETING") || adsenseSlotId("ADSENSE_SLOT_HOTEL"));
-}
-
-function adsenseHeadInjectHtml() {
-  const client = adsenseClientId().replace(/[\\"']/g, "");
-  if (!client || !/^ca-pub-\d+$/.test(client)) return "";
-  return (
-    `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" ` +
-    `crossorigin="anonymous"></script>`
-  );
-}
-
-function injectAdsenseHead(html) {
-  const inj = adsenseHeadInjectHtml();
-  if (!inj || !html) return html;
-  if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, inj + "\n</head>");
-  return inj + html;
-}
-
-function adsenseUnitBlock({ slot, variant }) {
-  const client = adsenseClientId().replace(/[\\"']/g, "");
-  const slotSafe = String(slot || "").replace(/[^\d]/g, "");
-  if (!client || !slotSafe || !adsenseUnitsEnabled()) return "";
-  const cls = variant === "home"
-    ? "tb-ad tb-ad--home"
-    : "tb-ad tb-ad--incontent";
-  return (
-    `<aside class="${cls}" aria-label="Advertisement">` +
-    `<p class="tb-ad-label">Advertisement</p>` +
-    `<ins class="adsbygoogle" style="display:block" data-ad-client="${client}" ` +
-    `data-ad-slot="${slotSafe}" data-ad-format="auto" data-full-width-responsive="true"></ins>` +
-    `<script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>` +
-    `</aside>`
-  );
-}
-
-function homeAdBannerHtml() {
-  const slot = adsenseSlotId("ADSENSE_SLOT_HOME");
-  const unit = adsenseUnitBlock({ slot, variant: "home" });
-  if (!unit) return "";
-  return `<div id="home-ad-banner" class="home-ad-banner" hidden aria-hidden="true">${unit}</div>`;
-}
-
-/** In-content module for marketing hubs + /stays hotel landings. */
-function marketingAdModuleHtml(pathname) {
-  const isStay = /^\/stays\//i.test(String(pathname || ""));
-  const slot = isStay
-    ? (adsenseSlotId("ADSENSE_SLOT_HOTEL") || adsenseSlotId("ADSENSE_SLOT_MARKETING"))
-    : adsenseSlotId("ADSENSE_SLOT_MARKETING");
-  return adsenseUnitBlock({ slot, variant: "marketing" });
-}
-
-function injectMarketingAdModule(html, pathname) {
-  const unit = marketingAdModuleHtml(pathname);
-  if (!unit || !html) return html;
-  if (/<footer[\s>]/i.test(html)) return html.replace(/<footer[\s>]/i, unit + "\n$&");
-  if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, unit + "\n</body>");
-  return html + unit;
 }
 
 /** Inject PostHog key + one scrubbed $pageview on public HTML (marketing, legal). */

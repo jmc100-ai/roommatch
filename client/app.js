@@ -7332,7 +7332,7 @@
           <ul>
             <li><strong>Nuitée Travel Limited (LiteAPI)</strong> — hotel names, photos, rates, availability, descriptions, amenities, and guest reviews; booking checkout.</li>
             <li><strong>Google (Gemini)</strong> — neighborhood descriptions, photo analysis, and search matching.</li>
-            <li><strong>Google AdSense</strong> — display advertising on marketing and home surfaces.</li>
+            <li><strong>Google AdSense</strong> — display advertising on home, marketing guides, and hotel landing pages.</li>
             <li><strong>Geoapify</strong> — city search and geocoding.</li>
             <li><strong>MapTiler &amp; OpenStreetMap</strong> — neighborhood maps.</li>
             <li><strong>Unsplash &amp; Google Maps</strong> — neighborhood card photos (credited on each card).</li>
