@@ -9913,6 +9913,29 @@
     /* #st-hotel-detail is z-index 480 — FAB must stack above it (and the modal above both). */
     body.has-hotel-detail .beta-fab { z-index: 530; }
     body.has-hotel-detail .beta-modal { z-index: 600; }
+
+    /* ── Home AdSense bottom banner (only when slot env is set) ───────────── */
+    .home-ad-banner {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      z-index: 65;
+      background: #121216;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0));
+      box-shadow: 0 -8px 24px rgba(0,0,0,0.35);
+    }
+    .home-ad-banner[hidden] { display: none !important; }
+    .home-ad-banner .tb-ad { margin: 0 auto; max-width: 970px; }
+    .tb-ad-label {
+      margin: 0 0 4px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(232,228,220,0.4);
+      font-family: 'DM Sans', sans-serif;
+      text-align: center;
+    }
+    body.has-home-ad .beta-fab { bottom: calc(100px + env(safe-area-inset-bottom, 0)); }
+    body.has-home-ad { padding-bottom: 100px; }
     @media (max-width: 760px) {
       body.has-hotel-detail .beta-fab {
         bottom: calc(64px + env(safe-area-inset-bottom, 0));
@@ -9920,6 +9943,7 @@
     }
     @media (max-width: 600px) {
       .beta-fab { right: 12px; bottom: 12px; padding: 11px 14px; font-size: 12px; }
+      body.has-home-ad .beta-fab { bottom: calc(110px + env(safe-area-inset-bottom, 0)); }
       .beta-fab-label { display: none; }
       .beta-fab-icon { font-size: 18px; }
     }

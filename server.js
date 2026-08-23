@@ -1797,6 +1797,7 @@ function serveAppHtml(res) {
   const bb  = safe(process.env.BETA_BANNER || "");
   const pr  = (process.env.CLIENT_PARALLEL_RATES === "1" || process.env.CLIENT_PARALLEL_RATES === "true") ? "1" : "0";
   const wls = _wlSandboxFromEnv() ? "1" : "0";
+  const homeAd = homeAdBannerHtml();
   const html = _readIndexHtml()
     .replace(/__WL_BASE_URL__/g, wl)
     .replace(/__MAPTILER_KEY__/g, mt)
@@ -1807,7 +1808,8 @@ function serveAppHtml(res) {
     .replace(/__ENV__/g, env)
     .replace(/__BETA_BANNER__/g, bb)
     .replace(/__PARALLEL_RATES__/g, pr)
-    .replace(/__WL_SANDBOX__/g, wls);
+    .replace(/__WL_SANDBOX__/g, wls)
+    .replace(/__HOME_AD_BANNER__/g, homeAd);
   res.setHeader("Cache-Control", "private, no-store, must-revalidate, no-cache");
   res.setHeader("Pragma", "no-cache");
   res.setHeader("Expires", "0");
@@ -1825,6 +1827,18 @@ function adsenseClientId() {
   return String(process.env.ADSENSE_CLIENT || "ca-pub-1676426360650922").trim();
 }
 
+function adsenseSlotId(envKey) {
+  return String(process.env[envKey] || "").trim();
+}
+
+/** True when we should render filled ad units (slot IDs set after AdSense approval). */
+function adsenseUnitsEnabled() {
+  const v = String(process.env.ADSENSE_ADS_ENABLED || "").trim().toLowerCase();
+  if (v === "0" || v === "false" || v === "no") return false;
+  // Default on when any slot is configured; off until then (safe pre-approval).
+  return !!(adsenseSlotId("ADSENSE_SLOT_HOME") || adsenseSlotId("ADSENSE_SLOT_MARKETING") || adsenseSlotId("ADSENSE_SLOT_HOTEL"));
+}
+
 function adsenseHeadInjectHtml() {
   const client = adsenseClientId().replace(/[\\"']/g, "");
   if (!client || !/^ca-pub-\d+$/.test(client)) return "";
@@ -1839,6 +1853,47 @@ function injectAdsenseHead(html) {
   if (!inj || !html) return html;
   if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, inj + "\n</head>");
   return inj + html;
+}
+
+function adsenseUnitBlock({ slot, variant }) {
+  const client = adsenseClientId().replace(/[\\"']/g, "");
+  const slotSafe = String(slot || "").replace(/[^\d]/g, "");
+  if (!client || !slotSafe || !adsenseUnitsEnabled()) return "";
+  const cls = variant === "home"
+    ? "tb-ad tb-ad--home"
+    : "tb-ad tb-ad--incontent";
+  return (
+    `<aside class="${cls}" aria-label="Advertisement">` +
+    `<p class="tb-ad-label">Advertisement</p>` +
+    `<ins class="adsbygoogle" style="display:block" data-ad-client="${client}" ` +
+    `data-ad-slot="${slotSafe}" data-ad-format="auto" data-full-width-responsive="true"></ins>` +
+    `<script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>` +
+    `</aside>`
+  );
+}
+
+function homeAdBannerHtml() {
+  const slot = adsenseSlotId("ADSENSE_SLOT_HOME");
+  const unit = adsenseUnitBlock({ slot, variant: "home" });
+  if (!unit) return "";
+  return `<div id="home-ad-banner" class="home-ad-banner" hidden aria-hidden="true">${unit}</div>`;
+}
+
+/** In-content module for marketing hubs + /stays hotel landings. */
+function marketingAdModuleHtml(pathname) {
+  const isStay = /^\/stays\//i.test(String(pathname || ""));
+  const slot = isStay
+    ? (adsenseSlotId("ADSENSE_SLOT_HOTEL") || adsenseSlotId("ADSENSE_SLOT_MARKETING"))
+    : adsenseSlotId("ADSENSE_SLOT_MARKETING");
+  return adsenseUnitBlock({ slot, variant: "marketing" });
+}
+
+function injectMarketingAdModule(html, pathname) {
+  const unit = marketingAdModuleHtml(pathname);
+  if (!unit || !html) return html;
+  if (/<footer[\s>]/i.test(html)) return html.replace(/<footer[\s>]/i, unit + "\n$&");
+  if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, unit + "\n</body>");
+  return html + unit;
 }
 
 /** Inject PostHog key + one scrubbed $pageview on public HTML (marketing, legal). */
@@ -1878,6 +1933,7 @@ function serveMarketingHtml(req, res, filename) {
     let html = fs.readFileSync(fp, "utf8");
     html = html.replace(/__ORIGIN__/g, SITE_PUBLIC_ORIGIN);
     html = injectAdsenseHead(html);
+    html = injectMarketingAdModule(html, req.path || "");
     html = injectPosthogPageview(html);
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=120, s-maxage=600");
@@ -1966,6 +2022,7 @@ app.get("/privacy", (_req, res) => {
       <li><strong>Basic connection info</strong> — like IP address and browser type, to keep the service secure and reliable.</li>
       <li><strong>A simple “you’re signed in” cookie</strong> — only when we use a beta code on the site. It just remembers that you entered the code; it is not used to track you around the web.</li>
       <li><strong>Anonymous product stats</strong> — for example that a search ran or a page opened. We never attach your exact search words to those stats.</li>
+      <li><strong>Advertising</strong> — we use <strong>Google AdSense</strong> to show ads on some pages (home, marketing guides, and hotel landing pages). Google and its partners may use cookies or similar tech to show ads, including personalized ads where allowed. In the EEA, UK, and Switzerland we use Google’s consent message so you can consent, refuse, or manage options. See <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">Google’s advertising policies</a>.</li>
       <li><strong>Crash and error reports</strong> — so we can fix bugs. We strip sensitive bits from those reports where we can.</li>
       <li><strong>Feedback you choose to send</strong> — your message, optional email, the page you were on, and a summary of what you were searching (not a full transcript).</li>
     </ul>
@@ -1973,12 +2030,13 @@ app.get("/privacy", (_req, res) => {
     <ul>
       <li><strong>Nuitée Travel Limited (LiteAPI)</strong> — hotel names, photos, rates, availability, descriptions, amenities, and guest reviews; booking checkout.</li>
       <li><strong>Google (Gemini)</strong> — neighborhood descriptions, photo analysis, and search matching.</li>
+      <li><strong>Google AdSense</strong> — display advertising on home, marketing guides, and hotel landing pages.</li>
       <li><strong>Geoapify</strong> — city search and geocoding.</li>
       <li><strong>MapTiler &amp; OpenStreetMap</strong> — neighborhood maps.</li>
       <li><strong>Unsplash &amp; Google Maps</strong> — neighborhood card photos (credited on each card).</li>
     </ul>
     <h2>Who helps us run the site</h2>
-    <p>We also use trusted vendors for hosting, email, anonymous usage analytics, and error reporting — each has its own privacy policy.</p>
+    <p>We also use trusted vendors for hosting, email, anonymous usage analytics, error reporting, and advertising (Google AdSense) — each has its own privacy policy.</p>
     <h2>Your choices</h2>
     <p>During beta we may adjust how long we keep certain data. To ask a question or request deletion, email <a href="mailto:beta@travelbyvibe.com">beta@travelbyvibe.com</a> — we are a small team and will reply as soon as we can.</p>`;
   res.setHeader("Content-Type", "text/html; charset=utf-8");

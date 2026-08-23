@@ -284,9 +284,24 @@
 
   function isHomeCityStepActive() {
     if (document.body.classList.contains('has-results')) return false;
+    if (document.body.classList.contains('has-hotel-detail')) return false;
     const df = document.getElementById('discovery-flow');
     return !!(df && df.getAttribute('data-active-step') === 'city');
   }
+
+  /** Show fixed home AdSense banner only on city/home step (when slot is injected). */
+  function syncHomeAdBanner() {
+    const el = document.getElementById('home-ad-banner');
+    if (!el) {
+      document.body.classList.remove('has-home-ad');
+      return;
+    }
+    const show = isHomeCityStepActive();
+    el.hidden = !show;
+    el.setAttribute('aria-hidden', show ? 'false' : 'true');
+    document.body.classList.toggle('has-home-ad', show);
+  }
+  window._tbSyncHomeAdBanner = syncHomeAdBanner;
 
   /** Home city submit (Go or Enter on step 1) — log raw text before launch-city gate. */
   function notifyHomeGoActivity(rawName) {
@@ -1416,6 +1431,7 @@
     }
     if (id === 'city') syncCityStepGroupPickersUi();
     window.scrollTo({ top:0, behavior:'smooth' });
+    try { syncHomeAdBanner(); } catch (_) {}
   }
 
   function goToStep(id) {
@@ -6896,6 +6912,7 @@
     document.getElementById('discovery-flow').style.display = 'none';
     document.getElementById('st-results').style.display = 'block';
     document.body.classList.add('has-results');
+    try { syncHomeAdBanner(); } catch (_) {}
     const st = document.getElementById('st-results');
     if (st) st.classList.add('results-pending');
     const slo = document.getElementById('searchLoadingOverlay');
@@ -7309,17 +7326,19 @@
             <li><strong>Basic technical info</strong> — such as IP address and browser type, to keep the service secure and reliable.</li>
             <li><strong>A sign-in cookie</strong> — only during closed beta, so you do not re-enter your invite code every visit.</li>
             <li><strong>Anonymous usage and crash reports</strong> — to fix bugs and improve the product. We do not send your exact search words in those analytics.</li>
+            <li><strong>Advertising (Google AdSense)</strong> — ads on some pages; Google may use cookies for ads where allowed. EEA/UK/CH visitors get Google’s consent choices.</li>
           </ul>
           <h2>Partners &amp; data sources</h2>
           <ul>
             <li><strong>Nuitée Travel Limited (LiteAPI)</strong> — hotel names, photos, rates, availability, descriptions, amenities, and guest reviews; booking checkout.</li>
             <li><strong>Google (Gemini)</strong> — neighborhood descriptions, photo analysis, and search matching.</li>
+            <li><strong>Google AdSense</strong> — display advertising on marketing and home surfaces.</li>
             <li><strong>Geoapify</strong> — city search and geocoding.</li>
             <li><strong>MapTiler &amp; OpenStreetMap</strong> — neighborhood maps.</li>
             <li><strong>Unsplash &amp; Google Maps</strong> — neighborhood card photos (credited on each card).</li>
           </ul>
           <h2>Who helps us run the site</h2>
-          <p>We also use trusted vendors for hosting, email, anonymous usage analytics, and error reporting — each has its own privacy policy.</p>
+          <p>We also use trusted vendors for hosting, email, anonymous usage analytics, error reporting, and advertising — each has its own privacy policy.</p>
           <h2>Your choices</h2>
           <p>Email <a href="mailto:beta@travelbyvibe.com">beta@travelbyvibe.com</a> to ask a question or request deletion. We are a small team and will respond as soon as we can.</p>
           ${commonFoot}`,
@@ -11858,6 +11877,7 @@
     root.style.display = 'block';
     document.body.classList.add('has-hotel-detail');
     document.body.style.overflow = ''; // ensure not stuck locked from any prior modal
+    try { syncHomeAdBanner(); } catch (_) {}
 
     // Render skeleton while we fetch.
     clearHotelDetailMobileCta();
@@ -12002,6 +12022,7 @@
       } catch (_) {}
     }
     try { capturePageview(); } catch (_) {}
+    try { syncHomeAdBanner(); } catch (_) {}
   }
 
   // Browser back/forward handler.
@@ -15002,4 +15023,5 @@
     // True pageview (scrubbed URL). Hotel deep-links also call capturePageview
     // inside openHotelDetailPage; consecutive same-path is deduped.
     capturePageview();
+    try { syncHomeAdBanner(); } catch (_) {}
   });

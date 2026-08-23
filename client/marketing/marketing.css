@@ -1209,3 +1209,34 @@ li { margin-bottom: 0.35rem; }
   background: rgba(201, 169, 110, 0.08);
 }
 .verdict-box p { margin: 0; }
+
+/* ── AdSense in-content module (marketing + /stays hotel landings) ─────────── */
+.tb-ad--incontent {
+  margin: 2.5rem auto;
+  max-width: 728px;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.tb-ad--incontent .tb-ad-label {
+  margin: 0 0 8px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(232, 228, 220, 0.45);
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+}
+.tb-ad--incontent .adsbygoogle {
+  min-height: 90px;
+}
+@media (max-width: 760px) {
+  .tb-ad--incontent {
+    margin: 2rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
