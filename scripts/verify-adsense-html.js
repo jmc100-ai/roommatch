@@ -68,5 +68,7 @@ const st = adsenseStatus(filledEnv);
 assert.strictEqual(st.units_enabled, true);
 assert.strictEqual(st.slots.home, true);
 assert.strictEqual(adsenseStatus(emptyEnv).units_enabled, false);
+assert.ok(adsenseStatus(emptyEnv).next_step, "empty env should include next_step guidance");
+assert.strictEqual(adsenseStatus(filledEnv).next_step, null);
 
 console.log("adsense-html ok");

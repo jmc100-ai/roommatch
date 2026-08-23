@@ -25,14 +25,22 @@ function adsenseUnitsEnabled(env = process.env) {
 
 /** Public readiness snapshot — booleans only (no slot IDs). */
 function adsenseStatus(env = process.env) {
+  const units_enabled = adsenseUnitsEnabled(env);
+  const slots = {
+    home: !!adsenseSlotId("ADSENSE_SLOT_HOME", env),
+    marketing: !!adsenseSlotId("ADSENSE_SLOT_MARKETING", env),
+    hotel: !!adsenseSlotId("ADSENSE_SLOT_HOTEL", env),
+  };
+  let next_step = null;
+  if (!units_enabled) {
+    next_step =
+      "Create 3 Display ad units in AdSense (home, marketing, hotel), then set ADSENSE_SLOT_HOME / _MARKETING / _HOTEL on Render and restart.";
+  }
   return {
     client_configured: /^ca-pub-\d+$/.test(adsenseClientId(env)),
-    units_enabled: adsenseUnitsEnabled(env),
-    slots: {
-      home: !!adsenseSlotId("ADSENSE_SLOT_HOME", env),
-      marketing: !!adsenseSlotId("ADSENSE_SLOT_MARKETING", env),
-      hotel: !!adsenseSlotId("ADSENSE_SLOT_HOTEL", env),
-    },
+    units_enabled,
+    slots,
+    next_step,
   };
 }
 
