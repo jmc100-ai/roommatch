@@ -34,7 +34,7 @@ function adsenseStatus(env = process.env) {
   let next_step = null;
   if (!units_enabled) {
     next_step =
-      "Create 3 Display ad units in AdSense (home, marketing, hotel), then set ADSENSE_SLOT_HOME / _MARKETING / _HOTEL on Render and restart.";
+      "Create at least 1 Display ad unit in AdSense, set ADSENSE_SLOT_MARKETING (covers home + marketing + /stays/), optional ADSENSE_SLOT_HOME / _HOTEL, then restart Render.";
   }
   return {
     client_configured: /^ca-pub-\d+$/.test(adsenseClientId(env)),
@@ -78,8 +78,20 @@ function adsenseUnitBlock({ slot, variant, deferPush = false }, env = process.en
   );
 }
 
+/** Prefer surface-specific slot; fall back so one unit can cover all placements. */
+function resolveAdSlot(preferredKeys, env = process.env) {
+  for (const key of preferredKeys) {
+    const id = adsenseSlotId(key, env);
+    if (id) return id;
+  }
+  return "";
+}
+
 function homeAdBannerHtml(env = process.env) {
-  const slot = adsenseSlotId("ADSENSE_SLOT_HOME", env);
+  const slot = resolveAdSlot(
+    ["ADSENSE_SLOT_HOME", "ADSENSE_SLOT_MARKETING", "ADSENSE_SLOT_HOTEL"],
+    env
+  );
   // Defer adsbygoogle.push until the client shows the banner (city step).
   // Pushing while hidden often leaves an empty slot.
   const unit = adsenseUnitBlock({ slot, variant: "home", deferPush: true }, env);
@@ -91,8 +103,14 @@ function homeAdBannerHtml(env = process.env) {
 function marketingAdModuleHtml(pathname, env = process.env) {
   const isStay = /^\/stays\//i.test(String(pathname || ""));
   const slot = isStay
-    ? adsenseSlotId("ADSENSE_SLOT_HOTEL", env) || adsenseSlotId("ADSENSE_SLOT_MARKETING", env)
-    : adsenseSlotId("ADSENSE_SLOT_MARKETING", env);
+    ? resolveAdSlot(
+        ["ADSENSE_SLOT_HOTEL", "ADSENSE_SLOT_MARKETING", "ADSENSE_SLOT_HOME"],
+        env
+      )
+    : resolveAdSlot(
+        ["ADSENSE_SLOT_MARKETING", "ADSENSE_SLOT_HOME", "ADSENSE_SLOT_HOTEL"],
+        env
+      );
   return adsenseUnitBlock({ slot, variant: "marketing" }, env);
 }
 

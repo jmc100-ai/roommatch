@@ -57,6 +57,21 @@ const stayFallback = marketingAdModuleHtml("/stays/x", {
 });
 assert.ok(stayFallback.includes('data-ad-slot="2222222222"'), "stay falls back to marketing slot");
 
+const oneSlot = {
+  ADSENSE_CLIENT: PUB,
+  ADSENSE_SLOT_MARKETING: "2222222222",
+  ADSENSE_ADS_ENABLED: "1",
+};
+assert.ok(homeAdBannerHtml(oneSlot).includes('data-ad-slot="2222222222"'), "home falls back to marketing");
+assert.ok(
+  marketingAdModuleHtml("/mexico-city-hotels", oneSlot).includes('data-ad-slot="2222222222"'),
+  "marketing uses sole slot"
+);
+assert.ok(
+  marketingAdModuleHtml("/stays/x", oneSlot).includes('data-ad-slot="2222222222"'),
+  "stay falls back to sole marketing slot"
+);
+
 const page = "<html><body><main>hi</main><footer>f</footer></body></html>";
 const injected = injectMarketingAdModule(page, "/mexico-city-hotels", filledEnv);
 assert.ok(injected.indexOf("tb-ad--incontent") < injected.indexOf("<footer"));

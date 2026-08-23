@@ -6,9 +6,11 @@
 
 | Surface | Where | Slot env | Notes |
 |---------|-------|----------|-------|
-| **Home (`/`)** | Fixed bottom banner on city step only | `ADSENSE_SLOT_HOME` | Hidden on Boop, results, hotel detail (`syncHomeAdBanner`) |
-| **Marketing SEO** | In-content module before `<footer>` | `ADSENSE_SLOT_MARKETING` | All pages via `serveMarketingHtml` → `injectMarketingAdModule` |
-| **Hotel stay landings** (`/stays/…`) | Same module; hotel slot preferred | `ADSENSE_SLOT_HOTEL` (falls back to marketing) | Same marketing HTML pipeline |
+| **Home (`/`)** | Fixed bottom banner on city step only | `ADSENSE_SLOT_HOME` → marketing → hotel | Hidden on Boop, results, hotel detail (`syncHomeAdBanner`) |
+| **Marketing SEO** | In-content module before `<footer>` | `ADSENSE_SLOT_MARKETING` → home → hotel | All pages via `serveMarketingHtml` → `injectMarketingAdModule` |
+| **Hotel stay landings** (`/stays/…`) | Same module | `ADSENSE_SLOT_HOTEL` → marketing → home | Same marketing HTML pipeline |
+
+**v1 shortcut:** one Display unit + `ADSENSE_SLOT_MARKETING=<id>` covers all three surfaces.
 
 ## Skip for v1
 
@@ -19,19 +21,21 @@
 
 You can **create Display ad units in AdSense before the site shows Ready**. Ads won’t fill until Google approves, but we can wire slot IDs now so fills start automatically.
 
-Suggested unit names: `home_bottom_banner`, `marketing_incontent`, `hotel_landing_incontent`. Copy each **slot ID** (digits only), then either paste them to the agent or run:
+Minimum: create **one** Responsive Display unit (e.g. `travelbyvibe_incontent`), paste its slot ID as `ADSENSE_SLOT_MARKETING`. Optional later: separate `ADSENSE_SLOT_HOME` / `ADSENSE_SLOT_HOTEL`.
 
 ```bash
-npm run adsense:slots -- --home=111 --marketing=222 --hotel=333
+npm run adsense:slots -- --marketing=222
+# or all three: --home=111 --marketing=222 --hotel=333
 ```
 
-Set the printed values on Render service `roommatch`:
+Set on Render service `roommatch`:
 
 ```
 ADSENSE_CLIENT=ca-pub-1676426360650922
-ADSENSE_SLOT_HOME=<slot id>
 ADSENSE_SLOT_MARKETING=<slot id>
-ADSENSE_SLOT_HOTEL=<slot id>
+# optional:
+# ADSENSE_SLOT_HOME=<slot id>
+# ADSENSE_SLOT_HOTEL=<slot id>
 ADSENSE_ADS_ENABLED=1
 ```
 
@@ -51,7 +55,7 @@ Redeploy / restart after env changes. Confirm with `GET /api/adsense-status` (`u
 - [x] E2E with fake slots: `npm run test:adsense-e2e` (home + marketing + `/stays/` inject)
 - [x] `GET /api/adsense-status` — boolean readiness (no slot secrets)
 - [ ] AdSense dashboard: site **Ready** *(or create units now and wire slots early)*
-- [ ] Create 3 ad units + set Render slot env vars + restart
+- [ ] Create ≥1 Display unit + set `ADSENSE_SLOT_MARKETING` (or all three slots) on Render + restart
 - [ ] Spot-check live: `/api/adsense-status` slots true; pages include `data-ad-slot`
 - [ ] Spot-check EEA CMP (Google consent) if enabled
 
