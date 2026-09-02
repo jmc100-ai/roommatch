@@ -570,6 +570,8 @@ function isBadNeighborhoodScene(entry) {
   const txt = `${entry.url || ""} ${entry.query || ""} ${entry.elementKey || ""} ${entry.neighborhoodName || ""}`.toLowerCase();
   // Hard reject transport/parking scenes that look unrelated to "walkable neighborhood vibe".
   if (/\b(parking|garage|freeway|highway|overpass|underpass|interchange|viaduct|expressway|traffic)\b/.test(txt)) return true;
+  // Reject cars / classic-auto Wikimedia misfires (e.g. "Old Chevy Bel Air" tagged as Istanbul).
+  if (/\b(chevy|chevrolet|bel[\s_-]?air|vintage\s*car|classic\s*car|automobile|parking\s*lot)\b/.test(txt)) return true;
   // Generic Flickr keyword dumps are frequently far from neighborhood intent.
   if (entry.source === "flickr" && /\bstreet,urban,architecture,neighborhood,alley\b/.test(txt)) return true;
   // Reject obvious indoor/hotel-room context in case it leaks into the pool.
