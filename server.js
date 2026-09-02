@@ -5989,6 +5989,7 @@ function resolveLaunchCityServer(name) {
   if (k === "paris") return "Paris";
   if (k === "london") return "London";
   if (k === "tokyo") return "Tokyo";
+  if (k === "istanbul" || k === "constantinople") return "Istanbul";
   return null;
 }
 

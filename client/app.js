@@ -1095,7 +1095,7 @@
   const HISTORY_LIMIT     = 6;
   /** Default city field + initial `S.city` — launch market (V2 catalog). */
   const DEFAULT_HOME_CITY = 'Mexico City';
-  const LAUNCH_CITY_ONLY_MSG = 'Only Paris, London, Tokyo, and Mexico City are available for searching right now. More cities coming soon.';
+  const LAUNCH_CITY_ONLY_MSG = 'Only Paris, London, Tokyo, Mexico City, and Istanbul are available for searching right now. More cities coming soon.';
 
   // ════════════════════════════════════════════════════════
   //  DISCOVERY FLOW — 4-step state machine
@@ -1103,7 +1103,7 @@
 
   // Hardcoded neighborhood fallback for non-indexed cities
   // Cities that are indexed in our DB (real neighborhood data available)
-  const DB_INDEXED_CITIES = ['Mexico City', 'Paris', 'London', 'Tokyo', 'Kuala Lumpur'];
+  const DB_INDEXED_CITIES = ['Mexico City', 'Paris', 'London', 'Tokyo', 'Istanbul', 'Kuala Lumpur'];
 
   // Returns true if a city has neighborhood data (DB or fallback hardcoded)
   function cityHasNeighborhoods(name) {
@@ -1124,6 +1124,14 @@
       {name:'Shibuya',   vibe_short:'Youth culture, fashion, chaos',  vibe_long:'The crossroads that launched a thousand photos. Shibuya is Tokyo\'s youth and fashion epicentre — equal parts overwhelming and exhilarating.',                 tags:['shopping','nightlife','trendy'],     hotel_count:65, bg:'linear-gradient(160deg,#180808 0%,#100606 100%)'},
       {name:'Ginza',     vibe_short:'Upscale, polished, serene',      vibe_long:'Tokyo\'s answer to the Champs-Élysées, but quieter and more considered. Flagship boutiques, department store basement food halls.',                              tags:['luxury','shopping','calm'],         hotel_count:40, bg:'linear-gradient(160deg,#12100a 0%,#0c0c08 100%)'},
       {name:'Asakusa',   vibe_short:'Old Tokyo, temples, calm',       vibe_long:'Senso-ji Temple, rickshaw rides, and the city that existed before the neon arrived. Tokyo\'s most atmospheric traditional neighborhood.',                       tags:['culture','returning','historic'],   hotel_count:35, bg:'linear-gradient(160deg,#0c1008 0%,#080c06 100%)'},
+    ],
+    'Istanbul': [
+      {name:'Karaköy Waterfront',      vibe_short:'Harbour edge, galleries, cafés', vibe_long:'Galata Bridge views, boutique hotels, and the creative strip between Karaköy and the Golden Horn.', tags:['first-timers','walkable','culture'], hotel_count:158, bg:'linear-gradient(160deg,#0e1218 0%,#080c10 100%)'},
+      {name:'Cihangir Hills',          vibe_short:'Bohemian, leafy, local',          vibe_long:'Steep streets, neighbourhood cafés, and a quieter Beyoğlu base with Bosphorus glimpses.', tags:['local-feel','returning','artsy'], hotel_count:125, bg:'linear-gradient(160deg,#12100c 0%,#0c0a08 100%)'},
+      {name:'Tophane Arts District',   vibe_short:'Design, galleries, nightlife',    vibe_long:'Contemporary art spaces and design hotels between Tophane and the waterfront.', tags:['artsy','nightlife','style'], hotel_count:113, bg:'linear-gradient(160deg,#140c10 0%,#0c080a 100%)'},
+      {name:'Beşiktaş Market Quarter', vibe_short:'Local energy, football, food',    vibe_long:'Dense market streets, ferry connections, and a lived-in European-side base.', tags:['local-feel','foodie','central'], hotel_count:92, bg:'linear-gradient(160deg,#10140c 0%,#0a0c08 100%)'},
+      {name:'Dolmabahçe Heights',      vibe_short:'Palace views, polished',          vibe_long:'Waterfront grandeur near Dolmabahçe — upscale hotels with Bosphorus frontage.', tags:['luxury','views','quiet'], hotel_count:87, bg:'linear-gradient(160deg,#101218 0%,#080a10 100%)'},
+      {name:'Arnavutköy Bosphorus',    vibe_short:'Village pace, waterfront',        vibe_long:'Wooden mansions, seafood restaurants, and a slower Bosphorus village feel.', tags:['romantic','quiet','returning'], hotel_count:29, bg:'linear-gradient(160deg,#0c1410 0%,#080c0a 100%)'},
     ],
     'New York': [
       {name:'Midtown Manhattan', vibe_short:'Central, iconic, always on',  vibe_long:'The New York of the movies — Times Square, Grand Central, the Empire State Building. Everything is within 20 minutes.',                             tags:['first-timers','business','central'], hotel_count:120, bg:'linear-gradient(160deg,#0e0e18 0%,#080810 100%)'},
@@ -1595,6 +1603,7 @@
     if (k === 'paris') return 'Paris';
     if (k === 'london') return 'London';
     if (k === 'tokyo') return 'Tokyo';
+    if (k === 'istanbul' || k === 'constantinople') return 'Istanbul';
     return null;
   }
 
@@ -14175,6 +14184,7 @@
     {name:'London',        flag:'🇬🇧'},
     {name:'Tokyo',         flag:'🇯🇵'},
     {name:'Mexico City',   flag:'🇲🇽'},
+    {name:'Istanbul',      flag:'🇹🇷'},
     {name:'New York',      flag:'🇺🇸'},
     {name:'Dubai',         flag:'🇦🇪'},
     {name:'Singapore',     flag:'🇸🇬'},
@@ -14190,10 +14200,12 @@
     { name: 'London', country: 'United Kingdom', thumb: _U('1513635269975-59663e0ac1ad', 80) },
     { name: 'Tokyo', country: 'Japan', thumb: _U('1750167541972-1950f072986d', 80) },
     { name: 'Mexico City', country: 'Mexico', thumb: _U('1584669727833-88b47506defb', 80) },
+    { name: 'Istanbul', country: 'Türkiye', thumb: _U('1524231757911-30b945341526', 80) },
   ];
   /** Slot index 1 maps to `.polaroid--2` (largest, centre frame). */
   const MX_HERO = { src: _U('1584669727833-88b47506defb', 600), alt: 'Mexico City skyline' };
   const TOKYO_HERO = { src: _U('1750167541972-1950f072986d', 600), alt: 'Shibuya Crossing, Tokyo' };
+  const ISTANBUL_HERO = { src: _U('1524231757911-30b945341526', 600), alt: 'Blue Mosque, Istanbul' };
   /** Six polaroid slots per home hero city — URLs HEAD-verified (invalid IDs 404 on Unsplash). */
   const HOME_POLAROID_SETS = {
     'mexico city': [
@@ -14235,6 +14247,14 @@
       { src: _U('1746555702225-a591a905183a'), alt: 'Tokyo Skytree' },
       { src: _U('1763775360405-9fca3c8da95d'), alt: 'Shibuya Crossing at night' },
       { src: _U('1758721378135-be02842f17c7'), alt: 'Shinjuku neon streets' },
+    ],
+    istanbul: [
+      ISTANBUL_HERO,
+      { src: _U('1527838832700-455349b9110f'), alt: 'Bosphorus waterfront' },
+      { src: _U('1539037116277-4db20889f2d4'), alt: 'Istanbul streetscape' },
+      { src: _U('1554907984-15263bfd63bd'), alt: 'Colourful city streets' },
+      { src: _U('1495474472287-4d71bcdd2085'), alt: 'Café culture' },
+      { src: _U('1477959858617-67f85cf4f1df'), alt: 'City skyline at dusk' },
     ],
     dubai: [
       { src: _U('1518684079-3c830dcef090'), alt: 'Dubai Marina' },
