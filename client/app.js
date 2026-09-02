@@ -14160,9 +14160,8 @@
       if (!isCityComboboxOpen()) openCityPanel(false);
       applyCityPanelFilter(false);
       const v = (cityInput.value || '').trim();
-      if (SUPPORTED_CITIES.some(c => c.name.toLowerCase() === v.toLowerCase())) {
-        updateHomePolaroids(v);
-      }
+      const resolved = resolveLaunchCity(v);
+      if (resolved) updateHomePolaroids(resolved);
     });
     // filterEl?.addEventListener('input', () => applyCityPanelFilter(true)); // restore with CITY_PANEL_SEARCH
 
@@ -14200,12 +14199,12 @@
     { name: 'London', country: 'United Kingdom', thumb: _U('1513635269975-59663e0ac1ad', 80) },
     { name: 'Tokyo', country: 'Japan', thumb: _U('1750167541972-1950f072986d', 80) },
     { name: 'Mexico City', country: 'Mexico', thumb: _U('1584669727833-88b47506defb', 80) },
-    { name: 'Istanbul', country: 'Türkiye', thumb: _U('1524231757911-30b945341526', 80) },
+    { name: 'Istanbul', country: 'Türkiye', thumb: _U('1545069128-193f82499904', 80) },
   ];
   /** Slot index 1 maps to `.polaroid--2` (largest, centre frame). */
   const MX_HERO = { src: _U('1584669727833-88b47506defb', 600), alt: 'Mexico City skyline' };
   const TOKYO_HERO = { src: _U('1750167541972-1950f072986d', 600), alt: 'Shibuya Crossing, Tokyo' };
-  const ISTANBUL_HERO = { src: _U('1524231757911-30b945341526', 600), alt: 'Blue Mosque, Istanbul' };
+  const ISTANBUL_HERO = { src: _U('1545069128-193f82499904', 600), alt: 'Blue Mosque, Istanbul' };
   /** Six polaroid slots per home hero city — URLs HEAD-verified (invalid IDs 404 on Unsplash). */
   const HOME_POLAROID_SETS = {
     'mexico city': [
@@ -14249,12 +14248,12 @@
       { src: _U('1758721378135-be02842f17c7'), alt: 'Shinjuku neon streets' },
     ],
     istanbul: [
+      { src: _U('1649333195003-18c47d64ed18'), alt: 'Blue Mosque courtyard, Istanbul' },
       ISTANBUL_HERO,
-      { src: _U('1527838832700-455349b9110f'), alt: 'Bosphorus waterfront' },
-      { src: _U('1539037116277-4db20889f2d4'), alt: 'Istanbul streetscape' },
-      { src: _U('1554907984-15263bfd63bd'), alt: 'Colourful city streets' },
-      { src: _U('1495474472287-4d71bcdd2085'), alt: 'Café culture' },
-      { src: _U('1477959858617-67f85cf4f1df'), alt: 'City skyline at dusk' },
+      { src: _U('1752926270068-909fea664589'), alt: 'Blue Mosque skyline, Istanbul' },
+      { src: _U('1605281317089-e8c36e6d0412'), alt: 'Istanbul mosque domes' },
+      { src: _U('1705330666790-ce9fbf36161a'), alt: 'Dolmabahçe and Bosphorus' },
+      { src: _U('1731411158619-b0f26f466fc1'), alt: 'Istanbul park greenery' },
     ],
     dubai: [
       { src: _U('1518684079-3c830dcef090'), alt: 'Dubai Marina' },
@@ -14292,14 +14291,14 @@
   HOME_POLAROID_SETS._default = HOME_POLAROID_SETS['mexico city'];
 
   function homePolaroidSetKey(cityName) {
-    const n = (cityName || '').trim().toLowerCase();
+    const resolved = resolveLaunchCity(cityName);
+    const n = (resolved || cityName || '').trim().toLowerCase();
     if (HOME_POLAROID_SETS[n]) return n;
-    if (n === 'new york city') return 'new york';
-    const hit = TOP_CITIES.find((c) => c.name.toLowerCase() === n);
+    if (n === 'new york city' && HOME_POLAROID_SETS['new york']) return 'new york';
     const hitSupported = SUPPORTED_CITIES.find((c) => c.name.toLowerCase() === n);
-    if (hit) return hit.name.toLowerCase();
-    if (hitSupported && HOME_POLAROID_SETS[hitSupported.name.toLowerCase()]) {
-      return hitSupported.name.toLowerCase();
+    if (hitSupported) {
+      const key = hitSupported.name.toLowerCase();
+      if (HOME_POLAROID_SETS[key]) return key;
     }
     return '_default';
   }
