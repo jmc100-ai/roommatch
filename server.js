@@ -4432,6 +4432,7 @@ app.post("/api/v2/rebuild-city-index", async (req, res) => {
 const NBHD_IMG_HOSTS = new Set([
   "upload.wikimedia.org",
   "commons.wikimedia.org",
+  "thumb.wikimedia.org",
   "live.staticflickr.com",
   "farm1.staticflickr.com",
   "farm2.staticflickr.com",
