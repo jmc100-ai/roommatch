@@ -51,22 +51,19 @@ function saveState(statePath, state) {
 function listNodeProcesses() {
   if (process.platform === "win32") {
     try {
-      const out = execSync(
-        'wmic process where "name=\'node.exe\'" get ProcessId,CommandLine /format:list',
-        { encoding: "utf8", timeout: 15000, windowsHide: true },
-      );
-      const procs = [];
-      let cmd = "";
-      for (const line of out.split(/\r?\n/)) {
-        if (line.startsWith("CommandLine=")) {
-          cmd = line.slice("CommandLine=".length).trim();
-        } else if (line.startsWith("ProcessId=")) {
-          const pid = Number(line.slice("ProcessId=".length).trim());
-          if (cmd && pid) procs.push({ pid, cmd });
-          cmd = "";
-        }
-      }
-      return procs;
+      const { execSync } = require("child_process");
+      const ps = "Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress";
+      const out = execSync(`powershell -NoProfile -Command ${JSON.stringify(ps)}`, {
+        encoding: "utf8",
+        timeout: 15000,
+        windowsHide: true,
+      }).trim();
+      if (!out) return [];
+      const parsed = JSON.parse(out);
+      const rows = Array.isArray(parsed) ? parsed : [parsed];
+      return rows
+        .map((r) => ({ pid: Number(r.ProcessId), cmd: String(r.CommandLine || "") }))
+        .filter((p) => p.pid && p.cmd);
     } catch {
       return [];
     }
@@ -167,16 +164,15 @@ function dedupeWatchProcesses(city, logPath) {
   return [keep];
 }
 
-function spawnIndexResume(city, mode, logPath, state, now, reason) {
+function spawnIndexResume(city, mode, logPath, state, now, reason, indexCap) {
   const alive = findIndexPids(city);
   if (alive.length) {
     fs.appendFileSync(logPath, `[watchdog] skip resume (${reason}): index already running pid ${alive.join(",")}\n`);
     return null;
   }
-  spawnDetached(
-    ["scripts/city-launch.js", `--city=${city}`, `--mode=${mode}`, "--phase=index", "--resume"],
-    logPath,
-  );
+  const args = ["scripts/city-launch.js", `--city=${city}`, `--mode=${mode}`, "--phase=index", "--resume"];
+  if (indexCap > 0) args.push(`--canary=${indexCap}`);
+  spawnDetached(args, logPath);
   state.lastResumeAt = now;
   state.lastFixAt = now;
   return reason;
@@ -353,13 +349,20 @@ async function checkAndFix(s, { city, logPath, statePath, autoFix = true, mode =
 
   if (batchIncomplete && indexPids.length > 0) {
     actions.push(`BATCH-INGEST: ${s.index.batch.ingest} — index pid ${indexPids.join(",")} (alive, no resume)`);
-  } else if (batchIncomplete && !indexPids.length && now - state.lastResumeAt > COOLDOWN_MS) {
-    const r = spawnIndexResume(city, mode, logPath, state, now, "batch ingest incomplete, no index process");
+  } else if (
+    batchIncomplete &&
+    !indexPids.length &&
+    stale &&
+    now - state.lastResumeAt > COOLDOWN_MS
+  ) {
+    const r = spawnIndexResume(city, mode, logPath, state, now, "batch ingest incomplete, stale heartbeat, no index process", s.index.cap);
     if (r) actions.push(`AUTO-RESUME: ${r}`);
+  } else if (batchIncomplete && !indexPids.length && !stale) {
+    actions.push(`BATCH-INGEST: ${s.index.batch.ingest} — pid lookup empty but heartbeat fresh (${Math.round((s.index.heartbeat_ms || 0) / 60000)}m), skip resume`);
   } else if (s.index.status === "indexing" && stale && !batchIncomplete && now - state.lastResumeAt > COOLDOWN_MS) {
     if (indexPids.length) killPids(indexPids, logPath);
     const r = spawnIndexResume(city, mode, logPath, state, now,
-      `stale heartbeat ${Math.round((s.index.heartbeat_ms || 0) / 60000)}m`);
+      `stale heartbeat ${Math.round((s.index.heartbeat_ms || 0) / 60000)}m`, s.index.cap);
     if (r) {
       actions.push(`AUTO-RESUME: ${r}` + (indexPids.length ? ` (killed ${indexPids.length} process(es))` : ""));
     }

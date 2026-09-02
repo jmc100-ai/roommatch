@@ -83,7 +83,7 @@ const CITY_LIST = [
   { displayName: "Barcelona", liteapiCityName: "Barcelona", countryCode: "ES", tier: "medium", indexCap: 3500, minStars: 3, minGuestRating: 7.0 },
   { displayName: "Lisbon", liteapiCityName: "Lisbon", countryCode: "PT", tier: "large", indexCap: 4000, minStars: 3, minGuestRating: 7.0 },
   { displayName: "Bangkok", liteapiCityName: "Bangkok", countryCode: "TH", tier: "medium", indexCap: 3500, minStars: 3, minGuestRating: 7.0 },
-  { displayName: "Istanbul", liteapiCityName: "Istanbul", countryCode: "TR", tier: "large", indexCap: 4000, minStars: 3, minGuestRating: 7.0 },
+  { displayName: "Istanbul", liteapiCityName: "Istanbul", countryCode: "TR", tier: "large", indexCap: 400, minStars: 3, minGuestRating: 7.0 },
   { displayName: "Amsterdam", liteapiCityName: "Amsterdam", countryCode: "NL", tier: "small", indexCap: 0, minStars: 2, minGuestRating: 0 },
   { displayName: "Athens", liteapiCityName: "Athens", countryCode: "GR", tier: "mega", indexCap: 4000, minStars: 3, minGuestRating: 7.0, minNeighborhoodCoveragePct: 0.70 },
   { displayName: "New York City", liteapiCityName: "New York", countryCode: "US", tier: "small", indexCap: 0, minStars: 2, minGuestRating: 0 },

@@ -301,6 +301,8 @@ async function phaseIndex(cityInput) {
   if (canary) {
     opts.indexCapOverride = Number(canary);
     catalogLimit = Math.min(catalogLimit, 8000);
+  } else if (cfg.indexCap > 0 && (profile.indexCap <= 0 || cfg.indexCap < profile.indexCap)) {
+    opts.indexCapOverride = cfg.indexCap;
   } else if (profile.indexCap > 0) {
     opts.indexCapOverride = profile.indexCap;
   }
