@@ -21,6 +21,10 @@ const {
   homeAdBannerHtml,
   injectMarketingAdModule,
 } = require("./scripts/adsense-html");
+const {
+  injectMarketingHotelPicks,
+  injectMarketingCompanyLinks,
+} = require("./scripts/marketing-ssr-inject");
 
 // ── Sentry (server) ───────────────────────────────────────────────────────────
 // Init must happen before other requires that throw, so errors during boot are
@@ -1718,9 +1722,15 @@ function travelboopHostMiddleware(req, res, next) {
 app.use(travelboopHostMiddleware);
 
 /** Indexable marketing landing pages (static HTML). */
-const { marketingHtmlMap, marketingStaticRedirectMap } = require("./scripts/marketing-paths");
+const { marketingHtmlMap, marketingStaticRedirectMap, allMarketingRoutes } = require("./scripts/marketing-paths");
 const MARKETING_HTML = marketingHtmlMap();
 const MARKETING_STATIC_REDIRECT = marketingStaticRedirectMap();
+/** Thin vibe-template landings — usable, but noindex for AdSense crawl focus. */
+const MARKETING_VIBE_NOINDEX = new Set(
+  allMarketingRoutes()
+    .filter((r) => r.category === "vibe" && !r.alias)
+    .map((r) => r.path)
+);
 
 // ── Password gate (BETA_GATE_ENABLED=0 disables; otherwise active when codes/passwords set) ─
 if (SITE_GATE_ACTIVE) {
@@ -1867,15 +1877,35 @@ async function serveGatedAppHtml(req, res) {
 
 function serveMarketingHtml(req, res, filename) {
   const fp = path.join(__dirname, "client", "marketing", filename);
+  const routePath = req.path || "";
+  const isStayLanding = /^\/stays\//i.test(routePath);
+  const isThinVibe = MARKETING_VIBE_NOINDEX.has(routePath);
+  const noindexPage = isStayLanding || isThinVibe;
   try {
     let html = fs.readFileSync(fp, "utf8");
+    html = injectMarketingCompanyLinks(html);
     html = html.replace(/__ORIGIN__/g, SITE_PUBLIC_ORIGIN);
+    if (!isStayLanding) {
+      html = injectMarketingHotelPicks(html);
+    }
     html = injectAdsenseHead(html);
-    html = injectMarketingAdModule(html, req.path || "");
+    html = injectMarketingAdModule(html, routePath);
     html = injectPosthogPageview(html);
+    if (noindexPage) {
+      // Thin templated stay/vibe pages: keep usable for users, but do not invite indexing.
+      html = html.replace(
+        /<meta\s+name=["']robots["'][^>]*>/i,
+        '<meta name="robots" content="noindex,follow"/>'
+      );
+      if (!/<meta\s+name=["']robots["']/i.test(html)) {
+        html = html.replace(/<\/head>/i, '<meta name="robots" content="noindex,follow"/>\n</head>');
+      }
+      setNoindexRobotsHeaders(res);
+    } else {
+      setIndexableRobotsHeaders(res);
+    }
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=120, s-maxage=600");
-    setIndexableRobotsHeaders(res);
     return res.send(html);
   } catch (e) {
     console.error("[marketing]", filename, e.message);
@@ -1944,7 +1974,7 @@ ${adsenseHeadInjectHtml()}
   ${body}
   <p class="muted">TravelByVibe is in beta — details here are a simple overview, not legal advice, and we may update them as the product evolves. Operated by TravelBoop, LLC.</p>
   <div class="foot">
-    <a href="/privacy">Privacy</a>·<a href="/terms">Terms</a>·<a href="mailto:beta@travelbyvibe.com">Contact</a>
+    <a href="/about">About</a>·<a href="/how-it-works">How it works</a>·<a href="/contact">Contact</a>·<a href="/privacy">Privacy</a>·<a href="/terms">Terms</a>
   </div>
 </div>
 ${posthogPageviewInjectHtml()}
@@ -1981,6 +2011,73 @@ app.get("/privacy", (_req, res) => {
   res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
   setIndexableRobotsHeaders(res);
   res.send(_legalHtml("Privacy", body));
+});
+app.get("/about", (_req, res) => {
+  const body = `
+    <p><strong>TravelByVibe</strong> is a visual hotel search for travellers who care how a stay <em>feels</em> — the bathroom light, the bed, the street energy — not only the star rating on a listing.</p>
+    <p>Most booking sites lead with one lobby hero photo and a wall of amenities. We reverse that: we index real guest-room and public-area photography, then help you match neighborhoods and rooms to the trip you have in mind.</p>
+    <h2>What makes us different</h2>
+    <ul>
+      <li><strong>Photo-first matching</strong> — describe a vibe in plain language (sleek and polished, leafy and quiet, rainfall shower, balcony light). We rank hotels whose indexed photos line up with that picture.</li>
+      <li><strong>Neighborhood context</strong> — we score areas for walkability, café culture, nightlife, and greenery so you can choose a barrio before you lock a room.</li>
+      <li><strong>Vibe wizard</strong> — a short flow captures trip style, stay mood, and must-haves, then drops you into ranked results you can refine with dates and filters.</li>
+      <li><strong>Honest tradeoffs</strong> — our destination guides explain who a hotel is for and where it falls short, not just marketing blurbs.</li>
+    </ul>
+    <h2>Who we are for</h2>
+    <p>Travellers who decide with their eyes: couples planning a design-forward weekend, first-timers who want a walkable base, remote workers who need a desk and natural light, anyone tired of booking a “luxury” room that looks nothing like the listing.</p>
+    <h2>Where we launch</h2>
+    <p>Our deepest catalog today is <a href="/mexico-city-hotels">Mexico City</a> — thousands of indexed hotels and room photos across Condesa, Roma Norte, Polanco, Juárez, and Centro. We also cover <a href="/paris-hotels">Paris</a>, <a href="/london-hotels">London</a>, and <a href="/tokyo-hotels">Tokyo</a>, with more cities on the way.</p>
+    <h2>Bookings &amp; partners</h2>
+    <p>Hotel names, photos, rates, and availability come from <strong>Nuitée (LiteAPI)</strong>, our booking partner. TravelByVibe helps you choose; when you tap <strong>Find &amp; Book</strong>, checkout happens on Nuitée’s secure flow. Always confirm price, cancellation, and accessibility before you pay.</p>
+    <h2>Company</h2>
+    <p>TravelByVibe is the product name; <strong>TravelBoop, LLC</strong> operates the site. Destination guides are written by <strong>TravelByVibe Editors</strong> — a small team combining neighborhood research with our first-party visual hotel index. We do not sell paid placements on ranked shortlists.</p>
+    <p>We are in beta — adding cities, tuning match quality, and shipping improvements regularly. Use in-app Feedback anytime; we read every note.</p>
+    <p><strong>Partner disclosure:</strong> hotel photos, rates, and bookings are provided via Nuitée (LiteAPI). We may earn a commission when you complete a booking through our partner links.</p>
+    <p>Learn the product steps on <a href="/how-it-works">How it works</a>, reach us on <a href="/contact">Contact</a>, or start searching from the <a href="/">home page</a>.</p>`;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
+  setIndexableRobotsHeaders(res);
+  res.send(_legalHtml("About", body));
+});
+app.get("/how-it-works", (_req, res) => {
+  const body = `
+    <p>Most hotel sites show one hero photo and a star rating. <strong>TravelByVibe</strong> is different: we use AI to scan real room and neighborhood photos — bathrooms, beds, lobbies, street scenes — and rank hotels against what you actually want from a stay.</p>
+    <h2>1 · Pick a city (and optional dates)</h2>
+    <p>Choose where you are going and who is travelling. Dates are optional — browse matches first, or add check-in and check-out when you want live nightly rates and availability filters.</p>
+    <h2>2 · Tell us your vibe</h2>
+    <p>A short wizard (about a minute) asks how you like to travel: stay style (sleek, cozy, moody, classic), neighborhood feel, and must-haves like a balcony or walk-in shower. We save this per city so you can update it anytime from your results.</p>
+    <h2>3 · See what the AI found</h2>
+    <p>We compare your answers to thousands of real photos from each hotel — room by room, area by area — and show the best matches with scores and galleries you can click through. Match % is a guide, not a guarantee. Use sort, budget, dates, and “available only” to narrow the list when you are ready.</p>
+    <h2>4 · Book when you are ready</h2>
+    <p>Tap <strong>Find &amp; Book</strong> to open <strong>Nuitée’s</strong> secure checkout (via <a href="https://liteapi.travel" target="_blank" rel="noopener">LiteAPI</a>) with your dates when you have them. Always confirm price, cancellation, and accessibility on the booking site before you pay.</p>
+    <h2>Destination guides</h2>
+    <p>Alongside the interactive search, we publish editorial guides — for example <a href="/mexico-city-hotels">best hotels in Mexico City</a> and <a href="/where-to-stay-in-mexico-city">where to stay in CDMX</a> — so you can learn neighborhood tradeoffs before you run the wizard.</p>
+    <h2>While we are in beta</h2>
+    <p>We are adding cities and improving match quality all the time. If a photo looks wrong or a ranking feels off, use the purple <strong>Feedback</strong> button — we read every note.</p>
+    <p>More context: <a href="/about">About TravelByVibe</a> · <a href="/">Start a search</a></p>`;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
+  setIndexableRobotsHeaders(res);
+  res.send(_legalHtml("How it works", body));
+});
+app.get("/contact", (_req, res) => {
+  const body = `
+    <p>Questions, rough edges, or ideas — we read what you send. TravelByVibe is operated by <strong>TravelBoop, LLC</strong>.</p>
+    <h2>General inquiries</h2>
+    <p><a href="mailto:hello@travelbyvibe.com">hello@travelbyvibe.com</a> — product notes and general hellos.</p>
+    <p><a href="mailto:beta@travelbyvibe.com">beta@travelbyvibe.com</a> — beta access, privacy, or data requests.</p>
+    <h2>In-app feedback</h2>
+    <p>While using the product, tap the purple <strong>Feedback</strong> button. Those notes go straight to the team building TravelByVibe.</p>
+    <h2>Booking support</h2>
+    <p>Reservations complete on <strong>Nuitée (LiteAPI)</strong> checkout. For help with an existing booking:</p>
+    <p>Email: <a href="mailto:vip.support@nuitee.com">vip.support@nuitee.com</a></p>
+    <p>Phone: <a href="tel:+18663383099">1-866-338-3099</a></p>
+    <h2>More</h2>
+    <p><a href="/about">About</a> · <a href="/how-it-works">How it works</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
+  setIndexableRobotsHeaders(res);
+  res.send(_legalHtml("Contact", body));
 });
 app.get("/terms", (_req, res) => {
   const body = `

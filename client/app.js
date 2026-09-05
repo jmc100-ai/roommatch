@@ -7308,6 +7308,7 @@
       how: {
         title: 'How it works',
         html: `
+          <p>The full walkthrough lives on our public page — open <a href="/how-it-works">How it works</a> for the complete guide.</p>
           <p>Most sites show one hero photo and a star rating. ${BRAND_HTML} is different: we use <strong>AI to scan real room and neighborhood photos</strong> — bathrooms, beds, lobby, street scenes — and rank hotels against what you actually want from a stay.</p>
           <h2>1 · Pick a city (and optional dates)</h2>
           <p>Choose where you are going and who is travelling. Dates are optional — browse matches first, or add check-in and check-out when you want live nightly rates.</p>
@@ -7324,6 +7325,7 @@
       about: {
         title: `About ${BRAND_PLAIN}`,
         html: `
+          <p>For the full story, see <a href="/about">About ${BRAND_PLAIN}</a>.</p>
           <p><strong>${BRAND_HTML}</strong> is a visual hotel search built for travellers who care how a stay <em>feels</em>, not just the star rating on a listing.</p>
           <p>Most sites show one hero image and a wall of text. We rank stays using real room photos and neighborhood context so you can picture the bathroom, the light, and the street energy before you commit.</p>
           <p>Tell us your vibe in plain language — sleek and polished, leafy and quiet, must-have rain shower — and we surface hotels and areas that line up. Hotel photos and live rates come from <strong>Nuitée (LiteAPI)</strong>, our booking partner — when you add dates, you can compare and book in one flow.</p>
@@ -7381,6 +7383,7 @@
       contact: {
         title: 'Contact',
         html: `
+          <p>The full contact page is at <a href="/contact">/contact</a>.</p>
           <p>Questions, rough edges, or ideas — we read what you send.</p>
           <h2>General Inquiries</h2>
           <p><a href="mailto:hello@travelbyvibe.com">hello@travelbyvibe.com</a> — general product notes and hellos.</p>

@@ -38,9 +38,14 @@ const stayLondon = staysSitemapPaths("London");
 const stayTokyo = staysSitemapPaths("Tokyo");
 const marketingOnly = allPaths.filter((p) => !p.startsWith("/stays/"));
 
+// AdSense / quality: keep crawl focus on hubs + guides. Thin /stays/ landings are
+// noindexed at serve time and intentionally omitted from sitemap index + legacy sitemap.
 const coreEntries = [
   urlEntry(`${ORIGIN}/`, "weekly", "1.0"),
   ...marketingOnly.map((p) => urlEntry(`${ORIGIN}${p}`, "weekly", p === "/sitemap" ? "0.5" : "0.85")),
+  urlEntry(`${ORIGIN}/about`, "monthly", "0.6"),
+  urlEntry(`${ORIGIN}/how-it-works`, "monthly", "0.6"),
+  urlEntry(`${ORIGIN}/contact`, "monthly", "0.5"),
   urlEntry(`${ORIGIN}/privacy`, "monthly", "0.4"),
   urlEntry(`${ORIGIN}/terms`, "monthly", "0.4"),
 ];
@@ -52,16 +57,14 @@ const stayLondonEntries = stayLondon.map((p) => urlEntry(`${ORIGIN}${p}`, "month
 const stayTokyoEntries = stayTokyo.map((p) => urlEntry(`${ORIGIN}${p}`, "monthly", "0.7"));
 
 writeUrlset("sitemap-marketing.xml", coreEntries);
+// Keep stay sitemap files on disk for debugging / optional re-include, but do not
+// advertise them in sitemap-index (reduces mass thin-URL crawl).
 if (stayMxEntries.length) writeUrlset("sitemap-stays-mexico-city.xml", stayMxEntries);
 if (stayParisEntries.length) writeUrlset("sitemap-stays-paris.xml", stayParisEntries);
 if (stayLondonEntries.length) writeUrlset("sitemap-stays-london.xml", stayLondonEntries);
 if (stayTokyoEntries.length) writeUrlset("sitemap-stays-tokyo.xml", stayTokyoEntries);
 
 const sitemapFiles = ["sitemap-marketing.xml"];
-if (stayMxEntries.length) sitemapFiles.push("sitemap-stays-mexico-city.xml");
-if (stayParisEntries.length) sitemapFiles.push("sitemap-stays-paris.xml");
-if (stayLondonEntries.length) sitemapFiles.push("sitemap-stays-london.xml");
-if (stayTokyoEntries.length) sitemapFiles.push("sitemap-stays-tokyo.xml");
 
 const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -73,17 +76,11 @@ ${sitemapFiles
 
 fs.writeFileSync(path.join(CLIENT, "sitemap-index.xml"), indexXml, "utf8");
 
-// Legacy single file — marketing + first 500 stays for older GSC entries
-const legacyStayCap = 500;
-const legacyStays = [...stayMx, ...stayParis, ...stayLondon, ...stayTokyo].slice(0, legacyStayCap);
-const legacyEntries = [
-  ...coreEntries,
-  ...legacyStays.map((p) => urlEntry(`${ORIGIN}${p}`, "monthly", "0.7")),
-];
-writeUrlset("sitemap.xml", legacyEntries);
+// Legacy single file — marketing + company pages only (no thin stays).
+writeUrlset("sitemap.xml", coreEntries);
 
 console.log(
-  `Sitemaps: marketing=${marketingOnly.length + 3}, stays MX=${stayMx.length}, stays Paris=${stayParis.length}, stays London=${stayLondon.length}, stays Tokyo=${stayTokyo.length}, index=${sitemapFiles.length} files`
+  `Sitemaps: marketing=${coreEntries.length} urls (stays omitted from index), stays on disk MX=${stayMx.length} Paris=${stayParis.length} London=${stayLondon.length} Tokyo=${stayTokyo.length}`
 );
 
 // HTML sitemap for humans + crawl discovery
@@ -138,7 +135,7 @@ const htmlSitemap = `<!DOCTYPE html>
   </header>
   <main class="wrap" style="max-width:var(--max-wide);padding-top:48px">
     <h1>Site map</h1>
-    <p class="msec-lead">All indexable destination guides — neighborhood hubs, hotel picks, individual stay pages, comparisons, and visual search landing pages.</p>
+    <p class="msec-lead">Indexable destination guides — neighborhood hubs, hotel picks, comparisons, and visual search landing pages.</p>
     <section class="sitemap-sec">
       <h2>Hub pages</h2>
       <ul class="sitemap-list">
@@ -170,11 +167,14 @@ ${linkList(g.Tokyo)}
       </ul>
     </section>
     <section class="sitemap-sec">
-      <h2>Hotel stay pages (sample)</h2>
+      <h2>Company</h2>
       <ul class="sitemap-list">
-${linkList(g.stays, 40)}
+        <li><a href="__ORIGIN__/about">About TravelByVibe</a></li>
+        <li><a href="__ORIGIN__/how-it-works">How it works</a></li>
+        <li><a href="__ORIGIN__/contact">Contact</a></li>
+        <li><a href="__ORIGIN__/privacy">Privacy</a></li>
+        <li><a href="__ORIGIN__/terms">Terms</a></li>
       </ul>
-      <p style="font-size:14px;margin-top:8px"><a href="__ORIGIN__/sitemap-stays-mexico-city.xml">All Mexico City stays (XML)</a> · <a href="__ORIGIN__/sitemap-stays-paris.xml">All Paris stays (XML)</a> · <a href="__ORIGIN__/sitemap-stays-london.xml">All London stays (XML)</a> · <a href="__ORIGIN__/sitemap-stays-tokyo.xml">All Tokyo stays (XML)</a></p>
     </section>
     <p style="margin-top:32px"><a href="__ORIGIN__/sitemap-index.xml">Sitemap index (XML)</a></p>
   </main>

@@ -10272,6 +10272,45 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
+    .home-about {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 28px 16px;
+    }
+    .home-about-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted, rgba(232, 228, 220, 0.55));
+      margin: 0 0 10px;
+    }
+    .home-about-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 400;
+      font-size: clamp(26px, 3.2vw, 34px);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      margin: 0 0 18px;
+    }
+    .home-about-prose p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted, rgba(232, 228, 220, 0.78));
+      margin: 0 0 14px;
+    }
+    .home-about-prose a {
+      color: var(--vibe, #c9a96e);
+    }
+    .home-about-links {
+      margin-top: 8px !important;
+      font-size: 14px !important;
+    }
+    @media (max-width: 900px) {
+      .home-about {
+        padding: 36px 20px 8px;
+      }
+    }
     .home-v2-feature {
       padding: 32px 36px 36px;
       text-align: center;

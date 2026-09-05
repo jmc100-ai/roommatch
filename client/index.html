@@ -233,11 +233,11 @@ __HOME_AD_BANNER__
     <!-- Nav links (desktop inline; mobile full-width row under logo — order via CSS) -->
     <div class="topnav-links" id="topnav-links">
       <a href="#" onclick="setMode('search'); closeTopnavMobileMenu(); return false;" class="tnl" title="Start a new search from the home screen">Search</a>
-      <a href="#" onclick="openStaticPage('how'); return false;" class="tnl">How it works</a>
-      <a href="#" onclick="openStaticPage('about'); return false;" class="tnl">About</a>
-      <a href="#" onclick="openStaticPage('privacy'); return false;" class="tnl">Privacy</a>
-      <a href="#" onclick="openStaticPage('terms'); return false;" class="tnl">Terms</a>
-      <a href="#" onclick="openStaticPage('contact'); return false;" class="tnl">Contact</a>
+      <a href="/how-it-works" class="tnl">How it works</a>
+      <a href="/about" class="tnl">About</a>
+      <a href="/contact" class="tnl">Contact</a>
+      <a href="/privacy" class="tnl">Privacy</a>
+      <a href="/terms" class="tnl">Terms</a>
     </div>
   </div>
 </nav>
@@ -452,9 +452,22 @@ __HOME_AD_BANNER__
         </div>
       </section>
 
+      <section class="home-about landing-sections" aria-labelledby="home-about-title">
+        <div class="home-about-inner">
+          <p class="home-about-eyebrow">What is TravelByVibe?</p>
+          <h2 id="home-about-title" class="home-about-title">Hotel search built around real room photos and neighborhood vibe</h2>
+          <div class="home-about-prose">
+            <p>TravelByVibe helps you choose a stay by how it <em>looks and feels</em> — bathrooms, beds, light, and street energy — not only star ratings and lobby marketing shots. Tell us the trip you want, and we rank hotels whose indexed photography matches that picture.</p>
+            <p>Unlike a typical booking homepage, we start with vibe: sleek and polished, leafy and quiet, rainfall shower, balcony morning light. Our AI scans real guest-room and public-area photos across thousands of hotels, then surfaces neighborhoods that fit the pace of your trip — walkable café streets, polished residential blocks, or historic sightseeing bases.</p>
+            <p>We launch deepest in <a href="/mexico-city-hotels">Mexico City</a>, with guides for Condesa, Roma Norte, Polanco, and more, plus photo-first coverage in <a href="/paris-hotels">Paris</a>, <a href="/london-hotels">London</a>, and <a href="/tokyo-hotels">Tokyo</a>. Browse free; add dates when you want live rates. Bookings complete with our partner Nuitée (LiteAPI).</p>
+            <p class="home-about-links"><a href="/how-it-works">How it works</a> · <a href="/about">About us</a> · <a href="/where-to-stay-in-mexico-city">Where to stay in Mexico City</a></p>
+          </div>
+        </div>
+      </section>
+
       <div class="trust-bar home-v2-trust" role="presentation">
         <span class="home-v2-trust-line" aria-hidden="true"></span>
-        <span class="home-v2-trust-label"><span class="home-v2-trust-globe" aria-hidden="true">🌐</span> Trusted by travellers worldwide</span>
+        <span class="home-v2-trust-label"><span class="home-v2-trust-globe" aria-hidden="true">🌐</span> Built for travellers who decide with their eyes</span>
         <span class="home-v2-trust-line" aria-hidden="true"></span>
       </div>
       <p class="home-v2-partners">Hotel listings, photos, and rates from <a href="https://liteapi.travel" target="_blank" rel="noopener">LiteAPI</a> (Nuitée).</p>
@@ -924,9 +937,11 @@ __HOME_AD_BANNER__
       <div class="tbv-footer-col">
         <p class="tbv-footer-heading">Company</p>
         <ul class="tbv-footer-links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+          <li><a href="/contact">Contact</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
-          <li><a href="mailto:beta@travelbyvibe.com">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -1057,9 +1072,11 @@ __HOME_AD_BANNER__
       <div class="tbv-footer-col">
         <p class="tbv-footer-heading">Company</p>
         <ul class="tbv-footer-links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
+          <li><a href="/contact">Contact</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
-          <li><a href="mailto:beta@travelbyvibe.com">Contact</a></li>
         </ul>
       </div>
     </div>

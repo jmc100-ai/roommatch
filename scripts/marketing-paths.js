@@ -138,11 +138,12 @@ function allMarketingRoutes() {
   return [...MARKETING_ROUTES, ...(GENERATED.routes || []), ...(GENERATED.staysRoutes || [])];
 }
 
-/** Routes for XML sitemap (unique paths, no alias duplicates). */
+/** Routes for XML sitemap (unique paths, no alias duplicates, no thin vibe templates). */
 function sitemapPaths() {
   const seen = new Set();
   return allMarketingRoutes().filter((r) => {
-    if (r.alias || seen.has(r.path)) return false;
+    if (r.alias || r.category === "vibe" || seen.has(r.path)) return false;
+    if (String(r.path || "").startsWith("/stays/")) return false;
     seen.add(r.path);
     return true;
   }).map((r) => r.path);
