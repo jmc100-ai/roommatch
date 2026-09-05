@@ -1929,7 +1929,15 @@ Object.entries(MARKETING_HTML).forEach(([route, file]) => {
 // Self-contained HTML so they're publicly accessible (don't pass beta gate),
 // indexable by crawlers, and shareable as direct URLs. Copy mirrors the
 // in-app overlay versions in client/app.js getStaticPageContent().
-function _legalHtml(title, body) {
+function _legalHtml(title, body, opts = {}) {
+  const desc =
+    opts.description ||
+    `${title} for TravelByVibe — a free hotel visual search tool for discovering stays by neighborhood and real room photos.`;
+  const productSchema = opts.productSchema
+    ? `<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TravelByVibe","url":"https://www.travelbyvibe.com/","applicationCategory":"TravelApplication","operatingSystem":"Any","description":"Free interactive hotel visual search tool: match hotels by real room photos and neighborhood vibe, then book via a partner.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"TravelBoop, LLC"}}
+</script>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1937,7 +1945,8 @@ function _legalHtml(title, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <title>${title} — TravelByVibe</title>
-<meta name="description" content="${title} for TravelByVibe — a friendly beta for discovering hotels by neighborhood and real room photos."/>
+<meta name="description" content="${desc}"/>
+<link rel="canonical" href="https://www.travelbyvibe.com${opts.canonicalPath ? `/${opts.canonicalPath}` : "/"}"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
 <link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
@@ -1946,6 +1955,7 @@ function _legalHtml(title, body) {
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 ${adsenseHeadInjectHtml()}
+${productSchema}
 <style>
   *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { background:#0c0c0e; color:#e8e4dc; font-family:'DM Sans',sans-serif; line-height:1.65; padding:48px 20px 80px; }
@@ -2010,59 +2020,73 @@ app.get("/privacy", (_req, res) => {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
   setIndexableRobotsHeaders(res);
-  res.send(_legalHtml("Privacy", body));
+  res.send(_legalHtml("Privacy", body, { canonicalPath: "privacy" }));
 });
 app.get("/about", (_req, res) => {
   const body = `
-    <p><strong>TravelByVibe</strong> is a visual hotel search for travellers who care how a stay <em>feels</em> — the bathroom light, the bed, the street energy — not only the star rating on a listing.</p>
-    <p>Most booking sites lead with one lobby hero photo and a wall of amenities. We reverse that: we index real guest-room and public-area photography, then help you match neighborhoods and rooms to the trip you have in mind.</p>
-    <h2>What makes us different</h2>
+    <p><strong>TravelByVibe is a free hotel visual search tool</strong> — an interactive product, not a travel blog or magazine. Travellers use it to find stays by how rooms and neighborhoods <em>feel</em> (bathroom light, bed, street energy), not only star ratings on a listing.</p>
+    <p>The primary experience is the search on our <a href="/">home page</a>: pick a city, shape your vibe, and browse hotels ranked from real guest-room and public-area photography. Destination guides support the tool by explaining neighborhood tradeoffs; they are not the product itself.</p>
+    <h2>What the product does</h2>
     <ul>
       <li><strong>Photo-first matching</strong> — describe a vibe in plain language (sleek and polished, leafy and quiet, rainfall shower, balcony light). We rank hotels whose indexed photos line up with that picture.</li>
       <li><strong>Neighborhood context</strong> — we score areas for walkability, café culture, nightlife, and greenery so you can choose a barrio before you lock a room.</li>
       <li><strong>Vibe wizard</strong> — a short flow captures trip style, stay mood, and must-haves, then drops you into ranked results you can refine with dates and filters.</li>
-      <li><strong>Honest tradeoffs</strong> — our destination guides explain who a hotel is for and where it falls short, not just marketing blurbs.</li>
+      <li><strong>Supporting guides</strong> — editorial pages explain who a hotel or neighborhood is for and where it falls short — written to help you use the search tool, not to replace it.</li>
     </ul>
     <h2>Who we are for</h2>
     <p>Travellers who decide with their eyes: couples planning a design-forward weekend, first-timers who want a walkable base, remote workers who need a desk and natural light, anyone tired of booking a “luxury” room that looks nothing like the listing.</p>
     <h2>Where we launch</h2>
     <p>Our deepest catalog today is <a href="/mexico-city-hotels">Mexico City</a> — thousands of indexed hotels and room photos across Condesa, Roma Norte, Polanco, Juárez, and Centro. We also cover <a href="/paris-hotels">Paris</a>, <a href="/london-hotels">London</a>, and <a href="/tokyo-hotels">Tokyo</a>, with more cities on the way.</p>
     <h2>Bookings &amp; partners</h2>
-    <p>Hotel names, photos, rates, and availability come from <strong>Nuitée (LiteAPI)</strong>, our booking partner. TravelByVibe helps you choose; when you tap <strong>Find &amp; Book</strong>, checkout happens on Nuitée’s secure flow. Always confirm price, cancellation, and accessibility before you pay.</p>
+    <p>Hotel names, photos, rates, and availability come from <strong>Nuitée (LiteAPI)</strong>, our booking partner. TravelByVibe is the discovery tool; when you tap <strong>Find &amp; Book</strong>, checkout happens on Nuitée’s secure flow. Always confirm price, cancellation, and accessibility before you pay.</p>
     <h2>Company</h2>
     <p>TravelByVibe is the product name; <strong>TravelBoop, LLC</strong> operates the site. Destination guides are written by <strong>TravelByVibe Editors</strong> — a small team combining neighborhood research with our first-party visual hotel index. We do not sell paid placements on ranked shortlists.</p>
     <p>We are in beta — adding cities, tuning match quality, and shipping improvements regularly. Use in-app Feedback anytime; we read every note.</p>
     <p><strong>Partner disclosure:</strong> hotel photos, rates, and bookings are provided via Nuitée (LiteAPI). We may earn a commission when you complete a booking through our partner links.</p>
-    <p>Learn the product steps on <a href="/how-it-works">How it works</a>, reach us on <a href="/contact">Contact</a>, or start searching from the <a href="/">home page</a>.</p>`;
+    <p>Learn the product steps on <a href="/how-it-works">How it works</a>, reach us on <a href="/contact">Contact</a>, or open the tool on the <a href="/">home page</a>.</p>`;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
   setIndexableRobotsHeaders(res);
-  res.send(_legalHtml("About", body));
+  res.send(
+    _legalHtml("About", body, {
+      canonicalPath: "about",
+      productSchema: true,
+      description:
+        "About TravelByVibe — a free hotel visual search tool (not a blog). Match hotels by real room photos and neighborhood vibe.",
+    })
+  );
 });
 app.get("/how-it-works", (_req, res) => {
   const body = `
-    <p>Most hotel sites show one hero photo and a star rating. <strong>TravelByVibe</strong> is different: we use AI to scan real room and neighborhood photos — bathrooms, beds, lobbies, street scenes — and rank hotels against what you actually want from a stay.</p>
+    <p><strong>TravelByVibe is a hotel visual search tool</strong>, not a blog. Most booking sites show one hero photo and a star rating. We use AI to scan real room and neighborhood photos — bathrooms, beds, lobbies, street scenes — and rank hotels against what you actually want from a stay.</p>
     <h2>1 · Pick a city (and optional dates)</h2>
     <p>Choose where you are going and who is travelling. Dates are optional — browse matches first, or add check-in and check-out when you want live nightly rates and availability filters.</p>
     <h2>2 · Tell us your vibe</h2>
     <p>A short wizard (about a minute) asks how you like to travel: stay style (sleek, cozy, moody, classic), neighborhood feel, and must-haves like a balcony or walk-in shower. We save this per city so you can update it anytime from your results.</p>
-    <h2>3 · See what the AI found</h2>
+    <h2>3 · See what the tool found</h2>
     <p>We compare your answers to thousands of real photos from each hotel — room by room, area by area — and show the best matches with scores and galleries you can click through. Match % is a guide, not a guarantee. Use sort, budget, dates, and “available only” to narrow the list when you are ready.</p>
     <h2>4 · Book when you are ready</h2>
     <p>Tap <strong>Find &amp; Book</strong> to open <strong>Nuitée’s</strong> secure checkout (via <a href="https://liteapi.travel" target="_blank" rel="noopener">LiteAPI</a>) with your dates when you have them. Always confirm price, cancellation, and accessibility on the booking site before you pay.</p>
-    <h2>Destination guides</h2>
-    <p>Alongside the interactive search, we publish editorial guides — for example <a href="/mexico-city-hotels">best hotels in Mexico City</a> and <a href="/where-to-stay-in-mexico-city">where to stay in CDMX</a> — so you can learn neighborhood tradeoffs before you run the wizard.</p>
+    <h2>Guides support the tool</h2>
+    <p>We also publish destination guides — for example <a href="/mexico-city-hotels">best hotels in Mexico City</a> and <a href="/where-to-stay-in-mexico-city">where to stay in CDMX</a> — so you can learn neighborhood tradeoffs before you run the wizard. Those pages explain the city; the interactive search is still the product.</p>
     <h2>While we are in beta</h2>
     <p>We are adding cities and improving match quality all the time. If a photo looks wrong or a ranking feels off, use the purple <strong>Feedback</strong> button — we read every note.</p>
-    <p>More context: <a href="/about">About TravelByVibe</a> · <a href="/">Start a search</a></p>`;
+    <p>More context: <a href="/about">About the product</a> · <a href="/">Open the search tool</a></p>`;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
   setIndexableRobotsHeaders(res);
-  res.send(_legalHtml("How it works", body));
+  res.send(
+    _legalHtml("How it works", body, {
+      canonicalPath: "how-it-works",
+      productSchema: true,
+      description:
+        "How TravelByVibe works — free hotel visual search tool: vibe wizard, photo matching, then book via partner.",
+    })
+  );
 });
 app.get("/contact", (_req, res) => {
   const body = `
-    <p>Questions, rough edges, or ideas — we read what you send. TravelByVibe is operated by <strong>TravelBoop, LLC</strong>.</p>
+    <p>Questions about the <strong>TravelByVibe hotel search tool</strong>, rough edges, or ideas — we read what you send. Operated by <strong>TravelBoop, LLC</strong>.</p>
     <h2>General inquiries</h2>
     <p><a href="mailto:hello@travelbyvibe.com">hello@travelbyvibe.com</a> — product notes and general hellos.</p>
     <p><a href="mailto:beta@travelbyvibe.com">beta@travelbyvibe.com</a> — beta access, privacy, or data requests.</p>
@@ -2073,11 +2097,16 @@ app.get("/contact", (_req, res) => {
     <p>Email: <a href="mailto:vip.support@nuitee.com">vip.support@nuitee.com</a></p>
     <p>Phone: <a href="tel:+18663383099">1-866-338-3099</a></p>
     <h2>More</h2>
-    <p><a href="/about">About</a> · <a href="/how-it-works">How it works</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`;
+    <p><a href="/about">About the product</a> · <a href="/how-it-works">How it works</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>`;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
   setIndexableRobotsHeaders(res);
-  res.send(_legalHtml("Contact", body));
+  res.send(
+    _legalHtml("Contact", body, {
+      canonicalPath: "contact",
+      description: "Contact TravelByVibe — support for our free hotel visual search tool.",
+    })
+  );
 });
 app.get("/terms", (_req, res) => {
   const body = `
@@ -2098,7 +2127,7 @@ app.get("/terms", (_req, res) => {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600");
   setIndexableRobotsHeaders(res);
-  res.send(_legalHtml("Terms of service", body));
+  res.send(_legalHtml("Terms of service", body, { canonicalPath: "terms" }));
 });
 
 // ── Public client config ──────────────────────────────────────────────────────
