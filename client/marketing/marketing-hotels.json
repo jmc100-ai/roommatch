@@ -20,19 +20,19 @@
       },
       {
         "id": "lp3721c",
-        "fallbackName": "Boutique stay in Condesa",
+        "fallbackName": "Condesa DF, a Member of Design Hotels",
         "tag": "Leafy neighborhood"
       }
     ],
     "value": [
       {
         "id": "lp656c98ec",
-        "fallbackName": "Condesa area hotel",
+        "fallbackName": "Colima 71 - Casa de Arte Hotel",
         "tag": "Café culture nearby"
       },
       {
         "id": "lp656c9bfa",
-        "fallbackName": "Condesa area hotel",
+        "fallbackName": "Roma Sur Apartments by VH",
         "tag": "Park-side calm"
       }
     ]
@@ -41,36 +41,36 @@
     "luxury": [
       {
         "id": "lp53191",
-        "fallbackName": "Roma Norte design hotel",
+        "fallbackName": "Brick Hotel Mexico City - Small Luxury Hotels of the World",
         "tag": "Food scene access"
       },
       {
         "id": "lp656c98ec",
-        "fallbackName": "Roma Norte hotel",
+        "fallbackName": "Colima 71 - Casa de Arte Hotel",
         "tag": "Trendy barrio"
       }
     ],
     "boutique": [
       {
         "id": "lp656c9bfa",
-        "fallbackName": "Roma Norte boutique",
+        "fallbackName": "Roma Sur Apartments by VH",
         "tag": "Art deco streets"
       },
       {
         "id": "lp65583932",
-        "fallbackName": "Roma Norte stay",
+        "fallbackName": "Casa Niagara",
         "tag": "Gallery district"
       }
     ],
     "value": [
       {
         "id": "lp234e5",
-        "fallbackName": "Roma Norte value pick",
+        "fallbackName": "Hotel Casa Blanca",
         "tag": "Nightlife nearby"
       },
       {
         "id": "lp292c6e",
-        "fallbackName": "Roma Norte hotel",
+        "fallbackName": "Suites Londres 212",
         "tag": "Walkable cafés"
       }
     ]
@@ -91,24 +91,24 @@
     "boutique": [
       {
         "id": "lp2f760",
-        "fallbackName": "Polanco boutique hotel",
+        "fallbackName": "Grand Fiesta Americana Chapultepec",
         "tag": "Museum district"
       },
       {
         "id": "lp3df30",
-        "fallbackName": "Polanco design stay",
+        "fallbackName": "City Express Suites by Marriott Ciudad de México Anzures",
         "tag": "Shopping nearby"
       }
     ],
     "value": [
       {
         "id": "lp78c6e",
-        "fallbackName": "Polanco area hotel",
+        "fallbackName": "Suites Contempo",
         "tag": "Business-friendly"
       },
       {
         "id": "lp853a2",
-        "fallbackName": "Polanco stay",
+        "fallbackName": "Suites Parioli",
         "tag": "Reforma access"
       }
     ]
@@ -129,24 +129,24 @@
     "boutique": [
       {
         "id": "lp6559106e",
-        "fallbackName": "Juárez boutique hotel",
+        "fallbackName": "Suites Mine",
         "tag": "Creative district"
       },
       {
         "id": "lp31a94",
-        "fallbackName": "Juárez design stay",
+        "fallbackName": "NH Collection Mexico City Reforma",
         "tag": "Connected hub"
       }
     ],
     "value": [
       {
         "id": "lp234e5",
-        "fallbackName": "Juárez value hotel",
+        "fallbackName": "Hotel Casa Blanca",
         "tag": "Metro access"
       },
       {
         "id": "lp655bad73",
-        "fallbackName": "Juárez area stay",
+        "fallbackName": "Hotel Arizona",
         "tag": "Central value"
       }
     ]
@@ -172,14 +172,14 @@
       },
       {
         "id": "lp6574ebfd",
-        "fallbackName": "Centro Histórico boutique",
+        "fallbackName": "ZIELO Rentals 5 de Febrero",
         "tag": "Culture on foot"
       }
     ],
     "value": [
       {
         "id": "lp9b54c",
-        "fallbackName": "Centro Histórico hotel",
+        "fallbackName": "Puerta Alameda Suites México",
         "tag": "Sightseeing base"
       },
       {
@@ -205,12 +205,12 @@
     "roma-norte": [
       {
         "id": "lp53191",
-        "fallbackName": "Roma Norte boutique",
+        "fallbackName": "Brick Hotel Mexico City - Small Luxury Hotels of the World",
         "tag": "Eclectic interiors"
       },
       {
         "id": "lp656c9bfa",
-        "fallbackName": "Roma Norte design stay",
+        "fallbackName": "Roma Sur Apartments by VH",
         "tag": "Foodie base"
       }
     ],
@@ -222,14 +222,14 @@
       },
       {
         "id": "lp2f760",
-        "fallbackName": "Polanco boutique",
+        "fallbackName": "Grand Fiesta Americana Chapultepec",
         "tag": "Gallery district"
       }
     ],
     "design": [
       {
         "id": "lp65588d82",
-        "fallbackName": "Volga",
+        "fallbackName": "Volga, Member of Preferred Hotels & Resorts",
         "tag": "Statement design"
       },
       {
@@ -241,7 +241,7 @@
     "foodies": [
       {
         "id": "lp53191",
-        "fallbackName": "Roma Norte hotel",
+        "fallbackName": "Brick Hotel Mexico City - Small Luxury Hotels of the World",
         "tag": "Near top tables"
       },
       {
@@ -259,12 +259,12 @@
     },
     {
       "id": "lp3721c",
-      "fallbackName": "Condesa café hotel",
+      "fallbackName": "Condesa DF, a Member of Design Hotels",
       "tag": "Terrace mornings"
     },
     {
       "id": "lp53191",
-      "fallbackName": "Roma Norte stay",
+      "fallbackName": "Brick Hotel Mexico City - Small Luxury Hotels of the World",
       "tag": "Rosetta district"
     },
     {
@@ -276,12 +276,12 @@
   "local-neighborhood": [
     {
       "id": "lp234e5",
-      "fallbackName": "Juárez local stay",
+      "fallbackName": "Hotel Casa Blanca",
       "tag": "Emerging scene"
     },
     {
       "id": "lp53191",
-      "fallbackName": "Roma Norte hotel",
+      "fallbackName": "Brick Hotel Mexico City - Small Luxury Hotels of the World",
       "tag": "Residential rhythm"
     },
     {
@@ -291,14 +291,14 @@
     },
     {
       "id": "lp6559106e",
-      "fallbackName": "Juárez boutique",
+      "fallbackName": "Suites Mine",
       "tag": "Creative hub"
     }
   ],
   "design": [
     {
       "id": "lp65588d82",
-      "fallbackName": "Volga",
+      "fallbackName": "Volga, Member of Preferred Hotels & Resorts",
       "tag": "Contemporary luxury"
     },
     {
@@ -313,7 +313,7 @@
     },
     {
       "id": "lp2f760",
-      "fallbackName": "Polanco design hotel",
+      "fallbackName": "Grand Fiesta Americana Chapultepec",
       "tag": "Museum mile"
     }
   ],

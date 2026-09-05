@@ -83,15 +83,16 @@ console.log(
   `Sitemaps: marketing=${coreEntries.length} urls (stays omitted from index), stays on disk MX=${stayMx.length} Paris=${stayParis.length} London=${stayLondon.length} Tokyo=${stayTokyo.length}`
 );
 
-// HTML sitemap for humans + crawl discovery
+// HTML sitemap for humans + crawl discovery (editorial guides only — no thin vibe/stays).
 function routesByCity() {
-  const groups = { hub: [], Paris: [], "Mexico City": [], London: [], Tokyo: [], stays: [] };
+  const groups = { hub: [], Paris: [], "Mexico City": [], London: [], Tokyo: [] };
   const seen = new Set();
   for (const r of allMarketingRoutes()) {
     if (r.alias || seen.has(r.path) || r.path === "/sitemap") continue;
+    if (r.category === "vibe") continue;
+    if (String(r.path || "").startsWith("/stays/")) continue;
     seen.add(r.path);
-    if (r.path.startsWith("/stays/")) groups.stays.push(r);
-    else if (r.path === "/destinations") groups.hub.push(r);
+    if (r.path === "/destinations") groups.hub.push(r);
     else if (r.city === "Paris") groups.Paris.push(r);
     else if (r.city === "Mexico City") groups["Mexico City"].push(r);
     else if (r.city === "London") groups.London.push(r);
@@ -116,7 +117,7 @@ const htmlSitemap = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index,follow" />
   <title>Site Map — All TravelByVibe Destination Guides</title>
-  <meta name="description" content="Complete list of TravelByVibe SEO destination guides: Paris, Mexico City, London, and Tokyo hotel search, neighborhood guides, hotel stay pages, and visual room search." />
+  <meta name="description" content="Site map of TravelByVibe destination guides: Paris, Mexico City, London, and Tokyo where-to-stay hubs, neighborhood comparisons, and visual hotel search." />
   <link rel="canonical" href="__ORIGIN__/sitemap" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="stylesheet" href="/marketing/marketing.css" />
@@ -129,13 +130,13 @@ const htmlSitemap = `<!DOCTYPE html>
       </a>
       <nav class="mnav" aria-label="Marketing">
         <a href="__ORIGIN__/destinations">Destinations</a>
-        <a class="mcta" href="__ORIGIN__/">Open app →</a>
+        <a class="mcta" href="__ORIGIN__/">Open search →</a>
       </nav>
     </div>
   </header>
   <main class="wrap" style="max-width:var(--max-wide);padding-top:48px">
     <h1>Site map</h1>
-    <p class="msec-lead">Indexable destination guides — neighborhood hubs, hotel picks, comparisons, and visual search landing pages.</p>
+    <p class="msec-lead">Editorial destination guides — where-to-stay hubs, neighborhood comparisons, and visual search landings that support our hotel search tool.</p>
     <section class="sitemap-sec">
       <h2>Hub pages</h2>
       <ul class="sitemap-list">

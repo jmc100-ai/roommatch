@@ -24,6 +24,7 @@ const {
 const {
   injectMarketingHotelPicks,
   injectMarketingCompanyLinks,
+  rewriteStaysLinksToHotels,
 } = require("./scripts/marketing-ssr-inject");
 
 // ── Sentry (server) ───────────────────────────────────────────────────────────
@@ -1884,10 +1885,11 @@ function serveMarketingHtml(req, res, filename) {
   try {
     let html = fs.readFileSync(fp, "utf8");
     html = injectMarketingCompanyLinks(html);
-    html = html.replace(/__ORIGIN__/g, SITE_PUBLIC_ORIGIN);
     if (!isStayLanding) {
+      html = rewriteStaysLinksToHotels(html);
       html = injectMarketingHotelPicks(html);
     }
+    html = html.replace(/__ORIGIN__/g, SITE_PUBLIC_ORIGIN);
     html = injectAdsenseHead(html);
     html = injectMarketingAdModule(html, routePath);
     html = injectPosthogPageview(html);

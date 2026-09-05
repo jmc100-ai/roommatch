@@ -4,8 +4,45 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { GENERATED } = require("./marketing-paths");
 
 let _presetCache = null;
+let _staySlugMap = null;
+
+function staySlugToHotel() {
+  if (_staySlugMap) return _staySlugMap;
+  _staySlugMap = new Map();
+  for (const r of GENERATED.staysRoutes || []) {
+    const slug = String(r.path || "").replace(/^\/stays\//, "");
+    if (slug && r.hotelId) {
+      _staySlugMap.set(slug, { hotelId: r.hotelId, city: r.city || "Mexico City" });
+    }
+  }
+  return _staySlugMap;
+}
+
+/**
+ * On indexable guides, rewrite /stays/{slug} → /hotel/{id}?city=…
+ * so crawlers are not funneled into thin noindex stay landings.
+ */
+function rewriteStaysLinksToHotels(html) {
+  if (!html || !/\/stays\//i.test(html)) return html;
+  const map = staySlugToHotel();
+  return html
+    .replace(
+      /\s*<a class="mhotel-link" href="(?:__ORIGIN__|https:\/\/www\.travelbyvibe\.com)\/stays\/[^"]+">SEO stay page →<\/a>/gi,
+      ""
+    )
+    .replace(
+      /(https:\/\/www\.travelbyvibe\.com|__ORIGIN__)\/stays\/([a-z0-9-]+)/gi,
+      (full, origin, slug) => {
+        const hit = map.get(slug);
+        if (!hit) return full;
+        const q = encodeURIComponent(hit.city);
+        return `${origin}/hotel/${encodeURIComponent(hit.hotelId)}?city=${q}`;
+      }
+    );
+}
 
 function loadMarketingHotelPresets() {
   if (_presetCache) return _presetCache;
@@ -60,7 +97,10 @@ function injectMarketingHotelPicks(html) {
         .map((h) => {
           const name = escapeHtml(h.fallbackName || h.id || "Hotel");
           const tag = h.tag ? ` — ${escapeHtml(h.tag)}` : "";
-          const href = `/?city=${cityQ}&amp;utm_source=travelbyvibe&amp;utm_medium=landing&amp;utm_campaign=ssr_hotel_pick`;
+          const hid = encodeURIComponent(h.id || "");
+          const href = hid
+            ? `/hotel/${hid}?city=${cityQ}&amp;utm_source=travelbyvibe&amp;utm_medium=landing&amp;utm_campaign=ssr_hotel_pick`
+            : `/?city=${cityQ}&amp;utm_source=travelbyvibe&amp;utm_medium=landing&amp;utm_campaign=ssr_hotel_pick`;
           return `<li><a href="${href}">${name}</a>${tag}</li>`;
         })
         .join("");
@@ -111,5 +151,6 @@ function injectMarketingCompanyLinks(html) {
 module.exports = {
   injectMarketingHotelPicks,
   injectMarketingCompanyLinks,
+  rewriteStaysLinksToHotels,
   loadMarketingHotelPresets,
 };
