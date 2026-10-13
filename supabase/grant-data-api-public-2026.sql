@@ -2,8 +2,12 @@
 -- PostgREST / supabase-js explicit GRANTs (Supabase Data API policy, 2026)
 --
 -- New Supabase projects (from ~May 30, 2026) and all existing projects
--- (~Oct 30, 2026) require explicit privileges on public tables for anon /
--- authenticated / service_role. Without GRANT, PostgREST returns 42501.
+-- (~Oct 30, 2026) require explicit privileges on public tables for
+-- service_role. Without GRANT, PostgREST returns 42501.
+--
+-- Do not grant anon or authenticated. The browser does not query these
+-- tables. RLS is enabled with no policies (see enable-rls-lockdown-2026.sql);
+-- a SELECT grant to anon would still be denied, but it should not be re-added.
 --
 -- Run once in the Supabase SQL editor for project dmgxrcmdihgsffvqllms, or
 -- fold into your migration runner. Safe to re-run (GRANT is idempotent).
@@ -52,10 +56,6 @@ BEGIN
         'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.%I TO service_role',
         t
       );
-      EXECUTE format(
-        'GRANT SELECT ON TABLE public.%I TO anon, authenticated',
-        t
-      );
     END IF;
   END LOOP;
 
@@ -99,10 +99,6 @@ BEGIN
     IF to_regclass(format('public.%I', s)) IS NOT NULL THEN
       EXECUTE format(
         'GRANT USAGE, SELECT ON SEQUENCE public.%I TO service_role',
-        s
-      );
-      EXECUTE format(
-        'GRANT USAGE, SELECT ON SEQUENCE public.%I TO anon, authenticated',
         s
       );
     END IF;
