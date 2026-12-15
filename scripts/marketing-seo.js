@@ -961,7 +961,7 @@ function footer(city, extraLinks) {
       </div>
       <div class="mfoot-bottom">
         <p>${COPYRIGHT_LINE}</p>
-        <p class="mfoot-credits">City photos from <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a>, <a href="https://unsplash.com" rel="noopener">Unsplash</a>, and partner catalogs where noted. TravelByVibe Editors publish neighborhood guides using our visual hotel index — no paid placements. We may earn a commission when you book via our partner (Nuitée / LiteAPI).${extraLinks || ""}</p>
+        <p class="mfoot-credits">TravelByVibe Editors publish neighborhood guides using our visual hotel index — no paid placements. We may earn a commission when you book via our partner (Nuitée / LiteAPI).${extraLinks || ""}</p>
       </div>
     </div>
   </footer>

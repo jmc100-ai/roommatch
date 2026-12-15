@@ -43,12 +43,12 @@ const NBHD_COMPARE =
 
 function nbhdGuideGrid() {
   return `<div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${NBHD_CONDESA}')"><h3>Condesa</h3><p>Leafy, walkable, café culture — ideal for first-time visitors who want calm days and easy dinners.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-condesa">Hotels in Condesa →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_ROMA}')"><h3>Roma Norte</h3><p>Trendy food scene, design hotels, and nightlife — when you want energy after dark.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-roma-norte">Hotels in Roma Norte →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_POLANCO}')"><h3>Polanco</h3><p>Luxury shopping, museums, and upscale dining — the polished side of CDMX.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-polanco">Hotels in Polanco →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_JUAREZ}')"><h3>Juárez</h3><p>Central, connected, and often better value — between Reforma and Roma.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-juarez">Hotels in Juárez →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_CENTRO}')"><h3>Centro Histórico</h3><p>Maximum culture and sightseeing — accept more street energy for iconic access.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-centro-historico">Hotels in Centro →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_COMPARE}')"><h3>Condesa vs Polanco</h3><p>Can&apos;t decide between leafy calm and luxury polish? Start here.</p><a class="nbhd-row-cta" href="__ORIGIN__/condesa-vs-polanco">Compare the two →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Condesa</h3><p>Leafy, walkable, café culture — ideal for first-time visitors who want calm days and easy dinners.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-condesa">Hotels in Condesa →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Roma Norte</h3><p>Trendy food scene, design hotels, and nightlife — when you want energy after dark.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-roma-norte">Hotels in Roma Norte →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Polanco</h3><p>Luxury shopping, museums, and upscale dining — the polished side of CDMX.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-polanco">Hotels in Polanco →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Juárez</h3><p>Central, connected, and often better value — between Reforma and Roma.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-juarez">Hotels in Juárez →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Centro Histórico</h3><p>Maximum culture and sightseeing — accept more street energy for iconic access.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-centro-historico">Hotels in Centro →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Condesa vs Polanco</h3><p>Can&apos;t decide between leafy calm and luxury polish? Start here.</p><a class="nbhd-row-cta" href="__ORIGIN__/condesa-vs-polanco">Compare the two →</a></div>
       </div>
       <p class="nbhd-photo-credits">Neighborhood photos from TravelByVibe&apos;s Mexico City vibe index — Unsplash (Daniel Lerman, Carl Campbell, Roman Bozhko), Flickr / ikarusmedia (CC BY), and Wikimedia Commons.</p>`;
 }
@@ -62,7 +62,7 @@ function utm(content) {
 function page(body, meta) {
   return seo.wrapPage(
     body,
-    { defaultOgImage: SKYLINE_OG, campaign: "cdmx_seo_2026", ...meta },
+    { defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "cdmx_seo_2026", ...meta },
     header(meta.utmNav || meta.canonical.replace(/-/g, "_")),
     "Mexico City"
   );
@@ -88,7 +88,8 @@ function header(navCta) {
 
 function hero({ kicker, h1, lead, heroImage, heroAlt, ctaPrimary, ctaSecondary, utmPrimary, utmSecondary }) {
   const aria = heroAlt ? ` role="img" aria-label="${heroAlt.replace(/"/g, "&quot;")}"` : "";
-  return `<section class="hero"${aria} style="background-image:url('${heroImage || SKYLINE}')">
+  // Brand CSS surface only — do not emit third-party scenic photo URLs on marketing pages.
+  return `<section class="hero hero--brand"${aria}>
     <div class="hero-inner">
       <p class="hero-kicker">${kicker}</p>
       <h1>${h1}</h1>
@@ -117,10 +118,10 @@ function compareHero({
   ctaPrimary,
   utmPrimary,
 }) {
-  return `<section class="hero hero--compare">
+  return `<section class="hero hero--compare hero--brand">
     <div class="hero-split" aria-hidden="true">
-      <div class="hero-split-side" style="background-image:url('${leftImage}')"></div>
-      <div class="hero-split-side" style="background-image:url('${rightImage}')"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
     </div>
     <div class="hero-split-labels" aria-hidden="true"><span>${leftLabel}</span><span>${rightLabel}</span></div>
     <div class="hero-inner">
@@ -240,9 +241,9 @@ PAGES.push({
       <p class="msec-kicker">See the city</p>
       <h2 class="msec-title">Five barrios, five different rhythms</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${BELLAS}')"><h3>Condesa &amp; Roma</h3><p>Jacaranda streets, terrace dining, and the CDMX everyone photographs.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${SOUMAYA}')"><h3>Polanco</h3><p>Museum mile, leafy avenues, and polished hotel lobbies.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${ZOCALO}')"><h3>Centro Histórico</h3><p>Cathedral mass, cantinas, and postcard corners on foot.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Condesa &amp; Roma</h3><p>Jacaranda streets, terrace dining, and the CDMX everyone photographs.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Polanco</h3><p>Museum mile, leafy avenues, and polished hotel lobbies.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Centro Histórico</h3><p>Cathedral mass, cantinas, and postcard corners on foot.</p></div>
       </div>
     </section>
     ${embedSearch("where-to-stay-search")}
@@ -313,11 +314,11 @@ PAGES.push({
       <p class="msec-kicker">Five vibes</p>
       <h2 class="msec-title">Pick the neighborhood energy that fits your trip</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${BELLAS}')"><h3>Condesa vibe</h3><p>Parque México mornings, terrace cafés, and art deco walks — relaxed but never sleepy.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-condesa">Hotels in Condesa →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${COYOACAN}')"><h3>Roma Norte vibe</h3><p>Gallery openings, mezcal bars, and the city&apos;s best restaurant density.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-roma-norte">Hotels in Roma Norte →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SOUMAYA}')"><h3>Polanco vibe</h3><p>Chapultepec runs, flagship dining, and suites that feel intentionally polished.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-polanco">Hotels in Polanco →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_JUAREZ}')"><h3>Juárez vibe</h3><p>Reforma skyline, creative studios, and a central base without Polanco prices.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-juarez">Hotels in Juárez →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${ZOCALO}')"><h3>Centro vibe</h3><p>Zócalo drama, museum blocks, and cantina nights — maximum city in one weekend.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-centro-historico">Hotels in Centro →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Condesa vibe</h3><p>Parque México mornings, terrace cafés, and art deco walks — relaxed but never sleepy.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-condesa">Hotels in Condesa →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Roma Norte vibe</h3><p>Gallery openings, mezcal bars, and the city&apos;s best restaurant density.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-roma-norte">Hotels in Roma Norte →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Polanco vibe</h3><p>Chapultepec runs, flagship dining, and suites that feel intentionally polished.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-polanco">Hotels in Polanco →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Juárez vibe</h3><p>Reforma skyline, creative studios, and a central base without Polanco prices.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-juarez">Hotels in Juárez →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Centro vibe</h3><p>Zócalo drama, museum blocks, and cantina nights — maximum city in one weekend.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-centro-historico">Hotels in Centro →</a></div>
       </div>
     </section>
     <section class="msec">

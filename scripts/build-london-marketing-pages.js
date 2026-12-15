@@ -44,7 +44,7 @@ function utm(content) {
 function page(body, meta) {
   return seo.wrapPage(
     body,
-    { defaultOgImage: LONDON_OG, campaign: "london_seo_2026", ...meta },
+    { defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "london_seo_2026", ...meta },
     header(meta.utmNav || meta.canonical.replace(/-/g, "_")),
     "London"
   );
@@ -69,7 +69,8 @@ function header(navCta) {
 
 function hero({ kicker, h1, lead, heroImage, heroAlt, ctaPrimary, ctaSecondary, utmPrimary, utmSecondary }) {
   const aria = heroAlt ? ` role="img" aria-label="${heroAlt.replace(/"/g, "&quot;")}"` : "";
-  return `<section class="hero"${aria} style="background-image:url('${heroImage || LONDON_HERO}')">
+  // Brand CSS surface only — do not emit third-party scenic photo URLs on marketing pages.
+  return `<section class="hero hero--brand"${aria}>
     <div class="hero-inner">
       <p class="hero-kicker">${kicker}</p>
       <h1>${h1}</h1>
@@ -88,10 +89,10 @@ function hero({ kicker, h1, lead, heroImage, heroAlt, ctaPrimary, ctaSecondary, 
 }
 
 function compareHero({ kicker, h1, lead, leftImage, rightImage, leftLabel, rightLabel, ctaPrimary, utmPrimary }) {
-  return `<section class="hero hero--compare">
+  return `<section class="hero hero--compare hero--brand">
     <div class="hero-split" aria-hidden="true">
-      <div class="hero-split-side" style="background-image:url('${leftImage}')"></div>
-      <div class="hero-split-side" style="background-image:url('${rightImage}')"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
     </div>
     <div class="hero-split-labels" aria-hidden="true"><span>${leftLabel}</span><span>${rightLabel}</span></div>
     <div class="hero-inner">
@@ -154,14 +155,14 @@ function embedSearch(utmContent) {
 
 function nbhdGuideGrid() {
   return `<div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${WESTMINSTER}')"><h3>Westminster</h3><p>Big Ben, Westminster Abbey, St James&apos;s Park — postcard London and royal icons.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-westminster">Hotels in Westminster →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${COVENT_GARDEN}')"><h3>Covent Garden</h3><p>West End theatre, street performers, and a buzzy pedestrian core — the default first-timer pick.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-covent-garden">Hotels in Covent Garden →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SOUTH_KENSINGTON}')"><h3>South Kensington</h3><p>V&amp;A, Natural History Museum, refined Victorian streets near Hyde Park.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-south-kensington">Hotels in South Kensington →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${MARYLEBONE}')"><h3>Marylebone</h3><p>Marylebone High Street, leafy squares, boutique charm without Oxford Street chaos.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-marylebone">Hotels in Marylebone →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SHOREDITCH}')"><h3>Shoreditch</h3><p>East London street art, rooftop bars, warehouse hotels — edgy over iconic.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shoreditch">Hotels in Shoreditch →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NOTTING_HILL}')"><h3>Notting Hill</h3><p>Portobello Road, pastel townhouses, village feel in west London.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-notting-hill">Hotels in Notting Hill →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SOUTH_BANK}')"><h3>South Bank</h3><p>Tate Modern, London Eye, Thames promenade — culture along the river.</p><a class="nbhd-row-cta" href="__ORIGIN__/where-to-stay-in-london">London neighborhood guide →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SOHO}')"><h3>Westminster vs Covent Garden</h3><p>Royal icons or theatre buzz? Compare the two.</p><a class="nbhd-row-cta" href="__ORIGIN__/westminster-vs-covent-garden">Compare →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Westminster</h3><p>Big Ben, Westminster Abbey, St James&apos;s Park — postcard London and royal icons.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-westminster">Hotels in Westminster →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Covent Garden</h3><p>West End theatre, street performers, and a buzzy pedestrian core — the default first-timer pick.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-covent-garden">Hotels in Covent Garden →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>South Kensington</h3><p>V&amp;A, Natural History Museum, refined Victorian streets near Hyde Park.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-south-kensington">Hotels in South Kensington →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Marylebone</h3><p>Marylebone High Street, leafy squares, boutique charm without Oxford Street chaos.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-marylebone">Hotels in Marylebone →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shoreditch</h3><p>East London street art, rooftop bars, warehouse hotels — edgy over iconic.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shoreditch">Hotels in Shoreditch →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Notting Hill</h3><p>Portobello Road, pastel townhouses, village feel in west London.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-notting-hill">Hotels in Notting Hill →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>South Bank</h3><p>Tate Modern, London Eye, Thames promenade — culture along the river.</p><a class="nbhd-row-cta" href="__ORIGIN__/where-to-stay-in-london">London neighborhood guide →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Westminster vs Covent Garden</h3><p>Royal icons or theatre buzz? Compare the two.</p><a class="nbhd-row-cta" href="__ORIGIN__/westminster-vs-covent-garden">Compare →</a></div>
       </div>
       <p class="nbhd-photo-credits">Neighborhood photos from TravelByVibe&apos;s London vibe index — Wikimedia Commons, Unsplash, and Flickr.</p>`;
 }
@@ -225,9 +226,9 @@ PAGES.push({
       <p class="msec-kicker">See the city</p>
       <h2 class="msec-title">Six districts, six different rhythms</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${WESTMINSTER}')"><h3>Westminster</h3><p>Big Ben, Westminster Abbey, and St James&apos;s Park — royal icons on foot.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${COVENT_GARDEN}')"><h3>Covent Garden</h3><p>West End theatre, street performers, and a buzzy pedestrian core.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${SOUTH_BANK}')"><h3>South Bank</h3><p>Tate Modern, London Eye, and Thames promenade culture.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Westminster</h3><p>Big Ben, Westminster Abbey, and St James&apos;s Park — royal icons on foot.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Covent Garden</h3><p>West End theatre, street performers, and a buzzy pedestrian core.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>South Bank</h3><p>Tate Modern, London Eye, and Thames promenade culture.</p></div>
       </div>
     </section>
     ${embedSearch("where-to-stay-london-search")}
@@ -497,7 +498,7 @@ PAGES.push({
       utmSecondary: "london-visual-search-quiz",
     }) +
       `<div class="wrap-wide">
-    <div class="query-board" style="background-image:url('${COVENT_GARDEN}');margin-top:36px" role="img" aria-label="Covent Garden, London">
+    <div class="query-board query-board--brand";margin-top:36px" role="img" aria-label="Covent Garden, London">
       <div class="query-board-inner">
         <h3>Drop a sentence—see hotels that look the part</h3>
         <div class="query-chips">

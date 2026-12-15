@@ -135,7 +135,7 @@ function writePage(file, html) {
     </section>
     ${embedTokyo("tokyo-first-time-search")}
   </div>`,
-      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: TOKYO_OG, campaign: "tokyo_seo_2026" },
+      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "tokyo_seo_2026" },
       tokyoHeader("tokyo-first-time-nav"),
       "Tokyo"
     )
@@ -162,9 +162,9 @@ function writePage(file, html) {
       <p class="msec-kicker">Best areas</p>
       <h2 class="msec-title">${seoField(canonical, "h2Featured", "Best areas near Shibuya Crossing")}</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${SHIBUYA}')"><h3>Shibuya</h3><p>Closest to the scramble crossing — youth culture, fashion, and late-night energy.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shibuya">Hotels in Shibuya →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SHINJUKU}')"><h3>Shinjuku</h3><p>Neon towers and ramen alleys — one metro stop west of Shibuya.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shinjuku">Hotels in Shinjuku →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${GINZA}')"><h3>Ginza</h3><p>Short metro ride east — luxury shopping and polished boulevards.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-ginza">Hotels in Ginza →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shibuya</h3><p>Closest to the scramble crossing — youth culture, fashion, and late-night energy.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shibuya">Hotels in Shibuya →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shinjuku</h3><p>Neon towers and ramen alleys — one metro stop west of Shibuya.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shinjuku">Hotels in Shinjuku →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Ginza</h3><p>Short metro ride east — luxury shopping and polished boulevards.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-ginza">Hotels in Ginza →</a></div>
       </div>
       <p class="msec-lead" style="margin-top:20px">Try visual search: <a href="__ORIGIN__/tokyo-visual-search">Tokyo hotels by room photos</a> — query <em>city view, minimalist Japanese room</em>.</p>
     </section>
@@ -174,7 +174,7 @@ function writePage(file, html) {
     </section>
     ${embedTokyo("tokyo-shibuya-crossing-search")}
   </div>`,
-      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: TOKYO_OG, campaign: "tokyo_seo_2026" },
+      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "tokyo_seo_2026" },
       tokyoHeader("tokyo-shibuya-crossing-nav"),
       "Tokyo"
     )
@@ -222,7 +222,7 @@ function writePage(file, html) {
     </section>
     ${embedTokyo("tokyo-travel-hotels-search")}
   </div>`,
-      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: TOKYO_OG, campaign: "tokyo_seo_2026" },
+      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "tokyo_seo_2026" },
       tokyoHeader("tokyo-travel-hotels-nav"),
       "Tokyo"
     )
@@ -262,7 +262,7 @@ function writePage(file, html) {
     </section>
     ${embedTokyo("tokyo-safe-search")}
   </div>`,
-      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: TOKYO_OG, campaign: "tokyo_seo_2026" },
+      { canonical, city: "Tokyo", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "tokyo_seo_2026" },
       tokyoHeader("tokyo-safe-nav"),
       "Tokyo"
     )

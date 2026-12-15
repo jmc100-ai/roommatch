@@ -43,7 +43,7 @@ function utm(content) {
 function page(body, meta) {
   return seo.wrapPage(
     body,
-    { defaultOgImage: EIFFEL_OG, campaign: "paris_seo_2026", ...meta },
+    { defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "paris_seo_2026", ...meta },
     header(meta.utmNav || meta.canonical.replace(/-/g, "_")),
     "Paris"
   );
@@ -68,7 +68,8 @@ function header(navCta) {
 
 function hero({ kicker, h1, lead, heroImage, heroAlt, ctaPrimary, ctaSecondary, utmPrimary, utmSecondary }) {
   const aria = heroAlt ? ` role="img" aria-label="${heroAlt.replace(/"/g, "&quot;")}"` : "";
-  return `<section class="hero"${aria} style="background-image:url('${heroImage || EIFFEL_HERO}')">
+  // Brand CSS surface only — do not emit third-party scenic photo URLs on marketing pages.
+  return `<section class="hero hero--brand"${aria}>
     <div class="hero-inner">
       <p class="hero-kicker">${kicker}</p>
       <h1>${h1}</h1>
@@ -87,10 +88,10 @@ function hero({ kicker, h1, lead, heroImage, heroAlt, ctaPrimary, ctaSecondary, 
 }
 
 function compareHero({ kicker, h1, lead, leftImage, rightImage, leftLabel, rightLabel, ctaPrimary, utmPrimary }) {
-  return `<section class="hero hero--compare">
+  return `<section class="hero hero--compare hero--brand">
     <div class="hero-split" aria-hidden="true">
-      <div class="hero-split-side" style="background-image:url('${leftImage}')"></div>
-      <div class="hero-split-side" style="background-image:url('${rightImage}')"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
     </div>
     <div class="hero-split-labels" aria-hidden="true"><span>${leftLabel}</span><span>${rightLabel}</span></div>
     <div class="hero-inner">
@@ -153,14 +154,14 @@ function embedSearch(utmContent) {
 
 function nbhdGuideGrid() {
   return `<div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${MARAIS}')"><h3>Le Marais</h3><p>Medieval lanes, galleries, and falafel queues — hip without needing a car.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-le-marais">Hotels in Le Marais →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SAINT_GERMAIN}')"><h3>Saint-Germain-des-Prés</h3><p>Bookshops, wine bars, and Left Bank literary calm.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-saint-germain">Hotels in Saint-Germain →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${MONTMARTRE}')"><h3>Montmartre</h3><p>Village stairs, artists, and sunset views over the city.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-montmartre">Hotels in Montmartre →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${LATIN}')"><h3>Latin Quarter</h3><p>Market streets, students, and short walks to the river.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-latin-quarter">Hotels in Latin Quarter →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${OPERA}')"><h3>Opéra &amp; Champs</h3><p>Grand boulevards, palace hotels, and evening sparkle.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-opera">Hotels near Opéra →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${EIFFEL}')"><h3>Eiffel / 7th</h3><p>Trocadéro views and Left Bank glimpses — pair location with the right room.</p><a class="nbhd-row-cta" href="__ORIGIN__/paris-hotels-near-eiffel-tower">Hotels near Eiffel Tower →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NOTRE_DAME}')"><h3>Canal Saint-Martin</h3><p>Trendy, local, relaxed — iron bridges and wine bars east of the core.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-canal-saint-martin">Hotels in Canal Saint-Martin →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${PONT}')"><h3>Marais vs Saint-Germain</h3><p>Historic buzz or Left Bank calm? Compare the two.</p><a class="nbhd-row-cta" href="__ORIGIN__/marais-vs-saint-germain">Compare →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Le Marais</h3><p>Medieval lanes, galleries, and falafel queues — hip without needing a car.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-le-marais">Hotels in Le Marais →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Saint-Germain-des-Prés</h3><p>Bookshops, wine bars, and Left Bank literary calm.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-saint-germain">Hotels in Saint-Germain →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Montmartre</h3><p>Village stairs, artists, and sunset views over the city.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-montmartre">Hotels in Montmartre →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Latin Quarter</h3><p>Market streets, students, and short walks to the river.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-latin-quarter">Hotels in Latin Quarter →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Opéra &amp; Champs</h3><p>Grand boulevards, palace hotels, and evening sparkle.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-opera">Hotels near Opéra →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Eiffel / 7th</h3><p>Trocadéro views and Left Bank glimpses — pair location with the right room.</p><a class="nbhd-row-cta" href="__ORIGIN__/paris-hotels-near-eiffel-tower">Hotels near Eiffel Tower →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Canal Saint-Martin</h3><p>Trendy, local, relaxed — iron bridges and wine bars east of the core.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-canal-saint-martin">Hotels in Canal Saint-Martin →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Marais vs Saint-Germain</h3><p>Historic buzz or Left Bank calm? Compare the two.</p><a class="nbhd-row-cta" href="__ORIGIN__/marais-vs-saint-germain">Compare →</a></div>
       </div>
       <p class="nbhd-photo-credits">Neighborhood photos from TravelByVibe&apos;s Paris vibe index — Wikimedia Commons, Unsplash, and Flickr.</p>`;
 }
@@ -224,9 +225,9 @@ PAGES.push({
       <p class="msec-kicker">See the city</p>
       <h2 class="msec-title">Five districts, five different rhythms</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${MARAIS}')"><h3>Le Marais</h3><p>Galleries, falafel queues, and cobblestones — hip without needing a car.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${SAINT_GERMAIN}')"><h3>Saint-Germain</h3><p>Bookshops, wine bars, and museum mornings on the Left Bank.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${OPERA}')"><h3>Opéra district</h3><p>Grand boulevards and palace hotels — classic Paris sparkle.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Le Marais</h3><p>Galleries, falafel queues, and cobblestones — hip without needing a car.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Saint-Germain</h3><p>Bookshops, wine bars, and museum mornings on the Left Bank.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Opéra district</h3><p>Grand boulevards and palace hotels — classic Paris sparkle.</p></div>
       </div>
     </section>
     ${embedSearch("where-to-stay-paris-search")}
@@ -495,7 +496,7 @@ PAGES.push({
       utmSecondary: "paris-visual-search-quiz",
     }) +
       `<div class="wrap-wide">
-    <div class="query-board" style="background-image:url('${OPERA}');margin-top:36px" role="img" aria-label="Opéra district, Paris">
+    <div class="query-board query-board--brand";margin-top:36px" role="img" aria-label="Opéra district, Paris">
       <div class="query-board-inner">
         <h3>Drop a sentence—see hotels that look the part</h3>
         <div class="query-chips">

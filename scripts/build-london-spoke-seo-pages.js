@@ -135,7 +135,7 @@ function writePage(file, html) {
     </section>
     ${embedLondon("london-first-time-search")}
   </div>`,
-      { canonical, city: "London", pageCategory: "guide", defaultOgImage: LONDON_OG, campaign: "london_seo_2026" },
+      { canonical, city: "London", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "london_seo_2026" },
       londonHeader("london-first-time-nav"),
       "London"
     )
@@ -162,9 +162,9 @@ function writePage(file, html) {
       <p class="msec-kicker">Best areas</p>
       <h2 class="msec-title">${seoField(canonical, "h2Featured", "Best areas near Westminster and Big Ben")}</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${WESTMINSTER}')"><h3>Westminster</h3><p>Closest to Big Ben, Parliament, and the Abbey — the classic first-timer base.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-westminster">Hotels in Westminster →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SOUTH_BANK}')"><h3>South Bank</h3><p>Thames views across from Westminster — London Eye and Tate Modern walks.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-south-bank">Hotels in South Bank →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${COVENT_GARDEN}')"><h3>Covent Garden</h3><p>Short Tube hop north — West End theatre after daytime sightseeing.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-covent-garden">Hotels in Covent Garden →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Westminster</h3><p>Closest to Big Ben, Parliament, and the Abbey — the classic first-timer base.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-westminster">Hotels in Westminster →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>South Bank</h3><p>Thames views across from Westminster — London Eye and Tate Modern walks.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-south-bank">Hotels in South Bank →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Covent Garden</h3><p>Short Tube hop north — West End theatre after daytime sightseeing.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-covent-garden">Hotels in Covent Garden →</a></div>
       </div>
       <p class="msec-lead" style="margin-top:20px">Try visual search: <a href="__ORIGIN__/london-visual-search">London hotels by room photos</a> — query <em>Thames view, Victorian windows</em>.</p>
     </section>
@@ -174,7 +174,7 @@ function writePage(file, html) {
     </section>
     ${embedLondon("london-bigben-search")}
   </div>`,
-      { canonical, city: "London", pageCategory: "guide", defaultOgImage: LONDON_OG, campaign: "london_seo_2026" },
+      { canonical, city: "London", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "london_seo_2026" },
       londonHeader("london-bigben-nav"),
       "London"
     )
@@ -222,7 +222,7 @@ function writePage(file, html) {
     </section>
     ${embedLondon("london-travel-hotels-search")}
   </div>`,
-      { canonical, city: "London", pageCategory: "guide", defaultOgImage: LONDON_OG, campaign: "london_seo_2026" },
+      { canonical, city: "London", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "london_seo_2026" },
       londonHeader("london-travel-hotels-nav"),
       "London"
     )
@@ -262,7 +262,7 @@ function writePage(file, html) {
     </section>
     ${embedLondon("london-safe-search")}
   </div>`,
-      { canonical, city: "London", pageCategory: "guide", defaultOgImage: LONDON_OG, campaign: "london_seo_2026" },
+      { canonical, city: "London", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "london_seo_2026" },
       londonHeader("london-safe-nav"),
       "London"
     )

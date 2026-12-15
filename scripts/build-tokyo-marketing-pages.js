@@ -44,7 +44,7 @@ function utm(content) {
 function page(body, meta) {
   return seo.wrapPage(
     body,
-    { defaultOgImage: TOKYO_OG, campaign: "tokyo_seo_2026", ...meta },
+    { defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "tokyo_seo_2026", ...meta },
     header(meta.utmNav || meta.canonical.replace(/-/g, "_")),
     "Tokyo"
   );
@@ -69,7 +69,8 @@ function header(navCta) {
 
 function hero({ kicker, h1, lead, heroImage, heroAlt, ctaPrimary, ctaSecondary, utmPrimary, utmSecondary }) {
   const aria = heroAlt ? ` role="img" aria-label="${heroAlt.replace(/"/g, "&quot;")}"` : "";
-  return `<section class="hero"${aria} style="background-image:url('${heroImage || TOKYO_HERO}')">
+  // Brand CSS surface only — do not emit third-party scenic photo URLs on marketing pages.
+  return `<section class="hero hero--brand"${aria}>
     <div class="hero-inner">
       <p class="hero-kicker">${kicker}</p>
       <h1>${h1}</h1>
@@ -88,10 +89,10 @@ function hero({ kicker, h1, lead, heroImage, heroAlt, ctaPrimary, ctaSecondary, 
 }
 
 function compareHero({ kicker, h1, lead, leftImage, rightImage, leftLabel, rightLabel, ctaPrimary, utmPrimary }) {
-  return `<section class="hero hero--compare">
+  return `<section class="hero hero--compare hero--brand">
     <div class="hero-split" aria-hidden="true">
-      <div class="hero-split-side" style="background-image:url('${leftImage}')"></div>
-      <div class="hero-split-side" style="background-image:url('${rightImage}')"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
+      <div class="hero-split-side hero-split-side--brand"></div>
     </div>
     <div class="hero-split-labels" aria-hidden="true"><span>${leftLabel}</span><span>${rightLabel}</span></div>
     <div class="hero-inner">
@@ -154,14 +155,14 @@ function embedSearch(utmContent) {
 
 function nbhdGuideGrid() {
   return `<div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${SHINJUKU}')"><h3>Shinjuku</h3><p>Shibuya Crossing, Shinjuku Abbey, Yoyogi Park — postcard Tokyo and royal icons.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shinjuku">Hotels in Shinjuku →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${SHIBUYA}')"><h3>Shibuya</h3><p>Shibuya nightlife, street performers, and a buzzy pedestrian core — the default first-timer pick.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shibuya">Hotels in Shibuya →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${GINZA}')"><h3>Ginza</h3><p>V&amp;A, Natural History Museum, refined minimalist Japanese streets near Hyde Park.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-ginza">Hotels in Ginza →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${ASAKUSA}')"><h3>Asakusa</h3><p>Asakusa High Street, leafy squares, boutique charm without Omotesando chaos.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-asakusa">Hotels in Asakusa →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${AKIHABARA}')"><h3>Akihabara</h3><p>East Tokyo street art, rooftop bars, warehouse hotels — edgy over iconic.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-akihabara">Hotels in Akihabara →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${TOKYO_STATION}')"><h3>Tokyo Station Area</h3><p>Portobello Road, pastel townhouses, village feel in west Tokyo.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-tokyo-station">Hotels in Tokyo Station Area →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${UENO}')"><h3>South Bank</h3><p>Tate Modern, Tokyo Eye, Tokyo Bay promenade — culture along the river.</p><a class="nbhd-row-cta" href="__ORIGIN__/where-to-stay-in-tokyo">Tokyo neighborhood guide →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${TSUKIJI}')"><h3>Shinjuku vs Shibuya</h3><p>Royal icons or theatre buzz? Compare the two.</p><a class="nbhd-row-cta" href="__ORIGIN__/shinjuku-vs-shibuya">Compare →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shinjuku</h3><p>Shibuya Crossing, Shinjuku Abbey, Yoyogi Park — postcard Tokyo and royal icons.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shinjuku">Hotels in Shinjuku →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shibuya</h3><p>Shibuya nightlife, street performers, and a buzzy pedestrian core — the default first-timer pick.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-shibuya">Hotels in Shibuya →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Ginza</h3><p>V&amp;A, Natural History Museum, refined minimalist Japanese streets near Hyde Park.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-ginza">Hotels in Ginza →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Asakusa</h3><p>Asakusa High Street, leafy squares, boutique charm without Omotesando chaos.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-asakusa">Hotels in Asakusa →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Akihabara</h3><p>East Tokyo street art, rooftop bars, warehouse hotels — edgy over iconic.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-akihabara">Hotels in Akihabara →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Tokyo Station Area</h3><p>Portobello Road, pastel townhouses, village feel in west Tokyo.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-tokyo-station">Hotels in Tokyo Station Area →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>South Bank</h3><p>Tate Modern, Tokyo Eye, Tokyo Bay promenade — culture along the river.</p><a class="nbhd-row-cta" href="__ORIGIN__/where-to-stay-in-tokyo">Tokyo neighborhood guide →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shinjuku vs Shibuya</h3><p>Royal icons or theatre buzz? Compare the two.</p><a class="nbhd-row-cta" href="__ORIGIN__/shinjuku-vs-shibuya">Compare →</a></div>
       </div>
       <p class="nbhd-photo-credits">Neighborhood photos from TravelByVibe&apos;s Tokyo vibe index — Wikimedia Commons, Unsplash, and Flickr.</p>`;
 }
@@ -225,9 +226,9 @@ PAGES.push({
       <p class="msec-kicker">See the city</p>
       <h2 class="msec-title">Six districts, six different rhythms</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${SHINJUKU}')"><h3>Shinjuku</h3><p>Shibuya Crossing, Shinjuku Abbey, and Yoyogi Park — royal icons on foot.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${SHIBUYA}')"><h3>Shibuya</h3><p>Shibuya nightlife, street performers, and a buzzy pedestrian core.</p></div>
-        <div class="nbhd-tile" style="background-image:url('${UENO}')"><h3>South Bank</h3><p>Tate Modern, Tokyo Eye, and Tokyo Bay promenade culture.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shinjuku</h3><p>Shibuya Crossing, Shinjuku Abbey, and Yoyogi Park — royal icons on foot.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Shibuya</h3><p>Shibuya nightlife, street performers, and a buzzy pedestrian core.</p></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>South Bank</h3><p>Tate Modern, Tokyo Eye, and Tokyo Bay promenade culture.</p></div>
       </div>
     </section>
     ${embedSearch("where-to-stay-tokyo-search")}
@@ -497,7 +498,7 @@ PAGES.push({
       utmSecondary: "tokyo-visual-search-quiz",
     }) +
       `<div class="wrap-wide">
-    <div class="query-board" style="background-image:url('${SHIBUYA}');margin-top:36px" role="img" aria-label="Shibuya, Tokyo">
+    <div class="query-board query-board--brand";margin-top:36px" role="img" aria-label="Shibuya, Tokyo">
       <div class="query-board-inner">
         <h3>Drop a sentence—see hotels that look the part</h3>
         <div class="query-chips">

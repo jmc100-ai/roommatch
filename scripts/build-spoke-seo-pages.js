@@ -202,7 +202,7 @@ function writePage(file, html) {
     "best-area-to-stay-in-paris-first-time.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: EIFFEL_OG, campaign: "paris_seo_2026" },
+      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "paris_seo_2026" },
       parisHeader("paris-first-time-nav"),
       "Paris"
     )
@@ -228,9 +228,9 @@ function writePage(file, html) {
       <p class="msec-kicker">Best areas</p>
       <h2 class="msec-title">${seoField(canonical, "h2Featured", "Best areas for Eiffel Tower views")}</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${LATIN}')"><h3>Latin Quarter</h3><p>Central Left Bank — partial tower glimpses and river walks.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-latin-quarter">Hotels in Latin Quarter →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${OPERA}')"><h3>Opéra &amp; 7th</h3><p>Grand avenues and palace hotels closer to the monument.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-opera">Hotels near Opéra →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${MONTMARTRE}')"><h3>Montmartre</h3><p>Skyline views from the north — village mood, métro to the tower.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-montmartre">Hotels in Montmartre →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Latin Quarter</h3><p>Central Left Bank — partial tower glimpses and river walks.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-latin-quarter">Hotels in Latin Quarter →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Opéra &amp; 7th</h3><p>Grand avenues and palace hotels closer to the monument.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-opera">Hotels near Opéra →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Montmartre</h3><p>Skyline views from the north — village mood, métro to the tower.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-montmartre">Hotels in Montmartre →</a></div>
       </div>
       <p class="msec-lead" style="margin-top:20px">Try visual search: <a href="__ORIGIN__/paris-visual-search">Paris hotels by room photos</a> — query <em>Eiffel view, balcony at golden hour</em>.</p>
     </section>
@@ -246,7 +246,7 @@ function writePage(file, html) {
     "paris-hotels-near-eiffel-tower.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: EIFFEL_OG, campaign: "paris_seo_2026" },
+      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "paris_seo_2026" },
       parisHeader("paris-eiffel-nav"),
       "Paris"
     )
@@ -314,7 +314,7 @@ function writePage(file, html) {
     "travel-mexico-city-hotels.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: SKYLINE_OG, campaign: "cdmx_seo_2026" },
+      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "cdmx_seo_2026" },
       cdmxHeader("cdmx-travel-hotels-nav"),
       "Mexico City"
     )
@@ -357,7 +357,7 @@ function writePage(file, html) {
     "safe-neighborhoods-mexico-city.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: SKYLINE_OG, campaign: "cdmx_seo_2026" },
+      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "cdmx_seo_2026" },
       cdmxHeader("cdmx-safe-nav"),
       "Mexico City"
     )
@@ -383,9 +383,9 @@ function writePage(file, html) {
       <p class="msec-kicker">Near the park</p>
       <h2 class="msec-title">${seoField(canonical, "h2Featured", "Best hotels near Chapultepec Park")}</h2>
       <div class="nbhd-grid">
-        <div class="nbhd-tile" style="background-image:url('${NBHD_POLANCO}')"><h3>Polanco</h3><p>Museum mile and Chapultepec&apos;s eastern edge — best for park + luxury.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-polanco">Hotels in Polanco →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_CONDESA}')"><h3>Condesa</h3><p>Leafy mornings and Parque México — slightly south of the park.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-condesa">Hotels in Condesa →</a></div>
-        <div class="nbhd-tile" style="background-image:url('${NBHD_ROMA}')"><h3>Juárez</h3><p>Reforma corridor and quick Chapultepec access without Polanco rates.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-juarez">Hotels in Juárez →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Polanco</h3><p>Museum mile and Chapultepec&apos;s eastern edge — best for park + luxury.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-polanco">Hotels in Polanco →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Condesa</h3><p>Leafy mornings and Parque México — slightly south of the park.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-condesa">Hotels in Condesa →</a></div>
+        <div class="nbhd-tile nbhd-tile--brand"><h3>Juárez</h3><p>Reforma corridor and quick Chapultepec access without Polanco rates.</p><a class="nbhd-row-cta" href="__ORIGIN__/hotels-in-juarez">Hotels in Juárez →</a></div>
       </div>
     </section>
     <section class="msec">
@@ -398,7 +398,7 @@ function writePage(file, html) {
     "hotels-near-chapultepec.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: SKYLINE_OG, campaign: "cdmx_seo_2026" },
+      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "cdmx_seo_2026" },
       cdmxHeader("cdmx-chapultepec-nav"),
       "Mexico City"
     )
@@ -441,7 +441,7 @@ function writePage(file, html) {
     "best-area-to-stay-in-mexico-city-first-time.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: SKYLINE_OG, campaign: "cdmx_seo_2026" },
+      { canonical, city: "Mexico City", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "cdmx_seo_2026" },
       cdmxHeader("cdmx-first-time-nav"),
       "Mexico City"
     )
@@ -509,7 +509,7 @@ function writePage(file, html) {
     "travel-paris-hotels.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: EIFFEL_OG, campaign: "paris_seo_2026" },
+      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "paris_seo_2026" },
       parisHeader("paris-travel-hotels-nav"),
       "Paris"
     )
@@ -552,7 +552,7 @@ function writePage(file, html) {
     "safe-neighborhoods-paris.html",
     seo.wrapPage(
       body,
-      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: EIFFEL_OG, campaign: "paris_seo_2026" },
+      { canonical, city: "Paris", pageCategory: "guide", defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: "paris_seo_2026" },
       parisHeader("paris-safe-nav"),
       "Paris"
     )

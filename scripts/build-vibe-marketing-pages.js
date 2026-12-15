@@ -374,7 +374,7 @@ async function main() {
       faqs: faqsFor(page),
     });
 
-    const body = `<section class="hero" style="background-image:url('${IMG[page.city]}')">
+    const body = `<section class="hero hero--brand">
     <div class="hero-inner">
       <p class="hero-kicker">TravelByVibe · ${page.city}</p>
       <h1>${escHtml(vm.h1 || page.h1)}</h1>
@@ -403,7 +403,7 @@ async function main() {
 
     const html = seo.wrapPage(
       body,
-      { ...vm, defaultOgImage: IMG[page.city], campaign: page.campaign, faqs: faqsFor(page) },
+      { ...vm, defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign: page.campaign, faqs: faqsFor(page) },
       header(page.city, page.campaign, page.slug + "-nav"),
       page.city
     );

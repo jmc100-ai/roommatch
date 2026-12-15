@@ -310,7 +310,7 @@ async function main() {
     });
 
     const leadText = (nbhd.vibe_long || nbhd.vibe_short || "").replace(/\s+/g, " ").trim();
-    const body = `<section class="hero" style="background-image:url('${heroBg(nbhd, nbhd.city)}')">
+    const body = `<section class="hero hero--brand">
     <div class="hero-inner">
       <p class="hero-kicker">${escHtml(nbhd.vibe_short || nbhd.city + " neighborhood")}</p>
       <h1>${escHtml(h1)}</h1>
@@ -340,7 +340,7 @@ async function main() {
 
     const html = seo.wrapPage(
       body,
-      { ...vm, defaultOgImage: heroBg(nbhd, nbhd.city), campaign, faqs: nbhdFaqs(nbhd.name, nbhd.city) },
+      { ...vm, defaultOgImage: "__ORIGIN__/apple-touch-icon.png", campaign, faqs: nbhdFaqs(nbhd.name, nbhd.city) },
       header(nbhd.city, campaign, fileSlug),
       nbhd.city
     );

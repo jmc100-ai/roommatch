@@ -1265,3 +1265,81 @@ li { margin-bottom: 0.35rem; }
     border-right: none;
   }
 }
+
+/* Brand surfaces — used when scenic third-party photos are not rendered */
+.hero--brand,
+.hero.hero--brand {
+  background-image: none !important;
+  background:
+    radial-gradient(ellipse 90% 70% at 12% -10%, rgba(201, 169, 110, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 88% 20%, rgba(90, 110, 140, 0.12), transparent 50%),
+    linear-gradient(165deg, #16161c 0%, #0a0a0c 48%, #121018 100%);
+  min-height: 42vh;
+}
+.hero--brand::after {
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.08) 0%, rgba(10, 10, 12, 0.55) 100%);
+}
+.hero--compare.hero--brand .hero-split-side,
+.hero-split-side--brand {
+  background-image: none !important;
+  background: linear-gradient(160deg, #1a1822 0%, #0e0e14 100%);
+}
+.hero-split-side--brand + .hero-split-side--brand,
+.hero--compare .hero-split-side--brand:nth-child(2) {
+  background: linear-gradient(200deg, #1c1814 0%, #0e0e12 100%);
+}
+.nbhd-tile--brand {
+  background-image: none !important;
+  background:
+    linear-gradient(155deg, rgba(201, 169, 110, 0.1), transparent 42%),
+    linear-gradient(165deg, #1a1a22 0%, #121218 55%, #1a1612 100%);
+  border-color: rgba(201, 169, 110, 0.16);
+}
+.nbhd-tile--brand::before {
+  background: linear-gradient(180deg, transparent 35%, rgba(10, 10, 12, 0.88) 100%);
+}
+.query-board--brand {
+  background-image: none !important;
+  background:
+    radial-gradient(ellipse 80% 80% at 100% 0%, rgba(201, 169, 110, 0.14), transparent 50%),
+    linear-gradient(120deg, #14141a 0%, #0c0c10 100%);
+}
+.vibe-card--brand {
+  background: linear-gradient(165deg, #1a1a22, #121218);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.vibe-card--brand .media-placeholder {
+  min-height: 180px;
+}
+.fcv-img--brand {
+  background: linear-gradient(145deg, #1a1a22, #121218 60%, #1c1814);
+}
+.fcv-img--brand .media-placeholder {
+  min-height: 160px;
+  height: 100%;
+}
+.media-placeholder {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(201, 169, 110, 0.16), transparent 45%),
+    linear-gradient(145deg, #1c1c24 0%, #121218 50%, #18161a 100%);
+  border: 0;
+}
+.media-placeholder--hotel {
+  min-height: 180px;
+  background:
+    linear-gradient(135deg, rgba(201, 169, 110, 0.08), transparent 40%),
+    linear-gradient(165deg, #1a1a22, #101014);
+}
+.surface--brand {
+  background-image: none !important;
+  background: linear-gradient(160deg, #16161c, #0e0e12);
+}
+.ranked-photo .media-placeholder {
+  border-radius: 10px;
+  min-height: 160px;
+}
